@@ -3265,30 +3265,47 @@ function applyQmap(){
 /* ═══ 질문 지도 → 전자책(보호자 안내서)의 해당 장으로 ═══
    q = "1-4|골연령 검사 완전 가이드" (책 장 번호|장 제목). 본문은 암호화돼 있어 구조를 바꾸지 않고, 열린 화면에서 그 제목을 찾아 누르거나 그 자리로 옮깁니다. 못 찾으면 그냥 처음(목차)에서 열립니다. */
 window.__jrdGoto = null;
-function toReaderAt(q){ window.__jrdGoto = q || null; toReader(); }
+function toReaderAt(q){ window.__jrdGoto = q || null; try { if (/^#reader=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e) {} if (!readerHTMLCache) { try { refToast('📖 전자책 여는 중…'); } catch(e) {} } toReader(); }
 (function(){
   var _sr = showReader;
-  showReader = function(){ _sr.apply(this, arguments); var q = window.__jrdGoto; if (q) { window.__jrdGoto = null; readerGoto(q, 0); } };
+  showReader = function(){ _sr.apply(this, arguments); var q = window.__jrdGoto; if (q) { window.__jrdGoto = null; setTimeout(function(){ readerGoto(q, 0); }, 500); } };
 })();
 function readerGoto(q, tries){
   var root = document.getElementById('readerHost').shadowRoot; if (!root) return;
-  var parts = String(q).split('|'), num = parts[0] || '', title = parts[1] || '';
-  var norm = function(x){ return String(x || '').replace(/[\s「」『』.,:?？·()（）]/g, '').toLowerCase(); };
-  var want = norm(title), wantN = num.replace('-', '');
-  var hits = [];
-  root.querySelectorAll('*').forEach(function(e){
-    if (e.children.length > 3) return; var tx = norm(e.textContent); if (!tx || tx.length > 90) return;
-    if ((want && tx.indexOf(want) >= 0) || (num && new RegExp('^' + num.replace('-', '[-.]') + '(?!\\d)').test(String(e.textContent || '').trim()) && tx.length > wantN.length + 2)) hits.push(e);
+  var parts = String(q).split('|'), num = parts[0] || '', title = parts[1] || '', ques = parts[2] || '';
+  var norm = function(x){ return String(x || '').replace(/^\s*Q\s?\d+[.)]\s*/i, '').replace(/[\s「」『』.,:?？!·()（）~\-]/g, '').toLowerCase(); };
+  var bi = function(x){ var o = {}; for (var i = 0; i < x.length - 1; i++) o[x.substr(i, 2)] = 1; return o; };
+  var sim = function(a, b){ if (!a || !b) return 0; if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return 1; var A = bi(a), B = bi(b), n = 0, m = 0, k; for (k in A) { m++; if (B[k]) n++; } var mb = Object.keys(B).length; return m && mb ? 2 * n / (m + mb) : 0; };
+  var rows = readerTocRows(root);
+  if (!rows.length) { if (tries < 20) setTimeout(function(){ readerGoto(q, tries + 1); }, 300); else refToast('📖 목차에서 ' + num + '장 「' + title + '」을 찾아 보세요'); return; }
+  var wq = norm(ques), wt = norm(title);
+  // 1) 목차의 질문 줄(Q12. …) 중 노드 질문과 가장 닮은 것
+  var best = null, bs = 0;
+  rows.forEach(function(r, ri){
+    var sub = r.nextElementSibling; if (!sub) return;
+    sub.querySelectorAll('*').forEach(function(e){
+      var raw = e.textContent || ''; if (raw.length > 160 || !/^\s*Q\s?\d+/.test(raw)) return;
+      var sc = Math.max(sim(norm(raw), wq), 0.85 * sim(norm(raw), wt));
+      if (sc > bs || (sc === bs && best && best.el.contains(e))) { bs = sc; best = { el: e, row: r }; }
+    });
   });
-  if (!hits.length) { if (tries < 12) setTimeout(function(){ readerGoto(q, tries + 1); }, 350); return; }
-  var leaf = hits.filter(function(e){ return !hits.some(function(o){ return o !== e && e.contains(o); }); });
-  var first = leaf[0], cl = first.closest('a,button,li,[onclick],[role=button],[data-i],[data-ch],[data-id]') || first;
-  try { cl.click(); } catch(e) {}
-  setTimeout(function(){
-    var vis = leaf.filter(function(e){ var r = e.getBoundingClientRect(); return r.height > 0 && e !== first; });
-    var tgt = vis[0] || first; try { tgt.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch(e) {}
-  }, 450);
-  try { if (typeof gtag === 'function') gtag('event', 'qmap_ebook', { ch: num }); } catch(e) {}
+  // 2) 장 제목과 가장 닮은 장
+  var brow = null, rs = 0;
+  rows.forEach(function(r){ var sc = sim(norm(r.textContent), wt); if (sc > rs) { rs = sc; brow = r; } });
+  var openRow = function(r){ var sub = r.nextElementSibling; if (sub && (sub.style.display === 'none' || getComputedStyle(sub).display === 'none')) { try { r.click(); } catch(e) {} } };
+  if (best && bs >= 0.45) {
+    openRow(best.row);
+    setTimeout(function(){
+      var t = best.el.closest('a,button,li,[onclick],[role=button],[data-i],[data-q],[data-id]') || best.el;
+      try { t.click(); } catch(e) {}
+    }, 120);
+  } else if (brow && rs >= 0.3) {
+    openRow(brow); try { brow.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch(e) {}
+    refToast('📖 ' + num + '장 「' + title + '」');
+  } else {
+    refToast('📖 목차에서 ' + num + '장 「' + title + '」을 찾아 보세요');
+  }
+  try { if (typeof gtag === 'function') gtag('event', 'qmap_ebook', { ch: num, hit: bs >= 0.45 ? 'q' : (rs >= 0.3 ? 'ch' : 'none') }); } catch(e) {}
 }
 /* 질문 지도(다른 주소의 페이지)가 앱 안에서 열렸다고 알려 오면 → 전자책 버튼을 앱 안에서 처리하겠다고 답합니다 */
 window.addEventListener('message', function(e){
