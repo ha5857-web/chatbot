@@ -247,10 +247,14 @@ const KIDS = {
  "mn":{"gh":"Хүүхдийн эрүүл мэндийн мэдлэг","ct":"Хүүхдийн эмчийн асуулт-хариултын чатбот","cd":"Халуурал, ханиад, гэдэсний халдвар, арьс, хөгжил — эцэг эхийн түгээмэл асуулт","gt":"Хүүхдийн эмчийн эцэг эхийн гарын авлага","gd":"Яаралтай тусламжаас хөгжил хүртэлх хүүхдийн ерөнхий асуулт-хариултыг ном шиг уншаарай"}
 };
 const KD = () => KIDS[LANG] || KIDS.ko;
+/* 자라다 질문 지도: 45개 질문 · 원장님 설명 영상 (영상은 remote_jarada/qmap 에 있음) */
+const QMAP_URL = "https://ha5857-web.github.io/remote_jarada/qmap/";
+const QMAP_TX = {"ko": {"t": "자라다 질문 지도", "d": "키·사춘기·성장호르몬·비만, 부모님이 자주 묻는 45가지 질문을 원장님 영상으로 확인하세요"}, "en": {"t": "Jarada Question Map", "d": "45 questions parents often ask about height, puberty, growth hormone and obesity, answered by Dr. Ha on video (in Korean)"}, "zh": {"t": "佳拉达问题地图", "d": "身高、青春期、生长激素、肥胖——家长常问的45个问题，由院长用视频解答（韩语）"}, "zh-TW": {"t": "佳拉達問題地圖", "d": "身高、青春期、生長激素、肥胖——家長常問的45個問題，由院長用影片解答（韓語）"}, "ja": {"t": "ジャラダ質問マップ", "d": "身長・思春期・成長ホルモン・肥満について、保護者がよく尋ねる45の質問に院長が動画でお答えします（韓国語）"}, "vi": {"t": "Bản đồ câu hỏi Jarada", "d": "45 câu hỏi phụ huynh hay hỏi về chiều cao, dậy thì, hormone tăng trưởng và béo phì, được bác sĩ giải đáp bằng video (tiếng Hàn)"}, "th": {"t": "แผนที่คำถามจาราดา", "d": "45 คำถามที่ผู้ปกครองถามบ่อยเรื่องส่วนสูง วัยแรกรุ่น ฮอร์โมนการเจริญเติบโต และโรคอ้วน คุณหมอตอบด้วยวิดีโอ (ภาษาเกาหลี)"}, "id": {"t": "Peta Pertanyaan Jarada", "d": "45 pertanyaan yang sering diajukan orang tua tentang tinggi badan, pubertas, hormon pertumbuhan, dan obesitas, dijawab dokter lewat video (bahasa Korea)"}, "es": {"t": "Mapa de preguntas Jarada", "d": "45 preguntas frecuentes de los padres sobre estatura, pubertad, hormona de crecimiento y obesidad, respondidas en video por el Dr. Ha (en coreano)"}, "ar": {"t": "خريطة أسئلة جارادا", "d": "45 سؤالًا يطرحها الآباء كثيرًا عن الطول والبلوغ وهرمون النمو والسمنة، يجيب عنها الطبيب بالفيديو (باللغة الكورية)"}, "mn": {"t": "Жарада асуултын зураглал", "d": "Өндөр, бэлгийн бойжилт, өсөлтийн даавар, таргалалтын талаар эцэг эхчүүдийн түгээмэл 45 асуултад эмч видеогоор хариулна (солонгос хэлээр)"}};
+const QMD = () => QMAP_TX[LANG] || QMAP_TX.en;
 const TOOL_ORDER = ['ins','cost','prep','test','faq','cal'];
 function toolsMeta(){
   const t = T(), h = D.HOME2[LANG];
-  return { ins:{ico:'🛡️',t:t.c1t,d:t.c1d}, cost:{ico:'💰',t:t.c2t,d:h.c2d}, prep:{ico:'🎒',t:t.c3t,d:h.c3d}, test:{ico:'🔬',t:t.c4t,d:h.c4d}, faq:{ico:'💬',t:t.c5t,d:h.c5d}, cal:{ico:'📈',t:t.c6t,d:t.c6d}, chat:{ico:'🤖',t:sp('ql')[1],d:s('svc_chat')}, kchat:{ico:'🩺',t:KD().ct,d:KD().cd}, kguide:{ico:'📚',t:KD().gt,d:KD().gd}, manual:{ico:'▶️',t:t.manualT,d:t.manualD} };
+  return { ins:{ico:'🛡️',t:t.c1t,d:t.c1d}, cost:{ico:'💰',t:t.c2t,d:h.c2d}, prep:{ico:'🎒',t:t.c3t,d:h.c3d}, test:{ico:'🔬',t:t.c4t,d:h.c4d}, faq:{ico:'💬',t:t.c5t,d:h.c5d}, cal:{ico:'📈',t:t.c6t,d:t.c6d}, chat:{ico:'🤖',t:sp('ql')[1],d:s('svc_chat')}, kchat:{ico:'🩺',t:KD().ct,d:KD().cd}, kguide:{ico:'📚',t:KD().gt,d:KD().gd}, qmap:{ico:'🗺️',t:QMD().t,d:QMD().d}, manual:{ico:'▶️',t:t.manualT,d:t.manualD} };
 }
 function renderShell(){
   const t = T(), a = sp('nav');
@@ -289,6 +293,7 @@ function renderShell(){
     refBlkHTML() +
     `<a class="blk" data-out="video" href="app.html${langQ()}#video" target="_blank" rel="noopener"><span class="badge">${esc(bd[1])}</span><div class="ico">🎬</div><h3>${esc(t.vidGT)}</h3><p>${esc(t.vidGD)}</p><span class="go">${esc(go[0])}</span></a>` +
     `<button class="blk" data-tool="chat"><div class="ico">🤖</div><h3>${esc(ql[1])}</h3><p>${esc(s('svc_chat'))}</p><span class="go">${esc(go[3])}</span></button>` +
+    `<button class="blk" data-tool="qmap"><div class="ico">🗺️</div><h3>${esc(QMD().t)}</h3><p>${esc(QMD().d)}</p><span class="go">${esc(go[0])}</span></button>` +
     `<button class="blk" data-tool="kchat"><span class="badge">${esc(KD().gh)}</span><div class="ico">🩺</div><h3>${esc(KD().ct)}</h3><p>${esc(KD().cd)}</p><span class="go">${esc(go[3])}</span></button>` +
     `<button class="blk" data-tool="kguide"><span class="badge">${esc(KD().gh)}</span><div class="ico">📚</div><h3>${esc(KD().gt)}</h3><p>${esc(KD().gd)}</p><span class="go">${esc(go[0])}</span></button>`;
   $('#blogAll').textContent = s('blog_all');
@@ -365,12 +370,12 @@ document.addEventListener('click', e => {
   const box = b.closest('.mv'); if (box) mvPlay(box, b.dataset.mv);
 });
 function rManual(){ mvRender(mBody, LANG); }
-function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
+function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,qmap:rQmap,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
 function setModalHead(id){ if (id === 'search') { $('#mIco').textContent = '🔍'; $('#mTitle').textContent = s('s_title'); return; } const m = toolsMeta()[id]; $('#mIco').textContent = m.ico; $('#mTitle').textContent = m.t; }
 function openTool(id, preset){
   if (!TOOLS_R(id)) return; cur = id; if (preset && id === 'cost') Object.assign(S.cost, preset);
   setModalHead(id); modal.classList.add('on'); document.body.style.overflow = 'hidden';
-  mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide'); modal.classList.toggle('full', id === 'kguide'); mBody.scrollTop = 0; TOOLS_R(id)();
+  mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide' || id === 'qmap'); modal.classList.toggle('full', id === 'kguide' || id === 'qmap'); mBody.scrollTop = 0; TOOLS_R(id)();
   if (id !== 'search') history.replaceState(null, '', '#t=' + id); track('pc_tool_open', {tool:id});
 }
 function closeTool(){ modal.classList.remove('on', 'full'); document.body.style.overflow = ''; cur = null; history.replaceState(null, '', location.pathname + location.search); mBody.innerHTML = ''; }
@@ -534,6 +539,7 @@ function rChat(){
 function kidsFrame(file, w, title){ mBody.innerHTML = `<div style="height:100%;display:flex;justify-content:center;background:var(--paper)"><iframe class="frame" style="width:${w};box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(20,60,58,.12)" src="${file}${langQ()}" title="${esc(title)}"></iframe></div>`; }
 function rKchat(){ kidsFrame('kids-chatbot.html', 'min(560px,100%)', KD().ct); }
 function rKguide(){ kidsFrame('kids-guide.html', '100%', KD().gt); }
+function rQmap(){ mBody.innerHTML = `<div style="height:100%;display:flex;background:#07140f"><iframe class="frame" style="width:100%" src="${QMAP_URL}" title="${esc(QMD().t)}" allow="fullscreen" allowfullscreen></iframe></div>`; }
 
 /* ═══ 사이트 검색 ═══ */
 function searchIndex(){

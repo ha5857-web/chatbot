@@ -551,6 +551,15 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
         <div class="card-ar">›</div>
       </button>
 
+      <button class="card" onclick="toQmap()">
+        <div class="card-ico">🗺️</div>
+        <div class="card-b">
+          <div class="card-t" id="qmT">자라다 질문 지도</div>
+          <div class="card-d" id="qmD">키·사춘기·성장호르몬·비만, 부모님이 자주 묻는 45가지 질문을 원장님 영상으로 확인하세요</div>
+        </div>
+        <div class="card-ar">›</div>
+      </button>
+
       <div class="grid-h" id="ghKids">우리 아이 건강 상식</div>
       <button class="card" onclick="toKids('chat')">
         <div class="card-ico">🩺</div>
@@ -3217,6 +3226,39 @@ function applyKids(){
   var h = (location.hash || '').replace('#','');
   if (h === 'kids') setTimeout(function(){ toKids('chat'); }, 450);
   if (h === 'kidsguide') setTimeout(function(){ toKids('guide'); }, 450);
+})();
+</script>
+  <!-- ═══ 자라다 질문 지도 전체화면 오버레이 (영상은 remote_jarada/qmap 에 있음) ═══ -->
+  <div class="chat-ov" id="qmapOv">
+    <div class="chat-ov-bar">
+      <button class="chat-ov-x" onclick="closeQmap()" aria-label="닫기">✕</button>
+    </div>
+    <iframe id="qmapFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank" title="자라다 질문 지도" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+<script>
+/* ═══ 자라다 질문 지도 (45개 질문 · 원장님 설명 영상) ═══ */
+const QMAP_URL = "https://ha5857-web.github.io/remote_jarada/qmap/";
+const QMAP_TX = {"ko": {"t": "자라다 질문 지도", "d": "키·사춘기·성장호르몬·비만, 부모님이 자주 묻는 45가지 질문을 원장님 영상으로 확인하세요"}, "en": {"t": "Jarada Question Map", "d": "45 questions parents often ask about height, puberty, growth hormone and obesity, answered by Dr. Ha on video (in Korean)"}, "zh": {"t": "佳拉达问题地图", "d": "身高、青春期、生长激素、肥胖——家长常问的45个问题，由院长用视频解答（韩语）"}, "zh-TW": {"t": "佳拉達問題地圖", "d": "身高、青春期、生長激素、肥胖——家長常問的45個問題，由院長用影片解答（韓語）"}, "ja": {"t": "ジャラダ質問マップ", "d": "身長・思春期・成長ホルモン・肥満について、保護者がよく尋ねる45の質問に院長が動画でお答えします（韓国語）"}, "vi": {"t": "Bản đồ câu hỏi Jarada", "d": "45 câu hỏi phụ huynh hay hỏi về chiều cao, dậy thì, hormone tăng trưởng và béo phì, được bác sĩ giải đáp bằng video (tiếng Hàn)"}, "th": {"t": "แผนที่คำถามจาราดา", "d": "45 คำถามที่ผู้ปกครองถามบ่อยเรื่องส่วนสูง วัยแรกรุ่น ฮอร์โมนการเจริญเติบโต และโรคอ้วน คุณหมอตอบด้วยวิดีโอ (ภาษาเกาหลี)"}, "id": {"t": "Peta Pertanyaan Jarada", "d": "45 pertanyaan yang sering diajukan orang tua tentang tinggi badan, pubertas, hormon pertumbuhan, dan obesitas, dijawab dokter lewat video (bahasa Korea)"}, "es": {"t": "Mapa de preguntas Jarada", "d": "45 preguntas frecuentes de los padres sobre estatura, pubertad, hormona de crecimiento y obesidad, respondidas en video por el Dr. Ha (en coreano)"}, "ar": {"t": "خريطة أسئلة جارادا", "d": "45 سؤالًا يطرحها الآباء كثيرًا عن الطول والبلوغ وهرمون النمو والسمنة، يجيب عنها الطبيب بالفيديو (باللغة الكورية)"}, "mn": {"t": "Жарада асуултын зураглал", "d": "Өндөр, бэлгийн бойжилт, өсөлтийн даавар, таргалалтын талаар эцэг эхчүүдийн түгээмэл 45 асуултад эмч видеогоор хариулна (солонгос хэлээр)"}};
+function toQmap(){
+  var fr = document.getElementById('qmapFrame');
+  if (fr.getAttribute('data-u') !== QMAP_URL) { fr.src = QMAP_URL; fr.setAttribute('data-u', QMAP_URL); }
+  document.getElementById('qmapOv').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  try { if (typeof gtag === 'function') gtag('event', 'qmap_open', {lang: LANG}); } catch(e) {}
+}
+function closeQmap(){
+  document.getElementById('qmapOv').classList.remove('on'); document.body.style.overflow = '';
+  /* 다른 사이트(github.io) 페이지라 영상을 직접 멈출 수 없어 페이지를 다시 불러 재생을 끝냅니다 */
+  var fr = document.getElementById('qmapFrame'); fr.src = 'about:blank'; fr.removeAttribute('data-u');
+}
+function applyQmap(){
+  var q = QMAP_TX[LANG] || QMAP_TX.en, set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+  set('qmT', q.t); set('qmD', q.d);
+}
+(function(){
+  var _at = applyText; applyText = function(){ _at.apply(this, arguments); applyQmap(); };
+  applyQmap();
+  if ((location.hash || '') === '#qmap') setTimeout(toQmap, 450);
 })();
 </script>
 </body>
