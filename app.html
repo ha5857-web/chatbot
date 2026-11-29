@@ -3258,8 +3258,44 @@ function applyQmap(){
 (function(){
   var _at = applyText; applyText = function(){ _at.apply(this, arguments); applyQmap(); };
   applyQmap();
-  if ((location.hash || '') === '#qmap') setTimeout(toQmap, 450);
+  var h = location.hash || '';
+  if (h === '#qmap') setTimeout(toQmap, 450);
+  if (/^#reader=/.test(h)) setTimeout(function(){ toReaderAt(decodeURIComponent(h.slice(8))); }, 600);
 })();
+/* ═══ 질문 지도 → 전자책(보호자 안내서)의 해당 장으로 ═══
+   q = "1-4|골연령 검사 완전 가이드" (책 장 번호|장 제목). 본문은 암호화돼 있어 구조를 바꾸지 않고, 열린 화면에서 그 제목을 찾아 누르거나 그 자리로 옮깁니다. 못 찾으면 그냥 처음(목차)에서 열립니다. */
+window.__jrdGoto = null;
+function toReaderAt(q){ window.__jrdGoto = q || null; toReader(); }
+(function(){
+  var _sr = showReader;
+  showReader = function(){ _sr.apply(this, arguments); var q = window.__jrdGoto; if (q) { window.__jrdGoto = null; readerGoto(q, 0); } };
+})();
+function readerGoto(q, tries){
+  var root = document.getElementById('readerHost').shadowRoot; if (!root) return;
+  var parts = String(q).split('|'), num = parts[0] || '', title = parts[1] || '';
+  var norm = function(x){ return String(x || '').replace(/[\s「」『』.,:?？·()（）]/g, '').toLowerCase(); };
+  var want = norm(title), wantN = num.replace('-', '');
+  var hits = [];
+  root.querySelectorAll('*').forEach(function(e){
+    if (e.children.length > 3) return; var tx = norm(e.textContent); if (!tx || tx.length > 90) return;
+    if ((want && tx.indexOf(want) >= 0) || (num && new RegExp('^' + num.replace('-', '[-.]') + '(?!\\d)').test(String(e.textContent || '').trim()) && tx.length > wantN.length + 2)) hits.push(e);
+  });
+  if (!hits.length) { if (tries < 12) setTimeout(function(){ readerGoto(q, tries + 1); }, 350); return; }
+  var leaf = hits.filter(function(e){ return !hits.some(function(o){ return o !== e && e.contains(o); }); });
+  var first = leaf[0], cl = first.closest('a,button,li,[onclick],[role=button],[data-i],[data-ch],[data-id]') || first;
+  try { cl.click(); } catch(e) {}
+  setTimeout(function(){
+    var vis = leaf.filter(function(e){ var r = e.getBoundingClientRect(); return r.height > 0 && e !== first; });
+    var tgt = vis[0] || first; try { tgt.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch(e) {}
+  }, 450);
+  try { if (typeof gtag === 'function') gtag('event', 'qmap_ebook', { ch: num }); } catch(e) {}
+}
+/* 질문 지도(다른 주소의 페이지)가 앱 안에서 열렸다고 알려 오면 → 전자책 버튼을 앱 안에서 처리하겠다고 답합니다 */
+window.addEventListener('message', function(e){
+  if (!/^https:\/\/ha5857-web\.github\.io$/.test(e.origin) || !e.data) return;
+  if (e.data.type === 'jrd-qmap-ready') { try { e.source.postMessage({ type: 'jrd-host', reader: true }, e.origin); } catch(_) {} }
+  if (e.data.type === 'jrd-reader') { closeQmap(); toReaderAt(String(e.data.q || '').slice(0, 120)); }
+});
 </script>
 </body>
 </html>
