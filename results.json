@@ -1,0 +1,560 @@
+[
+ {
+  "step": "00_control_w3c",
+  "note": "",
+  "scrolled": false,
+  "changed": {},
+  "scrollables": [],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV < BODY < HTML"
+  }
+ },
+ {
+  "step": "00_control_mobile",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    551
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV < BODY < HTML"
+  }
+ },
+ {
+  "step": "00_control_drag",
+  "note": "",
+  "scrolled": false,
+  "changed": {},
+  "scrollables": [],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV < BODY < HTML"
+  }
+ },
+ {
+  "step": "01_home_first_visit",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    583
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV#qmD.card-d < DIV.card-b < BUTTON.card < DIV.grid < DIV#v-home.view.on"
+  }
+ },
+ {
+  "step": "02_home",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    681
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV#kcT.card-t < DIV.card-b < BUTTON.card < DIV.grid < DIV#v-home.view.on"
+  }
+ },
+ {
+  "step": "03_view_faq",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    702
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.faq-q < DIV.faq-i < DIV#faqList.faq < DIV#v-faq.view.on < DIV#main.main"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.faq-q < DIV.faq-i < DIV#faqList.faq < DIV#v-faq.view.on < DIV#main.main"
+  }
+ },
+ {
+  "step": "10_chat_inside_first",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top/chatFrame #opts:25": [
+    0,
+    105
+   ]
+  },
+  "scrollables": [
+   "top/chatFrame #opts:25"
+  ],
+  "before": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#chatFrame.chat-ov-frame.chat-ov-frame-fill < DIV#chatOv.chat-ov.ifr < BODY < HTML"
+  },
+  "after": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#chatFrame.chat-ov-frame.chat-ov-frame-fill < DIV#chatOv.chat-ov.ifr < BODY < HTML"
+  }
+ },
+ {
+  "step": "11_chat_inside",
+  "note": "",
+  "scrolled": false,
+  "changed": {},
+  "scrollables": [
+   "top/chatFrame #opts:25"
+  ],
+  "before": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#chatFrame.chat-ov-frame.chat-ov-frame-fill < DIV#chatOv.chat-ov.ifr < BODY < HTML"
+  },
+  "after": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#chatFrame.chat-ov-frame.chat-ov-frame-fill < DIV#chatOv.chat-ov.ifr < BODY < HTML"
+  }
+ },
+ {
+  "step": "12_chat_after_close",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    667
+   ],
+   "top/chatFrame #opts:25": [
+    105,
+    89
+   ]
+  },
+  "scrollables": [
+   "top doc",
+   "top/chatFrame #opts:25"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV#kcT.card-t < DIV.card-b < BUTTON.card < DIV.grid < DIV#v-home.view.on"
+  }
+ },
+ {
+  "step": "10_cal_inside_first",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    667
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.child-profile-bar < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.day-cell < DIV#calendar-10.calendar < DIV#month-10.month-card.active < DIV#monthsContainer < DIV.container"
+  }
+ },
+ {
+  "step": "11_cal_inside",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    667,
+    1332
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.day-cell < DIV#calendar-10.calendar < DIV#month-10.month-card.active < DIV#monthsContainer < DIV.container"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.growth-chart-section < DIV.content-slide < DIV#contentSlider-10.content-slider < DIV.content-slider-wrap < DIV#month-10.month-card.active"
+  }
+ },
+ {
+  "step": "12_cal_after_close",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    681
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.child-profile-bar < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV#calendar-10.calendar < DIV#month-10.month-card.active < DIV#monthsContainer < DIV.container < BODY"
+  }
+ },
+ {
+  "step": "10_manual_inside_first",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top #manOv:608": [
+    0,
+    244
+   ]
+  },
+  "scrollables": [
+   "top #manOv:608"
+  ],
+  "before": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "BUTTON.mv-it.on < DIV.mv-list < DIV.mv < DIV#manBody < DIV#manOv.chat-ov.on"
+  },
+  "after": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "BUTTON.mv-it < DIV.mv-list < DIV.mv < DIV#manBody < DIV#manOv.chat-ov.on"
+  }
+ },
+ {
+  "step": "11_manual_inside",
+  "note": "",
+  "scrolled": false,
+  "changed": {},
+  "scrollables": [
+   "top #manOv:608"
+  ],
+  "before": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "BUTTON.mv-it < DIV.mv-list < DIV.mv < DIV#manBody < DIV#manOv.chat-ov.on"
+  },
+  "after": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "BUTTON.mv-it < DIV.mv-list < DIV.mv < DIV#manBody < DIV#manOv.chat-ov.on"
+  }
+ },
+ {
+  "step": "12_manual_after_close",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    665
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "BUTTON.card < DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY"
+  }
+ },
+ {
+  "step": "10_video_inside_first",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top #vgOv:595": [
+    0,
+    386
+   ]
+  },
+  "scrollables": [
+   "top #vgOv:595"
+  ],
+  "before": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#vgFrame.chat-ov-frame.chat-ov-frame-fill < DIV#vgOv.chat-ov.on < BODY < HTML"
+  },
+  "after": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#vgFrame.chat-ov-frame.chat-ov-frame-fill < DIV#vgOv.chat-ov.on < BODY < HTML"
+  }
+ },
+ {
+  "step": "11_video_inside",
+  "note": "",
+  "scrolled": false,
+  "changed": {},
+  "scrollables": [
+   "top #vgOv:595"
+  ],
+  "before": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#vgFrame.chat-ov-frame.chat-ov-frame-fill < DIV#vgOv.chat-ov.on < BODY < HTML"
+  },
+  "after": {
+   "lock": "hidden|hidden",
+   "tour": false,
+   "h": 714,
+   "atCenter": "IFRAME#vgFrame.chat-ov-frame.chat-ov-frame-fill < DIV#vgOv.chat-ov.on < BODY < HTML"
+  }
+ },
+ {
+  "step": "12_video_after_close",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    668
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV#kcT.card-t < DIV.card-b < BUTTON.card < DIV.grid < DIV#v-home.view.on"
+  }
+ },
+ {
+  "step": "20_remote_first",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    686
+   ],
+   "top HTML:0": [
+    0,
+    686
+   ]
+  },
+  "scrollables": [
+   "top doc",
+   "top HTML:0"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.body < DIV.gate-card < DIV#consentGate.gate-ov < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.body < DIV.gate-card < DIV#consentGate.gate-ov < BODY < HTML"
+  }
+ },
+ {
+  "step": "21_remote",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    686,
+    726
+   ],
+   "top HTML:0": [
+    686,
+    726
+   ]
+  },
+  "scrollables": [
+   "top doc",
+   "top HTML:0"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.body < DIV.gate-card < DIV#consentGate.gate-ov < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.body < DIV.gate-card < DIV#consentGate.gate-ov < BODY < HTML"
+  }
+ },
+ {
+  "step": "22_remote_calendar",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    658
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.child-profile-bar < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV.day-cell < DIV#calendar-10.calendar < DIV#month-10.month-card.active < DIV#monthsContainer < DIV.container"
+  }
+ },
+ {
+  "step": "30_live_home",
+  "note": "",
+  "scrolled": true,
+  "changed": {
+   "top doc": [
+    0,
+    585
+   ]
+  },
+  "scrollables": [
+   "top doc"
+  ],
+  "before": {
+   "lock": "|",
+   "tour": false,
+   "h": 714,
+   "atCenter": "DIV.grid < DIV#v-home.view.on < DIV#main.main < BODY < HTML"
+  },
+  "after": {
+   "lock": "|",
+   "tour": false,
+   "h": 754,
+   "atCenter": "DIV#qmD.card-d < DIV.card-b < BUTTON.card < DIV.grid < DIV#v-home.view.on"
+  }
+ }
+]
