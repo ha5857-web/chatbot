@@ -577,6 +577,14 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
         </div>
         <div class="card-ar">›</div>
       </button>
+      <button class="card" onclick="toKids('map')">
+        <div class="card-ico">🌌</div>
+        <div class="card-b">
+          <div class="card-t" id="kmT">보호자 안내서 3D 지도</div>
+          <div class="card-d" id="kmD">1,665개 질문을 별자리 지도로 한눈에 — 눌러서 바로 답을 읽어보세요</div>
+        </div>
+        <div class="card-ar">›</div>
+      </button>
 
       <div class="grid-h" id="ghFirst">처음 오시기 전에</div>
       <button class="card" onclick="go('ins')">
@@ -3195,20 +3203,20 @@ JRDTour.define('ins', Object.assign({}, jtCommon, {
 <script>
 /* ═══ 일반 소아과 상식 챗봇·보호자 안내서 (kids-chatbot.html / kids-guide.html) ═══ */
 const KIDS = {
- "ko":{"gh":"우리 아이 건강 상식","ct":"소아과 상식 챗봇","cd":"열·감기·장염·피부·발달 등 엄마들이 자주 묻는 소아과 질문","gt":"소아과 보호자 안내서","gd":"응급부터 발달까지 일반 소아과 Q&A를 책처럼 읽어보세요"},
- "en":{"gh":"Everyday Child Health","ct":"Pediatric Q&A Chatbot","cd":"Fever, colds, stomach bugs, skin, development — common parent questions","gt":"Pediatric Parent Guide","gd":"Read general pediatric Q&A, from emergencies to development, like a book"},
- "zh":{"gh":"儿童健康常识","ct":"儿科常识聊天机器人","cd":"发烧、感冒、肠胃炎、皮肤、发育等家长常问的儿科问题","gt":"儿科家长指南","gd":"从急症到发育，像读书一样阅读儿科常见问答"},
- "zh-TW":{"gh":"兒童健康常識","ct":"兒科常識聊天機器人","cd":"發燒、感冒、腸胃炎、皮膚、發育等家長常問的兒科問題","gt":"兒科家長指南","gd":"從急症到發育，像讀書一樣閱讀兒科常見問答"},
- "ja":{"gh":"子どもの健康の基礎知識","ct":"小児科Q&Aチャットボット","cd":"発熱・風邪・胃腸炎・皮膚・発達など、保護者からよくある質問","gt":"小児科 保護者ガイド","gd":"救急から発達まで、小児科のQ&Aを本のように読めます"},
- "vi":{"gh":"Kiến thức sức khỏe trẻ em","ct":"Chatbot hỏi đáp nhi khoa","cd":"Sốt, cảm lạnh, viêm dạ dày ruột, da, phát triển — câu hỏi phụ huynh hay gặp","gt":"Cẩm nang nhi khoa cho phụ huynh","gd":"Đọc hỏi đáp nhi khoa chung, từ cấp cứu đến phát triển, như một cuốn sách"},
- "th":{"gh":"ความรู้สุขภาพเด็ก","ct":"แชทบอตถาม-ตอบกุมารเวช","cd":"ไข้ หวัด ท้องเสีย ผิวหนัง พัฒนาการ — คำถามที่พ่อแม่ถามบ่อย","gt":"คู่มือกุมารเวชสำหรับผู้ปกครอง","gd":"อ่านถาม-ตอบกุมารเวชทั่วไป ตั้งแต่เหตุฉุกเฉินถึงพัฒนาการ เหมือนอ่านหนังสือ"},
- "id":{"gh":"Pengetahuan Kesehatan Anak","ct":"Chatbot Tanya Jawab Pediatri","cd":"Demam, pilek, muntaber, kulit, perkembangan — pertanyaan umum orang tua","gt":"Panduan Pediatri untuk Orang Tua","gd":"Baca tanya jawab pediatri umum, dari kegawatan hingga perkembangan, seperti buku"},
- "es":{"gh":"Salud infantil cotidiana","ct":"Chatbot de pediatría","cd":"Fiebre, resfriados, gastroenteritis, piel, desarrollo — preguntas frecuentes de padres","gt":"Guía pediátrica para padres","gd":"Lea preguntas y respuestas de pediatría general, de urgencias a desarrollo, como un libro"},
- "ar":{"gh":"صحة الطفل اليومية","ct":"روبوت أسئلة طب الأطفال","cd":"الحمى والزكام والنزلات المعوية والجلد والنمو — أسئلة الوالدين الشائعة","gt":"دليل طب الأطفال للوالدين","gd":"اقرأ أسئلة وأجوبة طب الأطفال العامة، من الطوارئ إلى النمو، ككتاب"},
- "mn":{"gh":"Хүүхдийн эрүүл мэндийн мэдлэг","ct":"Хүүхдийн эмчийн асуулт-хариултын чатбот","cd":"Халуурал, ханиад, гэдэсний халдвар, арьс, хөгжил — эцэг эхийн түгээмэл асуулт","gt":"Хүүхдийн эмчийн эцэг эхийн гарын авлага","gd":"Яаралтай тусламжаас хөгжил хүртэлх хүүхдийн ерөнхий асуулт-хариултыг ном шиг уншаарай"}
+ "ko":{"gh":"우리 아이 건강 상식","ct":"소아과 상식 챗봇","cd":"열·감기·장염·피부·발달 등 엄마들이 자주 묻는 소아과 질문","gt":"소아과 보호자 안내서","gd":"응급부터 발달까지 일반 소아과 Q&A를 책처럼 읽어보세요","mt":"보호자 안내서 3D 지도","md":"1,665개 질문을 별자리 지도로 한눈에 — 눌러서 바로 답을 읽어보세요"},
+ "en":{"gh":"Everyday Child Health","ct":"Pediatric Q&A Chatbot","cd":"Fever, colds, stomach bugs, skin, development — common parent questions","gt":"Pediatric Parent Guide","gd":"Read general pediatric Q&A, from emergencies to development, like a book","mt":"Parent Guide 3D Map","md":"All 1,665 questions as a 3D star map — tap any one to read the answer"},
+ "zh":{"gh":"儿童健康常识","ct":"儿科常识聊天机器人","cd":"发烧、感冒、肠胃炎、皮肤、发育等家长常问的儿科问题","gt":"儿科家长指南","gd":"从急症到发育，像读书一样阅读儿科常见问答","mt":"家长指南 3D 地图","md":"1,665 个问题一图尽览，点击即可阅读答案"},
+ "zh-TW":{"gh":"兒童健康常識","ct":"兒科常識聊天機器人","cd":"發燒、感冒、腸胃炎、皮膚、發育等家長常問的兒科問題","gt":"兒科家長指南","gd":"從急症到發育，像讀書一樣閱讀兒科常見問答","mt":"家長指南 3D 地圖","md":"1,665 個問題一圖盡覽，點選即可閱讀答案"},
+ "ja":{"gh":"子どもの健康の基礎知識","ct":"小児科Q&Aチャットボット","cd":"発熱・風邪・胃腸炎・皮膚・発達など、保護者からよくある質問","gt":"小児科 保護者ガイド","gd":"救急から発達まで、小児科のQ&Aを本のように読めます","mt":"保護者ガイド 3Dマップ","md":"1,665の質問を星図のように一望。タップして答えを読めます"},
+ "vi":{"gh":"Kiến thức sức khỏe trẻ em","ct":"Chatbot hỏi đáp nhi khoa","cd":"Sốt, cảm lạnh, viêm dạ dày ruột, da, phát triển — câu hỏi phụ huynh hay gặp","gt":"Cẩm nang nhi khoa cho phụ huynh","gd":"Đọc hỏi đáp nhi khoa chung, từ cấp cứu đến phát triển, như một cuốn sách","mt":"Bản đồ 3D cẩm nang phụ huynh","md":"Toàn bộ 1.665 câu hỏi trên bản đồ sao 3D — chạm để đọc câu trả lời"},
+ "th":{"gh":"ความรู้สุขภาพเด็ก","ct":"แชทบอตถาม-ตอบกุมารเวช","cd":"ไข้ หวัด ท้องเสีย ผิวหนัง พัฒนาการ — คำถามที่พ่อแม่ถามบ่อย","gt":"คู่มือกุมารเวชสำหรับผู้ปกครอง","gd":"อ่านถาม-ตอบกุมารเวชทั่วไป ตั้งแต่เหตุฉุกเฉินถึงพัฒนาการ เหมือนอ่านหนังสือ","mt":"แผนที่ 3 มิติของคู่มือผู้ปกครอง","md":"คำถามทั้ง 1,665 ข้อในแผนที่ดาว 3 มิติ — แตะเพื่ออ่านคำตอบ"},
+ "id":{"gh":"Pengetahuan Kesehatan Anak","ct":"Chatbot Tanya Jawab Pediatri","cd":"Demam, pilek, muntaber, kulit, perkembangan — pertanyaan umum orang tua","gt":"Panduan Pediatri untuk Orang Tua","gd":"Baca tanya jawab pediatri umum, dari kegawatan hingga perkembangan, seperti buku","mt":"Peta 3D Panduan Orang Tua","md":"1.665 pertanyaan dalam peta bintang 3D — ketuk untuk membaca jawabannya"},
+ "es":{"gh":"Salud infantil cotidiana","ct":"Chatbot de pediatría","cd":"Fiebre, resfriados, gastroenteritis, piel, desarrollo — preguntas frecuentes de padres","gt":"Guía pediátrica para padres","gd":"Lea preguntas y respuestas de pediatría general, de urgencias a desarrollo, como un libro","mt":"Mapa 3D de la guía para padres","md":"Las 1.665 preguntas en un mapa estelar 3D: toque una para leer la respuesta"},
+ "ar":{"gh":"صحة الطفل اليومية","ct":"روبوت أسئلة طب الأطفال","cd":"الحمى والزكام والنزلات المعوية والجلد والنمو — أسئلة الوالدين الشائعة","gt":"دليل طب الأطفال للوالدين","gd":"اقرأ أسئلة وأجوبة طب الأطفال العامة، من الطوارئ إلى النمو، ككتاب","mt":"الخريطة ثلاثية الأبعاد لدليل الوالدين","md":"جميع الأسئلة الـ1665 في خريطة نجوم ثلاثية الأبعاد — اضغط على أي سؤال لقراءة الإجابة"},
+ "mn":{"gh":"Хүүхдийн эрүүл мэндийн мэдлэг","ct":"Хүүхдийн эмчийн асуулт-хариултын чатбот","cd":"Халуурал, ханиад, гэдэсний халдвар, арьс, хөгжил — эцэг эхийн түгээмэл асуулт","gt":"Хүүхдийн эмчийн эцэг эхийн гарын авлага","gd":"Яаралтай тусламжаас хөгжил хүртэлх хүүхдийн ерөнхий асуулт-хариултыг ном шиг уншаарай","mt":"Эцэг эхийн гарын авлагын 3D газрын зураг","md":"1,665 асуултыг 3D одны зургаар — дарж хариултыг уншина уу"}
 };
 function toKids(w){
-  var url = (w === 'guide' ? 'kids-guide.html' : 'kids-chatbot.html') + '?lang=' + encodeURIComponent(LANG);
+  var url = (w === 'guide' ? 'kids-guide.html' : w === 'map' ? 'kids-map.html' : 'kids-chatbot.html') + '?lang=' + encodeURIComponent(LANG);
   var fr = document.getElementById('kidsFrame');
   if (fr.getAttribute('data-u') !== url) { fr.src = url; fr.setAttribute('data-u', url); }
   document.getElementById('kidsOv').classList.add('on');
@@ -3218,7 +3226,7 @@ function toKids(w){
 function closeKids(){ document.getElementById('kidsOv').classList.remove('on'); document.body.style.overflow = ''; }
 function applyKids(){
   var k = KIDS[LANG] || KIDS.ko, set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
-  set('ghKids', k.gh); set('kcT', k.ct); set('kcD', k.cd); set('kgT', k.gt); set('kgD', k.gd);
+  set('ghKids', k.gh); set('kcT', k.ct); set('kcD', k.cd); set('kgT', k.gt); set('kgD', k.gd); set('kmT', k.mt); set('kmD', k.md);
 }
 (function(){
   var _at = applyText; applyText = function(){ _at.apply(this, arguments); applyKids(); };
@@ -3226,6 +3234,7 @@ function applyKids(){
   var h = (location.hash || '').replace('#','');
   if (h === 'kids') setTimeout(function(){ toKids('chat'); }, 450);
   if (h === 'kidsguide') setTimeout(function(){ toKids('guide'); }, 450);
+  if (h === 'kidsmap') setTimeout(function(){ toKids('map'); }, 450);
 })();
 </script>
   <!-- ═══ 자라다 질문 지도 전체화면 오버레이 (영상은 remote_jarada/qmap 에 있음) ═══ -->

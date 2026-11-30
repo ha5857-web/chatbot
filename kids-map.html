@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07140f">
+<title>보호자 안내서 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 소아과 보호자 안내서 3D 지도
+   지도: 질문 지도(qmap)와 같은 밤하늘 톤. 13개 장 = 13개 성운, 주제 = 별무리, 질문 = 별.
+   읽기: 밝은 종이 패널(안내서 전자책과 같은 글 색) */
+:root{color-scheme:dark;--ink:#f2efe6;--mut:#9fb3aa;--line:rgba(242,239,230,.13);--card:#0f211b;--card2:#16302a;--or:#e9a23b;
+--paper:#fbfaf6;--pink:#1d2b2a;--q:#b5452b;--bar:#17423E;--brand:#1F6B66;--pm:#5f6d6a;--pl:#e2e6df;--box:#eef2eb;
+--fn:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans","Noto Sans Thai","Noto Sans Arabic","Noto Sans SC","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#123127 0%,#0a1c16 45%,#050e0b 100%);color:var(--ink);font:16px/1.55 var(--fn);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#cv:active{cursor:grabbing}
+
+/* 머리글 */
+#hd{position:fixed;top:0;left:0;right:0;z-index:4;padding:calc(env(safe-area-inset-top) + 12px) max(3vw,12px) 0;pointer-events:none}
+.top{display:flex;align-items:center;gap:10px}
+.ib{pointer-events:auto;flex:none;height:44px;min-width:44px;padding:0 13px;border-radius:22px;border:1px solid var(--line);background:rgba(10,28,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:14px}
+.ib:hover{background:rgba(30,60,48,.85)}
+.ib svg{width:19px;height:19px;flex:none}
+.ib[hidden]{display:none}
+.ttl{flex:1;min-width:0}
+h1{margin:0;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{margin:2px 0 0;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg{position:relative;padding:0;width:44px}
+.lg select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px;width:100%}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 0 8px;pointer-events:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--line);background:rgba(10,28,22,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13.5px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:#0b1a15;border-color:var(--ink)}
+
+#hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);z-index:3;font-size:13px;color:var(--mut);background:rgba(10,28,22,.75);padding:8px 14px;border-radius:18px;border:1px solid var(--line);transition:opacity .6s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+
+/* 장·주제 목록 패널 */
+#pn{position:fixed;z-index:5;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .32s cubic-bezier(.2,.8,.2,1),height .28s ease}
+#pn .grab{flex:none;height:22px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+#pn .grab::before{content:"";width:40px;height:4px;border-radius:2px;background:rgba(242,239,230,.28)}
+#pnb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:2px 16px calc(env(safe-area-inset-bottom) + 18px)}
+#pnb::-webkit-scrollbar{width:6px}#pnb::-webkit-scrollbar-thumb{background:rgba(242,239,230,.18);border-radius:3px}
+.ph{padding:2px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mut);border:0;background:none;padding:4px 0}
+.crumb i{width:8px;height:8px;border-radius:50%;flex:none}
+button.crumb:hover{color:var(--ink)}
+.ph h2{margin:2px 0 0;font-size:19px;line-height:1.3;font-weight:700}
+.ph p{margin:6px 0 0;font-size:13.5px;color:var(--mut);line-height:1.55}
+.ph .ct{margin-top:8px;font-size:12px;color:var(--or)}
+.grp{margin:14px 2px 4px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.it{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 10px;margin:2px 0;border-radius:12px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.it:hover{background:var(--card2)}
+.it.on{background:var(--ink);color:#0b1a15}
+.it .tg{display:inline-block;font-size:11px;font-weight:700;color:var(--or);margin-inline-end:6px}
+.it.on .tg{color:var(--q)}
+.tc{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:1px solid var(--line);background:rgba(255,255,255,.02);padding:12px 12px;margin:8px 0;border-radius:14px}
+.tc:hover{background:var(--card2)}
+.tc i{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+.tc b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.tc span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+.tc em{font-style:normal;font-size:11.5px;color:var(--or);margin-top:4px;display:block}
+
+/* 읽기 패널 (밝은 종이) */
+#rd{position:fixed;z-index:20;background:var(--paper);color:var(--pink);display:flex;flex-direction:column;box-shadow:0 -10px 60px rgba(0,0,0,.5);transition:transform .34s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+#rd.on{visibility:visible}
+.rh{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--pl);background:var(--paper)}
+.rh .rc{flex:1;min-width:0;font-size:12.5px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+.rh .rc i{width:8px;height:8px;border-radius:50%;flex:none}
+.rh .rn{flex:none;font-size:12px;color:var(--pm);font-variant-numeric:tabular-nums}
+.x{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid var(--pl);background:#fff;color:var(--pink);font-size:18px;display:grid;place-items:center}
+.x:hover{background:var(--box)}
+#rb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:24px 24px 40px}
+#rb .sec{font-size:12.5px;font-weight:700;color:var(--brand);letter-spacing:.02em}
+#rb .tipb{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--bar);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+#rb h2{margin:8px 0 0;font-size:23px;line-height:1.4;color:var(--q);font-weight:700;letter-spacing:-.01em}
+#rb .lead{margin:16px 0 0;border-inline-start:4px solid var(--bar);padding:2px 0 2px 14px;padding-inline:14px 0;font-size:17px;font-weight:600;line-height:1.7;color:#1b2725}
+#rb p{margin:14px 0 0;font-size:16px;line-height:1.9;color:#2a3634}
+#rb ul{margin:12px 0 0;padding-inline-start:22px}
+#rb li{margin-top:6px;font-size:16px;line-height:1.8;color:#2a3634}
+#rb .note{margin-top:30px;padding:12px 14px;border-radius:10px;background:var(--box);font-size:13px;line-height:1.6;color:var(--pm)}
+#rb .tipwrap{background:var(--box);border-radius:10px;padding:14px 16px 18px;margin-top:10px}
+.rf{flex:none;display:flex;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--pl);background:var(--paper)}
+.rf button{flex:1;height:46px;border-radius:23px;border:1px solid var(--pl);background:#fff;color:var(--brand);font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.rf button:hover{background:var(--box)}
+.rf button:disabled{opacity:.35;cursor:default}
+.rf .nx{background:var(--brand);color:#fff;border-color:var(--brand)}
+.rf .nx:hover{background:var(--bar)}
+
+/* 검색 */
+#sr{position:fixed;inset:0;z-index:30;background:rgba(5,14,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) max(3vw,12px) 0}
+#sr.on{display:flex}
+.sbox{display:flex;gap:10px;align-items:center;max-width:760px;width:100%;margin:0 auto}
+#si{flex:1;height:48px;border-radius:24px;border:1px solid rgba(242,239,230,.25);background:var(--card);padding:0 18px;font-size:16px;outline:none}
+#si:focus{border-color:var(--or)}
+#sl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;max-width:760px;width:100%;margin:10px auto 0;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+.sres{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 6px}
+.sres:hover{background:var(--card)}
+.sres i{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}
+.sres b{display:block;font-weight:500;font-size:15px;line-height:1.45}
+.sres small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.sres mark{background:rgba(233,162,59,.35);color:inherit;border-radius:3px}
+.sres.tp b{font-weight:700}
+.none{color:var(--mut);text-align:center;padding:40px 0;font-size:14px}
+
+#ld{position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:20px}
+#ld button{margin-top:14px;height:42px;padding:0 18px;border-radius:21px;border:1px solid var(--line);background:var(--card)}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(242,239,230,.15);border-top-color:var(--or);margin:0 auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* 휴대폰: 아래에서 올라오는 시트 */
+@media (max-width:899px){
+ #pn{left:0;right:0;bottom:0;height:46dvh;border-radius:22px 22px 0 0;border-bottom:0;transform:translateY(105%)}
+ #pn.on{transform:none}
+ #pn.mini{height:calc(env(safe-area-inset-bottom) + 92px)}
+ #pn.mini #pnb{overflow:hidden}
+ #rd{left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 36px);border-radius:22px 22px 0 0;transform:translateY(105%)}
+ #rd.on{transform:none}
+ #rb{padding:20px 20px 36px}
+ #rb h2{font-size:21px}
+}
+/* 넓은 화면: 왼쪽 목록, 오른쪽 읽기 */
+@media (min-width:900px){
+ #pn{left:16px;top:130px;bottom:16px;width:344px;border-radius:18px;transform:translateX(calc(-100% - 24px))}
+ #pn.on{transform:none}
+ #pn .grab{display:none}
+ #pnb{padding-top:14px}
+ #rd{top:0;right:0;bottom:0;width:min(580px,46vw);transform:translateX(105%);border-left:1px solid var(--pl)}
+ #rd.on{transform:none}
+ [dir=rtl] #pn{left:auto;right:16px;transform:translateX(calc(100% + 24px))}
+ [dir=rtl] #pn.on{transform:none}
+ [dir=rtl] #rd{right:auto;left:0;transform:translateX(-105%);border-left:0;border-right:1px solid var(--pl)}
+ [dir=rtl] #rd.on{transform:none}
+ #rb{padding:34px 40px 50px}
+}
+@media (prefers-reduced-motion:reduce){#pn,#rd{transition:none}.spin{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="3D map"></canvas>
+
+<header id="hd">
+ <div class="top">
+  <button class="ib" id="bk" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="bkT"></span></button>
+  <div class="ttl"><h1 id="tt"></h1><p class="sub" id="st"></p></div>
+  <button class="ib" id="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  <label class="ib lg" id="lgw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="lng"></select></label>
+ </div>
+ <div class="chips" id="chips"></div>
+</header>
+
+<div id="hint"></div>
+
+<aside id="pn" aria-live="polite"><button class="grab" id="gb"></button><div id="pnb"></div></aside>
+
+<article id="rd" role="dialog" aria-labelledby="rq">
+ <div class="rh"><div class="rc" id="rc"></div><span class="rn" id="rn"></span><button class="x" id="rx">✕</button></div>
+ <div id="rb"></div>
+ <div class="rf"><button id="rp"></button><button class="nx" id="rnx"></button></div>
+</article>
+
+<div id="sr" role="dialog"><div class="sbox"><input id="si" type="search" autocomplete="off" enterkeyhint="search"><button class="x" id="sx" style="background:var(--card);color:var(--ink);border-color:var(--line)">✕</button></div><div id="sl"></div></div>
+
+<div id="ld"><div><div class="spin"></div><div id="ldT"></div></div></div>
+
+<script>
+"use strict";
+const UI={
+ko:{t:"보호자 안내서 지도",sub:"{c}개 장 · {p}개 주제 · {q}개 질문",all:"전체",search:"질문 검색",none:"찾는 질문이 없습니다",hint:"끌어서 돌려 보고, 장 이름을 눌러 들어가세요",back:"뒤로",prev:"이전 질문",next:"다음 질문",close:"닫기",qn:"{n}개 질문",tn:"{n}개 주제",load:"지도를 불러오는 중…",err:"불러오지 못했습니다. 다시 시도해 주세요",retry:"다시 시도",note:"일반적인 안내입니다. 아이 상태에 대한 판단은 진료 때 의사와 상의해 주세요.",hub:"보호자 안내서",tip:"핵심 정리",lang:"언어",list:"목록 펼치기·접기",hint2:"주제를 누르면 질문 별이 펼쳐집니다",hint3:"별이나 목록의 질문을 누르면 답을 읽을 수 있어요"},
+en:{t:"Parent Guide Map",sub:"{c} chapters · {p} topics · {q} questions",all:"All",search:"Search questions",none:"No matching questions",hint:"Drag to turn the map, tap a chapter to go in",back:"Back",prev:"Previous",next:"Next",close:"Close",qn:"{n} questions",tn:"{n} topics",load:"Loading the map…",err:"Couldn't load. Please try again",retry:"Try again",note:"General information only. Please talk with your child's doctor about your child's own situation.",hub:"Parent Guide",tip:"Key points",lang:"Language",list:"Show or hide the list",hint2:"Tap a topic to open its question stars",hint3:"Tap a star or a question in the list to read the answer"},
+zh:{t:"家长指南地图",sub:"{c}章 · {p}个主题 · {q}个问题",all:"全部",search:"搜索问题",none:"没有找到相关问题",hint:"拖动旋转地图，点击章节名进入",back:"返回",prev:"上一题",next:"下一题",close:"关闭",qn:"{n}个问题",tn:"{n}个主题",load:"正在加载地图…",err:"加载失败，请重试",retry:"重试",note:"本内容为一般信息。孩子的具体情况请在就诊时咨询医生。",hub:"家长指南",tip:"要点整理",lang:"语言",list:"展开或收起列表",hint2:"点击主题即可展开问题星",hint3:"点击星星或列表中的问题即可阅读答案"},
+zt:{t:"家長指南地圖",sub:"{c}章 · {p}個主題 · {q}個問題",all:"全部",search:"搜尋問題",none:"沒有找到相關問題",hint:"拖曳旋轉地圖，點選章節名稱進入",back:"返回",prev:"上一題",next:"下一題",close:"關閉",qn:"{n}個問題",tn:"{n}個主題",load:"正在載入地圖…",err:"載入失敗，請重試",retry:"重試",note:"本內容為一般資訊。孩子的具體情況請在就診時諮詢醫師。",hub:"家長指南",tip:"重點整理",lang:"語言",list:"展開或收合列表",hint2:"點選主題即可展開問題星",hint3:"點選星星或列表中的問題即可閱讀答案"},
+ja:{t:"保護者ガイドマップ",sub:"{c}章 · {p}トピック · {q}の質問",all:"すべて",search:"質問を検索",none:"該当する質問がありません",hint:"ドラッグで回転、章名をタップして入れます",back:"戻る",prev:"前の質問",next:"次の質問",close:"閉じる",qn:"{n}の質問",tn:"{n}トピック",load:"マップを読み込み中…",err:"読み込めませんでした。もう一度お試しください",retry:"再試行",note:"一般的な情報です。お子さまの状態については診察時に医師にご相談ください。",hub:"保護者ガイド",tip:"要点まとめ",lang:"言語",list:"リストの表示・非表示",hint2:"トピックをタップすると質問の星が広がります",hint3:"星かリストの質問をタップすると答えを読めます"},
+vi:{t:"Bản đồ cẩm nang phụ huynh",sub:"{c} chương · {p} chủ đề · {q} câu hỏi",all:"Tất cả",search:"Tìm câu hỏi",none:"Không tìm thấy câu hỏi phù hợp",hint:"Kéo để xoay bản đồ, chạm tên chương để vào",back:"Quay lại",prev:"Câu trước",next:"Câu sau",close:"Đóng",qn:"{n} câu hỏi",tn:"{n} chủ đề",load:"Đang tải bản đồ…",err:"Không tải được. Vui lòng thử lại",retry:"Thử lại",note:"Đây là thông tin chung. Hãy trao đổi với bác sĩ về tình trạng cụ thể của con bạn.",hub:"Cẩm nang",tip:"Điểm chính",lang:"Ngôn ngữ",list:"Mở hoặc thu gọn danh sách",hint2:"Chạm một chủ đề để mở các ngôi sao câu hỏi",hint3:"Chạm ngôi sao hoặc câu hỏi trong danh sách để đọc câu trả lời"},
+th:{t:"แผนที่คู่มือผู้ปกครอง",sub:"{c} บท · {p} หัวข้อ · {q} คำถาม",all:"ทั้งหมด",search:"ค้นหาคำถาม",none:"ไม่พบคำถามที่ตรงกัน",hint:"ลากเพื่อหมุนแผนที่ แตะชื่อบทเพื่อเข้าไปดู",back:"กลับ",prev:"ข้อก่อนหน้า",next:"ข้อถัดไป",close:"ปิด",qn:"{n} คำถาม",tn:"{n} หัวข้อ",load:"กำลังโหลดแผนที่…",err:"โหลดไม่สำเร็จ โปรดลองอีกครั้ง",retry:"ลองอีกครั้ง",note:"เป็นข้อมูลทั่วไปเท่านั้น โปรดปรึกษาแพทย์เกี่ยวกับอาการของบุตรหลานในวันที่มาตรวจ",hub:"คู่มือ",tip:"สรุปประเด็นสำคัญ",lang:"ภาษา",list:"แสดงหรือซ่อนรายการ",hint2:"แตะหัวข้อเพื่อกางดาวคำถาม",hint3:"แตะดาวหรือคำถามในรายการเพื่ออ่านคำตอบ"},
+id:{t:"Peta Panduan Orang Tua",sub:"{c} bab · {p} topik · {q} pertanyaan",all:"Semua",search:"Cari pertanyaan",none:"Tidak ada pertanyaan yang cocok",hint:"Seret untuk memutar peta, ketuk nama bab untuk masuk",back:"Kembali",prev:"Sebelumnya",next:"Berikutnya",close:"Tutup",qn:"{n} pertanyaan",tn:"{n} topik",load:"Memuat peta…",err:"Gagal memuat. Silakan coba lagi",retry:"Coba lagi",note:"Ini informasi umum. Konsultasikan kondisi anak Anda dengan dokter saat pemeriksaan.",hub:"Panduan",tip:"Poin penting",lang:"Bahasa",list:"Tampilkan atau sembunyikan daftar",hint2:"Ketuk topik untuk membuka bintang pertanyaannya",hint3:"Ketuk bintang atau pertanyaan di daftar untuk membaca jawabannya"},
+es:{t:"Mapa de la guía para padres",sub:"{c} capítulos · {p} temas · {q} preguntas",all:"Todo",search:"Buscar preguntas",none:"No hay preguntas que coincidan",hint:"Arrastre para girar el mapa y toque un capítulo para entrar",back:"Atrás",prev:"Anterior",next:"Siguiente",close:"Cerrar",qn:"{n} preguntas",tn:"{n} temas",load:"Cargando el mapa…",err:"No se pudo cargar. Inténtelo de nuevo",retry:"Reintentar",note:"Información general. Consulte con el médico sobre la situación concreta de su hijo.",hub:"Guía",tip:"Puntos clave",lang:"Idioma",list:"Mostrar u ocultar la lista",hint2:"Toque un tema para abrir sus estrellas de preguntas",hint3:"Toque una estrella o una pregunta de la lista para leer la respuesta"},
+mn:{t:"Эцэг эхийн гарын авлагын газрын зураг",sub:"{c} бүлэг · {p} сэдэв · {q} асуулт",all:"Бүгд",search:"Асуулт хайх",none:"Тохирох асуулт олдсонгүй",hint:"Чирж эргүүлээд, бүлгийн нэр дээр дарж орно уу",back:"Буцах",prev:"Өмнөх",next:"Дараах",close:"Хаах",qn:"{n} асуулт",tn:"{n} сэдэв",load:"Газрын зургийг ачаалж байна…",err:"Ачаалж чадсангүй. Дахин оролдоно уу",retry:"Дахин оролдох",note:"Энэ бол ерөнхий мэдээлэл. Хүүхдийнхээ байдлын талаар үзлэгийн үеэр эмчтэй зөвлөлдөнө үү.",hub:"Гарын авлага",tip:"Гол санаа",lang:"Хэл",list:"Жагсаалтыг нээх эсвэл хаах",hint2:"Сэдэв дээр дарахад асуултын одод дэлгэгдэнэ",hint3:"Од эсвэл жагсаалтын асуулт дээр дарж хариултыг уншина уу"},
+ar:{t:"خريطة دليل الوالدين",sub:"{c} فصلاً · {p} موضوعاً · {q} سؤالاً",all:"الكل",search:"ابحث في الأسئلة",none:"لا توجد أسئلة مطابقة",hint:"اسحب لتدوير الخريطة، واضغط على اسم الفصل للدخول",back:"رجوع",prev:"السابق",next:"التالي",close:"إغلاق",qn:"{n} سؤال",tn:"{n} مواضيع",load:"جارٍ تحميل الخريطة…",err:"تعذّر التحميل. حاول مرة أخرى",retry:"إعادة المحاولة",note:"معلومات عامة فقط. استشر طبيب طفلك بشأن حالته الخاصة عند الزيارة.",hub:"الدليل",tip:"النقاط الأساسية",lang:"اللغة",list:"إظهار القائمة أو إخفاؤها",hint2:"اضغط على موضوع لتنفتح نجوم أسئلته",hint3:"اضغط على نجمة أو على سؤال في القائمة لقراءة الإجابة"}};
+const LN=[["ko","한국어"],["en","English"],["zh","简体中文"],["zt","繁體中文"],["ja","日本語"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],["es","Español"],["mn","Монгол"],["ar","العربية"]];
+function pickLang(){let l=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+ if(l==="zt"||/^zh-(tw|hk|mo|hant)/.test(l))return"zt";if(l.startsWith("zh"))return"zh";l=l.slice(0,2);return LN.some(x=>x[0]===l)?l:"ko"}
+const L=pickLang(),T=UI[L],RTL=L==="ar";
+document.documentElement.lang=L==="zt"?"zh-Hant":L==="zh"?"zh-Hans":L;
+if(RTL)document.documentElement.dir="rtl";
+const $=id=>document.getElementById(id);
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf=n=>n.toLocaleString(L==="zt"?"zh-TW":L);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COL=["#ff8a65","#4fc3f7","#ffd54f","#aed581","#b39ddb","#f48fb1","#4dd0e1","#f5e6c8","#d7a86e","#7fa7ff","#81c784","#ce93d8","#ffb74d"];
+
+/* ── 글자 넣기 ── */
+document.title=T.t;$("tt").textContent=T.t;$("ldT").textContent=T.load;
+$("sb").setAttribute("aria-label",T.search);$("si").placeholder=T.search;$("sx").setAttribute("aria-label",T.close);
+$("rx").setAttribute("aria-label",T.close);$("gb").setAttribute("aria-label",T.list);$("lgw").setAttribute("aria-label",T.lang);
+$("bkT").textContent=T.back;$("rp").textContent=(RTL?"› ":"‹ ")+T.prev;$("rnx").textContent=T.next+(RTL?" ‹":" ›");
+const sel=$("lng");sel.setAttribute("aria-label",T.lang);
+LN.forEach(([c,n])=>{const o=document.createElement("option");o.value=c;o.textContent=n;if(c===L)o.selected=true;sel.appendChild(o)});
+sel.onchange=()=>{const u=new URL(location.href);u.searchParams.set("lang",sel.value);location.href=u.toString()};
+
+/* ── 3D 배치 ── */
+function fib(i,n){const y=n<=1?0:1-2*(i+.5)/n,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.399963229728653;return[Math.cos(a)*r,y,Math.sin(a)*r]}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CH=[],QS=[],STARS=[];let NQ=0,NT=0;
+function build(d){
+ const n=d.chapters.length,R0=1.3;
+ d.chapters.forEach((c,ci)=>{
+  const u=fib(ci,n),C=[u[0]*R0,u[1]*R0,u[2]*R0],k=c.topics.length,rr=k===1?0:.22+.014*k;
+  const ch={ci,id:c.id,title:c.title,p:C,col:COL[ci%COL.length],topics:[],nq:0,R:.2};
+  c.topics.forEach((t,ti)=>{
+   const o=k===1?[0,0,0]:fib(ti,k),P=[C[0]+o[0]*rr,C[1]+o[1]*rr,C[2]+o[2]*rr];
+   const m=t.items.length,rt=.045+.011*Math.sqrt(m),rnd=rng(ci*977+ti*131+7);
+   const tp={ci,ti,id:t.id,title:t.title,desc:t.desc||"",p:P,r:rt,items:t.items,qs:[]};
+   t.items.forEach((it,ii)=>{const f=fib(ii,Math.max(m,2)),s=rt*(.42+.58*Math.cbrt(rnd()));
+    const q={ci,ti,ii,it,p:[P[0]+f[0]*s,P[1]+f[1]*s,P[2]+f[2]*s]};tp.qs.push(q);QS.push(q)});
+   ch.topics.push(tp);ch.nq+=m;ch.R=Math.max(ch.R,rr+rt);NT++});
+  NQ+=ch.nq;CH.push(ch)});
+ const r=rng(42);for(let i=0;i<420;i++){const u=fib(i,420),d2=5+r()*4;STARS.push({p:[u[0]*d2+(r()-.5),u[1]*d2+(r()-.5),u[2]*d2+(r()-.5)],a:.25+r()*.55})}
+}
+
+/* ── 화면·카메라 ── */
+const cv=$("cv"),g=cv.getContext("2d");let W=0,H=0,DPR=1;
+if(!g.roundRect)g.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g.setTransform(DPR,0,0,DPR,0,0);dirty=true}
+addEventListener("resize",resize);
+const D=5,K=.25,cam={yaw:.6,pitch:-.3,zoom:.9,ty:.6,tp:-.3,tz:innerWidth<600?1.15:1};
+let lvl=0,cc=-1,ct=-1,cur=null,pnOn=false,pnMini=false,rdOn=false,ready=false,dirty=true,lastI=performance.now(),hits=[];
+const wide=()=>W>=900;
+function view(){const w=wide(),top=$("hd").offsetHeight+4;let l=0,r=0,b=0;
+ if(pnOn){if(w){RTL?r+=376:l+=376}else b=pnMini?96:H*.46}
+ if(rdOn&&w){const rw=Math.min(580,W*.46);RTL?l+=rw:r+=rw}
+ const vw=Math.max(120,W-l-r),vh=Math.max(120,H-top-b);return{cx:l+vw/2,cy:top+vh/2,m:Math.min(vw,vh)}}
+function rot(p){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];return[x,y*cp-z*sp,y*sp+z*cp]}
+function proj(p,v,f){const r=rot(p),s=f*D/Math.max(.2,D-r[2]);return{x:v.cx+r[0]*s,y:v.cy-r[1]*s,z:r[2],s}}
+function aimAt(p){const r=Math.hypot(p[0],p[2]);cam.ty=Math.atan2(-p[0],p[2]);cam.tp=Math.atan2(p[1],r);
+ while(cam.ty-cam.yaw>Math.PI)cam.ty-=2*Math.PI;while(cam.ty-cam.yaw<-Math.PI)cam.ty+=2*Math.PI}
+function fit(r,p){const dist=Math.hypot(...p);return Math.min(18,Math.max(.6,.36*(D-dist)/(D*r*K)))}
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${Math.max(0,Math.min(1,a)).toFixed(3)})`};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function fitText(s,maxW,font){if(font)g.font=font;if(g.measureText(s).width<=maxW)return s;const a=[...s];let n=Math.floor(a.length*maxW/g.measureText(s).width);
+ while(n>1&&g.measureText(a.slice(0,n).join("")+"…").width>maxW)n--;return a.slice(0,n).join("").trimEnd()+"…"}
+const FONT=(z,w=500)=>`${w} ${z}px "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans",sans-serif`;
+
+function pill(txt,x,y,font,fg,bg,boxes,hit,force){g.font=font;const tw=g.measureText(txt).width+16,h=parseInt(font.split("px")[0].split(" ").pop())+11,bx=x-tw/2,by=y-h/2;
+ if(!force&&boxes.some(b=>bx<b[0]+b[2]&&bx+tw>b[0]&&by<b[1]+b[3]&&by+h>b[1]))return false;
+ boxes.push([bx-2,by-2,tw+4,h+4]);g.fillStyle=bg;g.beginPath();g.roundRect(bx,by,tw,h,h/2);g.fill();
+ g.fillStyle=fg;g.fillText(txt,x,y+.5);if(hit)hits.push(Object.assign({x:bx-4,y:by-4,w:tw+8,h:h+8,rect:true},hit));return true}
+
+function draw(t){
+ requestAnimationFrame(draw);
+ if(!ready)return;
+ if(rdOn&&!wide()&&!dirty)return; // 읽기 화면이 지도를 덮을 때는 쉼
+ const idle=lvl===0&&!rdOn&&!drag&&t-lastI>2600&&!RM;
+ if(idle){cam.yaw+=.0014;cam.ty=cam.yaw}
+ const k=RM?1:.085,dy=cam.ty-cam.yaw,dp=cam.tp-cam.pitch,dz=cam.tz-cam.zoom;
+ if(!idle&&!dirty&&Math.abs(dy)<1e-4&&Math.abs(dp)<1e-4&&Math.abs(dz)<1e-4&&!(lvl===2))return;
+ cam.yaw+=dy*k;cam.pitch+=dp*k;cam.zoom+=dz*k;dirty=false;
+ g.clearRect(0,0,W,H);hits=[];
+ const v=view(),f=v.m*K*cam.zoom,dep=z=>clamp(.55+z*.28,.18,1);
+ // 배경 별
+ for(const s of STARS){const r=rot(s.p);if(r[2]<-3)continue;const a=s.a*clamp(.5+r[2]*.08,.2,1);const x=v.cx+r[0]*v.m*.16,y=v.cy-r[1]*v.m*.16;g.fillStyle=`rgba(230,240,235,${a.toFixed(2)})`;g.fillRect(x,y,1.3,1.3)}
+ const HUB=proj([0,0,0],v,f);
+ CH.forEach(c=>{c.P=proj(c.p,v,f);c.topics.forEach(tp=>{tp.P=proj(tp.p,v,f);tp.qs.forEach(q=>q.P=proj(q.p,v,f))})});
+ const focCh=i=>cc<0||cc===i;
+ // 성운
+ CH.forEach((c,i)=>{const q=c.P,R=q.s*c.R*1.25,on=focCh(i),a=(on?(lvl===0?.15:.1):.035)*dep(q.z);if(R<2)return;
+  const gr=g.createRadialGradient(q.x,q.y,0,q.x,q.y,R);gr.addColorStop(0,rgba(c.col,a));gr.addColorStop(1,rgba(c.col,0));g.fillStyle=gr;g.beginPath();g.arc(q.x,q.y,R,0,7);g.fill()});
+ // 선: 중심→장, 장→주제, 주제→질문
+ g.lineWidth=1;
+ if(lvl===0){g.strokeStyle="rgba(220,235,228,.10)";g.beginPath();CH.forEach(c=>{g.moveTo(HUB.x,HUB.y);g.lineTo(c.P.x,c.P.y)});g.stroke()}
+ CH.forEach((c,i)=>{const on=focCh(i);
+  g.strokeStyle=rgba(c.col,(on?.34:.07)*dep(c.P.z));g.beginPath();c.topics.forEach(tp=>{g.moveTo(c.P.x,c.P.y);g.lineTo(tp.P.x,tp.P.y)});g.stroke();
+  g.strokeStyle=rgba(c.col,(on?(lvl===0?.09:.13):.025)*dep(c.P.z));g.beginPath();
+  c.topics.forEach(tp=>{if(lvl===2&&cc===i&&ct===tp.ti)return;tp.qs.forEach(q=>{g.moveTo(tp.P.x,tp.P.y);g.lineTo(q.P.x,q.P.y)})});g.stroke()});
+ // 질문 별 (장마다 깊이 3단으로 묶어 그림)
+ CH.forEach((c,i)=>{const on=focCh(i),dim=on?(lvl===2?.55:1):.16;
+  for(let b=0;b<3;b++){g.fillStyle=rgba(c.col,[.42,.7,.95][b]*dim);g.beginPath();
+   c.topics.forEach(tp=>{if(lvl===2&&cc===i&&ct===tp.ti)return;tp.qs.forEach(q=>{const z=q.P.z,bb=z<-.4?0:z<.5?1:2;if(bb!==b)return;const r=Math.max(1.05,q.P.s*.0055);g.moveTo(q.P.x+r,q.P.y);g.arc(q.P.x,q.P.y,r,0,7)})});g.fill()}});
+ // 고른 주제의 별
+ if(lvl===2){const c=CH[cc],tp=c.topics[ct];g.lineWidth=1.2;g.strokeStyle=rgba(c.col,.4);g.beginPath();tp.qs.forEach(q=>{g.moveTo(tp.P.x,tp.P.y);g.lineTo(q.P.x,q.P.y)});g.stroke();
+  [...tp.qs].sort((a,b)=>a.P.z-b.P.z).forEach(q=>{const p=q.P,r=Math.max(2.6,p.s*.0065),isC=cur&&cur.ci===q.ci&&cur.ti===q.ti&&cur.ii===q.ii;
+   const gl=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3.2);gl.addColorStop(0,rgba(c.col,isC?.6:.3));gl.addColorStop(1,rgba(c.col,0));g.fillStyle=gl;g.beginPath();g.arc(p.x,p.y,r*3.2,0,7);g.fill();
+   g.fillStyle=q.it.tip?"#ffffff":rgba(c.col,1);g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill();
+   if(isC){g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,r+6+Math.sin(t/300)*1.5,0,7);g.stroke()}
+   hits.push({kind:"q",q,x:p.x,y:p.y,r:Math.max(16,r+8),z:p.z})})}
+ // 주제 핵(밝은 별)
+ CH.forEach((c,i)=>{const on=focCh(i);c.topics.forEach(tp=>{const p=tp.P,r=Math.max(2.2,p.s*.011),a=(on?1:.25)*dep(p.z);
+  const gr=g.createRadialGradient(p.x-r*.3,p.y-r*.3,r*.1,p.x,p.y,r*2.2);gr.addColorStop(0,`rgba(255,255,255,${(.95*a).toFixed(3)})`);gr.addColorStop(.4,rgba(c.col,a));gr.addColorStop(1,rgba(c.col,0));
+  g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r*2.2,0,7);g.fill();
+  if(on&&lvl>0)hits.push({kind:"t",ci:i,ti:tp.ti,x:p.x,y:p.y,r:Math.max(18,r*2.2),z:p.z})})});
+ // 가운데 별
+ if(lvl===0){const r=Math.max(4,HUB.s*.03);const gr=g.createRadialGradient(HUB.x,HUB.y,0,HUB.x,HUB.y,r*4);gr.addColorStop(0,"rgba(255,246,220,.9)");gr.addColorStop(.3,"rgba(233,162,59,.5)");gr.addColorStop(1,"rgba(233,162,59,0)");g.fillStyle=gr;g.beginPath();g.arc(HUB.x,HUB.y,r*4,0,7);g.fill()}
+ // 이름표
+ g.textAlign="center";g.textBaseline="middle";const boxes=[];const mob=W<600;
+ if(lvl===0){
+  const ord=[...CH].sort((a,b)=>b.P.z-a.P.z);
+  ord.forEach(c=>{const a=clamp(.35+c.P.z*.5,.15,1),fs=Math.round(clamp(c.P.s*.05,mob?12:13,mob?16:19));
+   pill(c.title,c.P.x,c.P.y,FONT(fs,700),rgba(c.col,a),`rgba(7,20,15,${(.78*a).toFixed(2)})`,boxes,{kind:"c",ci:c.ci},c.P.z>.2)});
+  // 앞쪽 주제 이름 (겹치지 않을 때만)
+  const tps=[];CH.forEach(c=>c.topics.forEach(tp=>{if(tp.P.z>.15&&c.topics.length>1)tps.push(tp)}));tps.sort((a,b)=>b.P.z-a.P.z);
+  g.font=FONT(mob?11:12);
+  tps.forEach(tp=>{const a=clamp(.25+tp.P.z*.4,.2,.8);pill(fitText(tp.title,mob?110:150,FONT(mob?11:12)),tp.P.x,tp.P.y+(mob?13:15),FONT(mob?11:12),`rgba(242,239,230,${a.toFixed(2)})`,`rgba(7,20,15,${(.55*a).toFixed(2)})`,boxes,{kind:"t",ci:tp.ci,ti:tp.ti},false)});
+  CH.forEach(c=>{const R=c.P.s*c.R;if(R>14)hits.push({kind:"c",ci:c.ci,x:c.P.x,y:c.P.y,r:R*.9,z:c.P.z,neb:true})});
+  pill(T.hub,HUB.x,HUB.y+Math.max(18,HUB.s*.07),FONT(13,600),"rgba(255,240,210,.9)","rgba(7,20,15,.55)",boxes,null,false);
+ }else{
+  const c=CH[cc];
+  // 다른 장 이름은 흐리게
+  CH.forEach(o=>{if(o.ci===cc||o.P.z<0)return;g.font=FONT(12);pill(o.title,o.P.x,o.P.y,FONT(12),rgba(o.col,.45),"rgba(7,20,15,.45)",boxes,{kind:"c",ci:o.ci},false)});
+  if(lvl===1){
+   pill(c.title,c.P.x,c.P.y-c.P.s*c.R-16,FONT(mob?15:17,700),rgba(c.col,1),"rgba(7,20,15,.8)",boxes,{kind:"c",ci:cc},true);
+   [...c.topics].sort((a,b)=>b.P.z-a.P.z).forEach(tp=>{const a=clamp(.55+tp.P.z*.3,.45,1);
+    pill(fitText(tp.title,mob?150:230,FONT(mob?12.5:14)),tp.P.x,tp.P.y+Math.max(14,tp.P.s*.02),FONT(mob?12.5:14),`rgba(242,239,230,${a.toFixed(2)})`,`rgba(7,20,15,${(.78).toFixed(2)})`,boxes,{kind:"t",ci:cc,ti:tp.ti},false)});
+  }else{
+   const tp=c.topics[ct];
+   pill(fitText(tp.title,mob?220:360,FONT(mob?14:16,700)),tp.P.x,tp.P.y-tp.P.s*tp.r*1.25-14,FONT(mob?14:16,700),rgba(c.col,1),"rgba(7,20,15,.82)",boxes,{kind:"t",ci:cc,ti:ct},true);
+   c.topics.forEach(o=>{if(o.ti===ct)return;pill(fitText(o.title,mob?100:150,FONT(11.5)),o.P.x,o.P.y,FONT(11.5),"rgba(242,239,230,.55)","rgba(7,20,15,.55)",boxes,{kind:"t",ci:cc,ti:o.ti},false)});
+   const qs=[...tp.qs].sort((a,b)=>{const ca=cur&&cur.ii===a.ii&&cur.ti===ct?1:0,cb=cur&&cur.ii===b.ii&&cur.ti===ct?1:0;return cb-ca||b.P.z-a.P.z});
+   g.font=FONT(mob?11.5:12.5);
+   qs.forEach(q=>{const isC=cur&&cur.ti===ct&&cur.ii===q.ii,a=isC?1:clamp(.6+q.P.z*.3,.5,.95);
+    pill(fitText(q.it.q,mob?150:230,FONT(mob?11.5:12.5)),q.P.x,q.P.y+Math.max(14,q.P.s*.0065+12),FONT(mob?11.5:12.5),isC?"#0b1a15":`rgba(242,239,230,${a.toFixed(2)})`,isC?"#f2efe6":"rgba(7,20,15,.74)",boxes,{kind:"q",q},isC)});
+  }
+ }
+}
+
+/* ── 손가락·마우스 ── */
+const ptrs=new Map();let down=null,pinch=null,drag=false;
+cv.addEventListener("pointerdown",e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});lastI=performance.now();dirty=true;
+ if(ptrs.size===1)down={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch,moved:false};
+ else if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:cam.tz};if(down)down.moved=true}});
+cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});lastI=performance.now();dirty=true;
+ if(pinch&&ptrs.size>=2){const[a,b]=[...ptrs.values()];cam.tz=clamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,.6,18);return}
+ if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;
+ if(!down.moved&&Math.hypot(dx,dy)>7)down.moved=true;
+ if(down.moved&&!pinch){drag=true;const sc=2.6/(Math.min(W,H)*Math.max(1,cam.zoom));cam.ty=cam.yaw=down.yaw+dx*sc;cam.tp=cam.pitch=clamp(down.pitch+dy*sc,-1.45,1.45)}});
+function endPtr(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+ if(ptrs.size===0){if(down&&!down.moved&&e.type==="pointerup")tap(e.clientX,e.clientY);down=null;drag=false}}
+cv.addEventListener("pointerup",endPtr);cv.addEventListener("pointercancel",endPtr);
+cv.addEventListener("wheel",e=>{e.preventDefault();cam.tz=clamp(cam.tz*Math.exp(-e.deltaY*.0015),.6,18);lastI=performance.now();dirty=true},{passive:false});
+function tap(x,y){
+ const rects=hits.filter(h=>h.rect&&x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);
+ let h=rects.length?rects[rects.length-1]:null;
+ if(!h){let best=null,bd=1e9;for(const c of hits){if(c.rect)continue;const d=Math.hypot(c.x-x,c.y-y);if(d<=c.r){const sc=(c.neb?d+200:d)-(c.z||0)*2;if(sc<bd){bd=sc;best=c}}}h=best}
+ if(!h)return;
+ if(h.kind==="c"){goChapter(h.ci)}
+ else if(h.kind==="t"){goTopic(h.ci,h.ti)}
+ else if(h.kind==="q"){openQ(h.q.ci,h.q.ti,h.q.ii)}
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("sr").classList.contains("on"))closeSearch();else back()}});
+
+/* ── 단계 이동 ── */
+function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(_){}}
+function goAll(){lvl=0;cc=ct=-1;cur=null;rdOn=false;pnOn=false;cam.tz=W<600?1.15:1;cam.tp=-.3;sync();setHash("")}
+function goChapter(ci){lvl=1;cc=ci;ct=-1;cur=null;rdOn=false;pnOn=true;pnMini=false;sync();const c=CH[ci];aimAt(c.p);cam.tz=fit(c.R*1.1,c.p);renderPanel();setHash(c.id)}
+function goTopic(ci,ti,keep){lvl=2;cc=ci;ct=ti;if(!keep){cur=null;rdOn=false}pnOn=true;if(!keep)pnMini=false;sync();const tp=CH[ci].topics[ti];aimAt(tp.p);cam.tz=fit(tp.r*1.25,tp.p);renderPanel();if(!keep)setHash(tp.id)}
+function openQ(ci,ti,ii){const same=lvl===2&&cc===ci&&ct===ti;cur={ci,ti,ii};if(!same)goTopic(ci,ti,true);else renderPanel();rdOn=true;sync();renderRead();setHash(CH[ci].topics[ti].id+"."+ii)}
+function closeRead(){rdOn=false;sync();renderPanel();if(lvl===2)setHash(CH[cc].topics[ct].id)}
+function back(){if(rdOn)return closeRead();if(lvl===2)return goChapter(cc);if(lvl===1)return goAll()}
+function step(dir){if(!cur)return;let{ci,ti,ii}=cur;ii+=dir;const tps=CH[ci].topics;
+ if(ii<0){ti--;if(ti<0){ci=(ci-1+CH.length)%CH.length;ti=CH[ci].topics.length-1}ii=CH[ci].topics[ti].items.length-1}
+ else if(ii>=tps[ti].items.length){ti++;if(ti>=tps.length){ci=(ci+1)%CH.length;ti=0}ii=0}
+ openQ(ci,ti,ii)}
+function sync(){dirty=true;lastI=performance.now();
+ $("pn").classList.toggle("on",pnOn);$("pn").classList.toggle("mini",pnMini);$("rd").classList.toggle("on",rdOn);
+ $("bk").hidden=lvl===0;
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.c===cc)));
+ const on=document.querySelector('.chip[aria-pressed="true"]');if(on)on.scrollIntoView({block:"nearest",inline:"center",behavior:RM?"auto":"smooth"});
+ $("hint").textContent=lvl===0?T.hint:lvl===1?T.hint2:T.hint3;$("hint").style.opacity=(rdOn||pnOn&&!wide())?0:1;
+ if(lvl===0)setTimeout(()=>{if(lvl===0&&!rdOn)$("hint").style.opacity=0},6000)}
+
+/* ── 목록 패널 ── */
+function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
+ const c=CH[cc];let h="";
+ if(lvl===1){
+  h+=`<div class="ph"><span class="crumb"><i style="background:${c.col}"></i>${esc(fmt(T.tn,{n:nf(c.topics.length)}))} · ${esc(fmt(T.qn,{n:nf(c.nq)}))}</span><h2>${esc(c.title)}</h2></div>`;
+  c.topics.forEach(tp=>{h+=`<button class="tc" data-t="${tp.ti}"><i style="background:${c.col}"></i><div><b>${esc(tp.title)}</b>${tp.desc?`<span>${esc(tp.desc)}</span>`:""}<em>${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</em></div></button>`});
+ }else{
+  const tp=c.topics[ct];
+  h+=`<div class="ph"><button class="crumb" data-c="${cc}"><i style="background:${c.col}"></i>${esc(c.title)}</button><h2>${esc(tp.title)}</h2>${tp.desc?`<p>${esc(tp.desc)}</p>`:""}<div class="ct">${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</div></div>`;
+  let sec=null;
+  tp.items.forEach((it,ii)=>{const s=it.sec||"";if(s!==sec){sec=s;if(s)h+=`<div class="grp">${esc(s)}</div>`}
+   const on=cur&&cur.ci===cc&&cur.ti===ct&&cur.ii===ii;
+   h+=`<button class="it${on?" on":""}" data-i="${ii}">${it.tip?`<span class="tg">${esc(T.tip)}</span>`:""}${esc(it.q)}</button>`});
+ }
+ b.innerHTML=h;
+ if(lvl===2&&cur){const e=b.querySelector(".it.on");if(e)e.scrollIntoView({block:"nearest"})}else b.scrollTop=0}
+$("pnb").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.c!=null)return goChapter(+t.dataset.c);
+ if(t.dataset.t!=null)return goTopic(cc,+t.dataset.t);
+ if(t.dataset.i!=null)return openQ(cc,ct,+t.dataset.i)});
+$("gb").onclick=()=>{pnMini=!pnMini;sync()};
+$("bk").onclick=back;
+
+/* ── 읽기 ── */
+function renderRead(){const{ci,ti,ii}=cur,c=CH[ci],tp=c.topics[ti],it=tp.items[ii];
+ $("rc").innerHTML=`<i style="background:${c.col}"></i><span>${esc(c.title)} › ${esc(tp.title)}</span>`;
+ $("rn").textContent=`${nf(ii+1)} / ${nf(tp.items.length)}`;
+ let h="";if(it.sec)h+=`<div class="sec">${esc(it.sec)}</div>`;
+ let body="";if(it.lead)body+=`<p class="lead">${esc(it.lead)}</p>`;
+ (it.blocks||[]).forEach(b=>{if(b.t==="ul")body+="<ul>"+(b.x||[]).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";else body+=`<p>${esc(b.x)}</p>`});
+ if(it.tip)h+=`<span class="tipb">${esc(T.tip)}</span><h2 id="rq">${esc(it.q)}</h2><div class="tipwrap">${body}</div>`;
+ else h+=`<h2 id="rq">${esc(it.q)}</h2>${body}`;
+ h+=`<p class="note">${esc(T.note)}</p>`;
+ const rb=$("rb");rb.innerHTML=h;rb.scrollTop=0;rb.setAttribute("dir",RTL?"rtl":"ltr");
+ try{if(typeof parent!=="undefined"&&parent!==window&&parent.gtag)parent.gtag("event","kmap_read",{topic:tp.id,i:ii,lang:L})}catch(_){}}
+$("rx").onclick=closeRead;$("rp").onclick=()=>step(-1);$("rnx").onclick=()=>step(1);
+
+/* ── 검색 ── */
+function openSearch(){$("sr").classList.add("on");setTimeout(()=>$("si").focus(),30)}
+function closeSearch(){$("sr").classList.remove("on");$("si").blur()}
+$("sb").onclick=openSearch;$("sx").onclick=closeSearch;
+let stmr=0;$("si").addEventListener("input",()=>{clearTimeout(stmr);stmr=setTimeout(doSearch,110)});
+function hl(s,k){const i=s.toLowerCase().indexOf(k);if(i<0)return esc(s);return esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+k.length))+"</mark>"+esc(s.slice(i+k.length))}
+function doSearch(){const k=$("si").value.trim().toLowerCase(),out=$("sl");if(!k){out.innerHTML="";return}
+ let h="",n=0;
+ CH.forEach(c=>c.topics.forEach(tp=>{if(n<6&&tp.title.toLowerCase().includes(k)){n++;h+=`<button class="sres tp" data-c="${c.ci}" data-t="${tp.ti}"><i style="background:${c.col}"></i><span><b>${hl(tp.title,k)}</b><small>${esc(c.title)} · ${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</small></span></button>`}}));
+ let m=0;for(const q of QS){const it=q.it;if(it.q.toLowerCase().includes(k)||(it.lead||"").toLowerCase().includes(k)){const c=CH[q.ci],tp=c.topics[q.ti];
+  h+=`<button class="sres" data-c="${q.ci}" data-t="${q.ti}" data-i="${q.ii}"><i style="background:${c.col}"></i><span><b>${hl(it.q,k)}</b><small>${esc(c.title)} › ${esc(tp.title)}</small></span></button>`;if(++m>=80)break}}
+ out.innerHTML=h||`<p class="none">${esc(T.none)}</p>`;out.scrollTop=0}
+$("sl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;closeSearch();
+ if(b.dataset.i!=null)openQ(+b.dataset.c,+b.dataset.t,+b.dataset.i);else goTopic(+b.dataset.c,+b.dataset.t)});
+$("si").addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$("sl").querySelector("button");if(b)b.click()}});
+
+/* ── 시작 ── */
+function chips(){const w=$("chips");let h=`<button class="chip" data-c="-1" aria-pressed="true">${esc(T.all)}</button>`;
+ CH.forEach(c=>{h+=`<button class="chip" data-c="${c.ci}" aria-pressed="false" style="--c:${c.col}"><i></i>${esc(c.title)}</button>`});w.innerHTML=h;
+ w.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.c;i<0?goAll():goChapter(i)})}
+function fromHash(){const h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;const[id,ix]=h.split(".");
+ for(const c of CH){if(c.id===id)return goChapter(c.ci);for(const tp of c.topics)if(tp.id===id){if(ix!=null&&tp.items[+ix])return openQ(c.ci,tp.ti,+ix);return goTopic(c.ci,tp.ti)}}}
+function start(){const ld=$("ld");ld.innerHTML=`<div><div class="spin"></div><div>${esc(T.load)}</div></div>`;
+ fetch("kmap/"+L+".json",{cache:"force-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  build(d);$("st").textContent=fmt(T.sub,{c:nf(CH.length),p:nf(NT),q:nf(NQ)});chips();resize();ready=true;ld.remove();sync();fromHash();
+ }).catch(()=>{ld.innerHTML=`<div><div>${esc(T.err)}</div><button id="rt">${esc(T.retry)}</button></div>`;$("rt").onclick=start})}
+resize();requestAnimationFrame(draw);start();
+</script>
+</body>
+</html>
