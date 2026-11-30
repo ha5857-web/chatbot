@@ -63,6 +63,8 @@ button.crumb:hover{color:var(--ink)}
 .ph p{margin:6px 0 0;font-size:13.5px;color:var(--mut);line-height:1.55}
 .ph .ct{margin-top:8px;font-size:12px;color:var(--or)}
 .grp{margin:14px 2px 4px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.gb{display:flex;align-items:center;gap:7px;width:100%;text-align:start;background:none;border:0;padding:6px 4px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer}
+.gb i{width:7px;height:7px;border-radius:50%;flex:none}.gb.gh{color:var(--ink,#f2efe6);font-size:13.5px;margin-top:18px}.gb.on{background:rgba(242,239,230,.1);color:var(--ink,#f2efe6)}
 .it{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 10px;margin:2px 0;border-radius:12px;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .it:hover{background:var(--card2)}
 .it.on{background:var(--ink);color:#0b1a15}
@@ -217,6 +219,30 @@ sel.onchange=()=>{const u=new URL(location.href);u.searchParams.set("lang",sel.v
 
 /* ── 3D 배치 ── */
 function fib(i,n){const y=n<=1?0:1-2*(i+.5)/n,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.399963229728653;return[Math.cos(a)*r,y,Math.sin(a)*r]}
+/* 가지(마인드맵) 배치 도우미 */
+const nrm=p=>{const l=Math.hypot(p[0],p[1],p[2])||1;return[p[0]/l,p[1]/l,p[2]/l]};
+const addv=(o,d,r)=>[o[0]+d[0]*r,o[1]+d[1]*r,o[2]+d[2]*r];
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function cone(d,k,n,a){if(n<=1)return d;const ax=Math.abs(d[1])<.9?[0,1,0]:[1,0,0];
+ const u=nrm([d[1]*ax[2]-d[2]*ax[1],d[2]*ax[0]-d[0]*ax[2],d[0]*ax[1]-d[1]*ax[0]]),v=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]];
+ const r=a*Math.sqrt((k+.5)/n),t=k*2.399963;return nrm([d[0]+(u[0]*Math.cos(t)+v[0]*Math.sin(t))*r,d[1]+(u[1]*Math.cos(t)+v[1]*Math.sin(t))*r,d[2]+(u[2]*Math.cos(t)+v[2]*Math.sin(t))*r])}
+/* 주제 → 질환 → 측면 → 질문 으로 가지를 뻗는다 (kmap JSON의 br / b) */
+function layoutTree(tp,raw,rnd){
+ const br=tp.br=(raw.br||[]).map((b,i)=>({i,t:b.t,p:b.p,k:b.k,kids:[],qs:[],dep:0}));
+ if(!br.length)return false;
+ const root={kids:[],qs:[],dep:-1};
+ br.forEach(b=>{let d=0,x=b;while(x.p>=0&&d<5){d++;x=br[x.p]}b.dep=d;(b.p>=0?br[b.p]:root).kids.push(b)});
+ tp.qs.forEach(q=>{const b=q.it.b;q.br=b>=0&&br[b]?br[b]:null;(q.br||root).qs.push(q)});
+ const L=tp.lr,deep=br.some(b=>b.dep>0),RB=deep?[.42,.8]:[.6,.6];
+ function place(b,d,a){b.d=d;const rb=RB[Math.min(1,b.dep)];b.lp=addv(tp.lp,d,L*rb);
+  const onlyQ=!b.kids.length,cs=[...b.kids,...b.qs],m=cs.length,ca=onlyQ?Math.min(.42,a*.55):Math.min(1,a);
+  cs.forEach((c,k)=>{const d2=cone(d,k,m,ca);
+   if(c.kids)place(c,d2,ca*2.1/Math.sqrt(m));
+   else c.lp=addv(tp.lp,d2,L*(rb+(onlyQ?.2:.16)+.12*rnd()))})}
+ const top=[...root.kids,...root.qs],n=top.length,slot=n<=1?2.2:Math.sqrt(4*Math.PI/n);
+ top.forEach((c,k)=>{const d=n===1?[0,1,0]:fib(k,n);if(c.kids)place(c,d,slot*.62);else c.lp=addv(tp.lp,d,L*(.5+.2*rnd()))});
+ br.forEach(b=>{let e=.04;const w=x=>{x.qs.forEach(q=>{e=Math.max(e,dist(q.lp,b.lp))});x.kids.forEach(y=>{e=Math.max(e,dist(y.lp,b.lp));w(y)})};w(b);b.ext=e});
+ tp.root=root;return true}
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const CH=[],QS=[],STARS=[];let NQ=0,NT=0;
 function build(d){
@@ -234,7 +260,7 @@ function build(d){
   { const k=ch.topics.length;let sp=k<=1?2:Math.sqrt(4*Math.PI/k);
     ch.topics.forEach((tp,ti)=>{const o=k===1?[0,0,0]:fib(ti,k),m=tp.items.length;tp.col=TCOL[(ti+ci)%TCOL.length];
      tp.lp=[o[0]*1.05,o[1]*1.05,o[2]*1.05];tp.lr=k===1?.95:Math.min(.13+.034*Math.sqrt(m),sp*.44);
-     const rnd=rng(ci*331+ti*17+3);tp.qs.forEach((q,ii)=>{const f2=fib(ii,Math.max(m,2)),s2=tp.lr*(.38+.62*Math.cbrt(rnd()));q.lp=[tp.lp[0]+f2[0]*s2,tp.lp[1]+f2[1]*s2,tp.lp[2]+f2[2]*s2]})});
+     const rnd=rng(ci*331+ti*17+3);if(!layoutTree(tp,d.chapters[ci].topics[ti],rnd))tp.qs.forEach((q,ii)=>{const f2=fib(ii,Math.max(m,2)),s2=tp.lr*(.38+.62*Math.cbrt(rnd()));q.lp=[tp.lp[0]+f2[0]*s2,tp.lp[1]+f2[1]*s2,tp.lp[2]+f2[2]*s2]})});
     ch.ext=k===1?ch.topics[0].lr:1.05+Math.max(...ch.topics.map(x=>x.lr)) }
   NQ+=ch.nq;CH.push(ch)});
  const r=rng(42);for(let i=0;i<420;i++){const u=fib(i,420),d2=5+r()*4;STARS.push({p:[u[0]*d2+(r()-.5),u[1]*d2+(r()-.5),u[2]*d2+(r()-.5)],a:.25+r()*.55})}
@@ -248,7 +274,7 @@ function resize(){DPR=Math.min(innerWidth<600?1.75:2,devicePixelRatio||1);W=inne
 addEventListener("resize",resize);
 const D=5,K=.25,Z0=()=>W<600?1.3:1;
 const cam={yaw:.6,pitch:-.3,zoom:innerWidth<600?1.05:.9,yawG:.6,pitchG:-.3,zoomG:innerWidth<600?1.3:1,c:[0,0,0],cG:[0,0,0],vy:0,vp:0};
-let lvl=0,cc=-1,ct=-1,cur=null,pnOn=false,pnMini=false,pnTall=false,pnPref=null,rdOn=false,ready=false,dirty=true,lastI=performance.now(),hits=[];
+let curB=null,lvl=0,cc=-1,ct=-1,cur=null,pnOn=false,pnMini=false,pnTall=false,pnPref=null,rdOn=false,ready=false,dirty=true,lastI=performance.now(),hits=[];
 const wide=()=>W>=900;
 function view(){const w=wide(),top=$("hd").offsetHeight+4;let l=0,r=0,b=0;
  if(pnOn){if(w){RTL?r+=376:l+=376}else b=pnMini?104:pnTall?H*.82:H*.46}
@@ -379,22 +405,39 @@ function drawCh(t,v,f,mob){
  const dep=z=>clamp(.62+z*.3,.22,1);
  const ff=z=>{if(!foc)return 1;const a=foc.lr*1.1,b=foc.lr*2.6;return z<=a?1:z>=b?.08:1-(z-a)/(b-a)*.92};
  const H=proj([0,0,0],v,f);
- for(const tp of c.topics){tp.Q=proj(tp.lp,v,f);for(const q of tp.qs)q.Q=proj(q.lp,v,f)}
+ const bt=curB&&foc&&foc.br&&foc.br.includes(curB)?foc:null;
+ const underB=x=>{for(let y=x;y;y=y.p>=0?bt.br[y.p]:null)if(y===curB)return true;return false};
+ const dimB=x=>!bt?1:(x&&underB(x))?1:.28;   // 고른 가지 밖은 흐리게
+ for(const tp of c.topics){tp.Q=proj(tp.lp,v,f);for(const q of tp.qs)q.Q=proj(q.lp,v,f);if(tp.br)for(const b of tp.br)b.Q=proj(b.lp,v,f)}
  // 성운
  for(const tp of c.topics){const q=tp.Q,on=!foc||foc===tp,a=(on?(foc?.22:.16):.05)*dep(q.z)*ff(q.z);blit(sprite(tp.col,"n"),q.x,q.y,q.s*tp.lr*1.7,a)}
  // 선
  g.lineWidth=1;
  for(const tp of c.topics){const on=!foc||foc===tp,a=ff(tp.Q.z);
   g.strokeStyle=rgba(tp.col,(on?.28:.07)*dep(tp.Q.z)*a);g.beginPath();g.moveTo(H.x,H.y);g.lineTo(tp.Q.x,tp.Q.y);g.stroke();
-  g.strokeStyle=rgba(tp.col,(foc===tp?.42:on?.16:.04)*a);g.beginPath();for(const q of tp.qs){g.moveTo(tp.Q.x,tp.Q.y);g.lineTo(q.Q.x,q.Q.y)}g.stroke()}
+  if(tp.br&&tp.br.length){
+   // 가지: 주제 → 질환 → 측면 (굵게), 가지 → 질문 (가늘게)
+   g.strokeStyle=rgba(tp.col,(foc===tp?.7:on?.3:.06)*a);g.lineWidth=foc===tp?1.8:1.2;g.beginPath();
+   for(const b of tp.br){if(bt===tp&&!underB(b)&&b!==curB)continue;const P=b.p>=0?tp.br[b.p].Q:tp.Q;g.moveTo(P.x,P.y);g.lineTo(b.Q.x,b.Q.y)}g.stroke();
+   if(bt===tp){g.strokeStyle=rgba(tp.col,.16*a);g.beginPath();for(const b of tp.br){if(underB(b))continue;const P=b.p>=0?tp.br[b.p].Q:tp.Q;g.moveTo(P.x,P.y);g.lineTo(b.Q.x,b.Q.y)}g.stroke()}
+   g.lineWidth=1;g.strokeStyle=rgba(tp.col,(foc===tp?.38:on?.14:.035)*a);g.beginPath();
+   for(const q of tp.qs){if(bt===tp&&!underB(q.br))continue;const P=q.br?q.br.Q:tp.Q;g.moveTo(P.x,P.y);g.lineTo(q.Q.x,q.Q.y)}g.stroke();
+   if(bt===tp){g.strokeStyle=rgba(tp.col,.09*a);g.beginPath();for(const q of tp.qs){if(underB(q.br))continue;const P=q.br?q.br.Q:tp.Q;g.moveTo(P.x,P.y);g.lineTo(q.Q.x,q.Q.y)}g.stroke()}}
+  else{g.strokeStyle=rgba(tp.col,(foc===tp?.42:on?.16:.04)*a);g.beginPath();for(const q of tp.qs){g.moveTo(tp.Q.x,tp.Q.y);g.lineTo(q.Q.x,q.Q.y)}g.stroke()}}
  // 별 (뒤에서 앞으로)
  const all=[];for(const tp of c.topics)for(const q of tp.qs)all.push(q);all.sort((a,b)=>a.Q.z-b.Q.z);
  for(const q of all){const p=q.Q,tp=c.topics[q.ti],on=!foc||foc===tp,isC=cur&&cur.ci===q.ci&&cur.ti===q.ti&&cur.ii===q.ii;
-  const r=clamp(p.s*.016,2.6,foc===tp?10:7.5),a=(on?1:.18)*dep(p.z)*ff(p.z);if(a<.03)continue;
+  const r=clamp(p.s*.016,2.6,foc===tp?10:7.5),a=(on?1:.18)*dep(p.z)*ff(p.z)*(bt===tp?dimB(q.br):1);if(a<.03)continue;
   blit(sprite(tp.col,"g"),p.x,p.y,r*3,(isC?.8:.38)*a);
   g.globalAlpha=a;g.fillStyle=q.it.tip?"#ffffff":tp.col;g.beginPath();g.arc(p.x,p.y,r,0,6.2832);g.fill();g.globalAlpha=1;
   if(isC){g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,r+6+Math.sin(t/300)*1.5,0,6.2832);g.stroke();g.lineWidth=1}
   if(on&&a>.25)hits.push({kind:"q",q,x:p.x,y:p.y,r:Math.max(16,r+10),z:p.z})}
+ // 가지 마디
+ for(const tp of c.topics){if(!tp.br)continue;const on=!foc||foc===tp;
+  for(const b of tp.br){const p=b.Q,r=clamp(p.s*(b.dep?.012:.016),b.dep?3:4,b.dep?9:12),a=(on?1:.22)*dep(p.z)*Math.max(.12,ff(p.z))*(bt===tp?dimB(b):1),sel=curB===b;
+   blit(sprite(tp.col,"c"),p.x,p.y,r*(sel?2.8:2),a*(foc===tp?1:.75));
+   if(sel){g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r+5,0,6.2832);g.stroke();g.lineWidth=1}
+   if(on&&a>.2)hits.push({kind:"b",ci:cc,ti:tp.ti,bi:b.i,x:p.x,y:p.y,r:Math.max(18,r*2),z:p.z+.05})}}
  // 주제 핵
  for(const tp of c.topics){const p=tp.Q,on=!foc||foc===tp,r=clamp(p.s*.022,4,16),a=(on?1:.3)*dep(p.z)*Math.max(.15,ff(p.z));
   blit(sprite(tp.col,"c"),p.x,p.y,r*2.2,a);hits.push({kind:"t",ci:cc,ti:tp.ti,x:p.x,y:p.y,r:Math.max(24,r*2.4),z:p.z})}
@@ -408,9 +451,14 @@ function drawCh(t,v,f,mob){
  for(const tp of tps){const on=!foc||foc===tp,a=(on?clamp(.5+tp.Q.z*.45,.35,1):.45)*Math.max(.3,ff(tp.Q.z));
   const y=foc===tp?tp.Q.y-tp.Q.s*tp.lr*1.15-14:tp.Q.y-Math.max(16,tp.Q.s*.03);
   pill(fitText(tp.title,mob?170:260,ftp),tp.Q.x,y,ftp,rgba(tp.col,a),`rgba(7,20,15,${(.8*a).toFixed(2)})`,boxes,{kind:"t",ci:cc,ti:tp.ti},foc===tp||(!foc&&tp.Q.z>.2))}
+ // 가지 이름표 (들어간 주제만): 질환은 꼭, 측면은 자리 있으면
+ if(foc&&foc.br){const fb0=FONT(mob?13:14.5,700),fb1=FONT(mob?11.5:12.5,700);
+  const ub=x=>bt&&underB(x)?1:0,bs=[...foc.br].sort((a,b)=>(curB===b?1:0)-(curB===a?1:0)||ub(b)-ub(a)||a.dep-b.dep||b.Q.z-a.Q.z);
+  for(const b of bs){if(bt&&b.dep>0&&!underB(b))continue;const r=clamp(b.Q.s*(b.dep?.012:.016),3,12),a=clamp(.6+b.Q.z*.4,.55,1)*Math.max(.35,ff(b.Q.z)),sel=curB===b;
+   pill(fitText(b.t,mob?140:200,b.dep?fb1:fb0),b.Q.x,b.Q.y-r-12,b.dep?fb1:fb0,sel?"#0b1a15":rgba(foc.col,a),sel?rgba(foc.col,1):`rgba(7,20,15,${(.86*a).toFixed(2)})`,boxes,{kind:"b",ci:cc,ti:foc.ti,bi:b.i},sel)}}
  // 질문 이름표: 앞쪽 별부터 겹치지 않게
  const fq=FONT(mob?11.5:12.5),mw=mob?150:230;
- const qs=all.filter(q=>foc?q.ti===ct:q.Q.z>.25).sort((a,b)=>{const ca=cur&&cur.ti===a.ti&&cur.ii===a.ii?1:0,cb=cur&&cur.ti===b.ti&&cur.ii===b.ii?1:0;return cb-ca||b.Q.z-a.Q.z});
+ const qs=all.filter(q=>foc?q.ti===ct&&(!bt||underB(q.br)):q.Q.z>.25).sort((a,b)=>{const ca=cur&&cur.ti===a.ti&&cur.ii===a.ii?1:0,cb=cur&&cur.ti===b.ti&&cur.ii===b.ii?1:0;return cb-ca||b.Q.z-a.Q.z});
  let n=0;const lim=foc?999:(mob?28:60);
  for(const q of qs){if(n>=lim)break;const isC=cur&&cur.ti===q.ti&&cur.ii===q.ii,a=isC?1:clamp(.55+q.Q.z*.35,.45,.95)*Math.max(.3,ff(q.Q.z));
   const r=clamp(q.Q.s*.016,2.6,10);
@@ -446,15 +494,18 @@ function tap(x,y){
  if(!h)return;
  if(h.kind==="c"){goChapter(h.ci)}
  else if(h.kind==="t"){goTopic(h.ci,h.ti)}
+ else if(h.kind==="b"){goBranch(h.ci,h.ti,h.bi)}
  else if(h.kind==="q"){openQ(h.q.ci,h.q.ti,h.q.ii)}
 }
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("sr").classList.contains("on"))closeSearch();else back()}});
 
 /* ── 단계 이동 ── */
 function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(_){}}
-function goAll(){if(lvl>0){cam.zoom=Z0()*.55;cam.c=[0,0,0]}lvl=0;cc=ct=-1;cur=null;rdOn=false;pnOn=false;cam.zoomG=Z0();cam.pitchG=-.3;cam.cG=[0,0,0];cam.vy=cam.vp=0;sync();setHash("")}
-function goChapter(ci){const prev=cc,lvlWas=lvl;lvl=1;cc=ci;ct=-1;cur=null;rdOn=false;pnOn=true;pnMini=pnPref?pnPref==='mini':!wide();pnTall=pnPref==='tall';sync();const c=CH[ci];cam.cG=[0,0,0];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}cam.pitchG=-.28;cam.vy=cam.vp=0;cam.zoomG=fit(c.ext,.5);renderPanel();setHash(c.id)}
-function goTopic(ci,ti,keep){const prev=cc,lvlWas=lvl;lvl=2;cc=ci;ct=ti;if(!keep){cur=null;rdOn=false}pnOn=true;if(!keep){pnMini=pnPref==='mini';pnTall=pnPref==='tall'}sync();const tp=CH[ci].topics[ti];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}aim(tp.lp);cam.zoomG=fit(tp.lr*1.35,.42);renderPanel();if(!keep)setHash(tp.id)}
+function goAll(){curB=null;if(lvl>0){cam.zoom=Z0()*.55;cam.c=[0,0,0]}lvl=0;cc=ct=-1;cur=null;rdOn=false;pnOn=false;cam.zoomG=Z0();cam.pitchG=-.3;cam.cG=[0,0,0];cam.vy=cam.vp=0;sync();setHash("")}
+function goChapter(ci){curB=null;const prev=cc,lvlWas=lvl;lvl=1;cc=ci;ct=-1;cur=null;rdOn=false;pnOn=true;pnMini=pnPref?pnPref==='mini':!wide();pnTall=pnPref==='tall';sync();const c=CH[ci];cam.cG=[0,0,0];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}cam.pitchG=-.28;cam.vy=cam.vp=0;cam.zoomG=fit(c.ext,.5);renderPanel();setHash(c.id)}
+function goTopic(ci,ti,keep){const prev=cc,lvlWas=lvl;if(!keep||ct!==ti||cc!==ci)curB=null;lvl=2;cc=ci;ct=ti;if(!keep){cur=null;rdOn=false}pnOn=true;if(!keep){pnMini=pnPref==='mini';pnTall=pnPref==='tall'}sync();const tp=CH[ci].topics[ti];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}aim(tp.lp);cam.zoomG=fit(tp.lr*(tp.br&&tp.br.length?(wide()?1.1:.95):1.35),.42);renderPanel();if(!keep)setHash(tp.id)}
+function goBranch(ci,ti,bi){const tp=CH[ci].topics[ti],b=tp.br&&tp.br[bi];if(!b)return;
+ if(!(lvl===2&&cc===ci&&ct===ti))goTopic(ci,ti);curB=b;rdOn=false;sync();aim(b.lp);cam.zoomG=fit(Math.max(b.ext,tp.lr*.2)*.95,.44);renderPanel()}
 function openQ(ci,ti,ii){const same=lvl===2&&cc===ci&&ct===ti;cur={ci,ti,ii};if(!same)goTopic(ci,ti,true);else renderPanel();rdOn=true;sync();renderRead();setHash(CH[ci].topics[ti].id+"."+ii)}
 function closeRead(){rdOn=false;sync();renderPanel();if(lvl===2)setHash(CH[cc].topics[ct].id)}
 function back(){if(rdOn)return closeRead();if(lvl===2)return goChapter(cc);if(lvl===1)return goAll()}
@@ -479,16 +530,26 @@ function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
  }else{
   const tp=c.topics[ct];
   h+=`<div class="ph"><button class="crumb" data-c="${cc}"><i style="background:${c.col}"></i>${esc(c.title)}</button><h2>${esc(tp.title)}</h2>${tp.desc?`<p>${esc(tp.desc)}</p>`:""}<div class="ct">${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</div></div>`;
+  const itm=ii=>{const it=tp.items[ii],on=cur&&cur.ci===cc&&cur.ti===ct&&cur.ii===ii;
+   return`<button class="it${on?" on":""}" data-i="${ii}">${it.tip?`<span class="tg">${esc(T.tip)}</span>`:""}${esc(it.q)}</button>`};
+  if(tp.br&&tp.br.length){
+   const path=b=>{const a=[];for(let x=b;x;x=x.p>=0?tp.br[x.p]:null)a.unshift(x.t);return a.join(" › ")};
+   const walk=b=>{if(b.qs.length)h+=`<button class="grp gb${curB===b?" on":""}" data-b="${b.i}"><i style="background:${tp.col}"></i>${esc(path(b))}</button>`+b.qs.map(q=>itm(q.ii)).join("");
+    else if(b.kids.length)h+=`<button class="grp gb gh${curB===b?" on":""}" data-b="${b.i}"><i style="background:${tp.col}"></i>${esc(b.t)}</button>`;
+    b.kids.forEach(walk)};
+   tp.root.qs.forEach(q=>{h+=itm(q.ii)});tp.root.kids.forEach(walk);
+  }else{
   let sec=null;
-  tp.items.forEach((it,ii)=>{const s=it.sec||"";if(s!==sec){sec=s;if(s)h+=`<div class="grp">${esc(s)}</div>`}
-   const on=cur&&cur.ci===cc&&cur.ti===ct&&cur.ii===ii;
-   h+=`<button class="it${on?" on":""}" data-i="${ii}">${it.tip?`<span class="tg">${esc(T.tip)}</span>`:""}${esc(it.q)}</button>`});
+  tp.items.forEach((it,ii)=>{const s=it.sec||"";if(s!==sec){sec=s;if(s)h+=`<div class="grp">${esc(s)}</div>`}h+=itm(ii)});
+  }
  }
  b.innerHTML=h;
- if(lvl===2&&cur){const e=b.querySelector(".it.on");if(e)e.scrollIntoView({block:"nearest"})}else b.scrollTop=0}
+ if(lvl===2&&cur){const e=b.querySelector(".it.on");if(e)e.scrollIntoView({block:"nearest"})}
+ else if(lvl===2&&curB){const e=b.querySelector(`.gb[data-b="${curB.i}"]`);if(e)b.scrollTop=e.offsetTop-b.offsetTop-6}else b.scrollTop=0}
 $("pnb").addEventListener("click",e=>{if(pnMini&&!wide()){pnMini=false;pnPref="half";sync();return}const t=e.target.closest("button");if(!t)return;
  if(t.dataset.c!=null)return goChapter(+t.dataset.c);
  if(t.dataset.t!=null)return goTopic(cc,+t.dataset.t);
+ if(t.dataset.b!=null)return goBranch(cc,ct,+t.dataset.b);
  if(t.dataset.i!=null)return openQ(cc,ct,+t.dataset.i)});
 /* 목록 손잡이: 끌어내리면 접히고(지도 크게), 끌어올리면 커진다. 그냥 누르면 접기·펴기 */
 (function(){const gb=$("gb"),pn=$("pn");let sy=null,h0=0,moved=false;
