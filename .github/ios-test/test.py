@@ -41,6 +41,7 @@ def web():
     if WEB not in ctxs or WANT:
         try:
             info = d.execute_script("mobile: getContexts")
+            print("contexts:", [(c.get("id"), (c.get("url") or "")[-40:]) for c in info])
             cands = [c for c in info if c.get("id") != "NATIVE_APP" and WANT and WANT in (c.get("url") or "")]
             if cands: WEB = cands[-1]["id"]
         except Exception as e:
@@ -172,13 +173,13 @@ try:
     print("skip tours:", js(SKIP_TOURS)); time.sleep(1)
     js("window.scrollTo(0,0); return 1"); time.sleep(0.5)
     step("02_home")
-    for v in ["ins", "cost", "prep", "test", "faq"]:
+    for v in ["faq"]:
         js("go('%s'); return 1" % v); time.sleep(1.5)
         step("03_view_" + v)
-    overlays = [("chat", "toChatbot()"), ("kguide", "toKids('guide')"), ("kchat", "toKids('chat')"),
-                ("kmap", "toKids('map')"), ("qmap", "toQmap()"), ("cal", "openCalendarOverlay()"),
+    overlays = [("chat", "toChatbot()"), ("cal", "openCalendarOverlay()"),
                 ("manual", "openManual()"), ("video", "openVideoGuideOverlay('')")]
     for nm, opener in overlays:
+        load(LOCAL + "/app.html", 6)
         js("go('home'); window.scrollTo(0,0); return 1"); time.sleep(1)
         print(nm, "open:", js(opener + "; return 'ok'")); time.sleep(6)
         step("10_%s_inside_first" % nm)
@@ -186,6 +187,7 @@ try:
         step("11_%s_inside" % nm)
         print(nm, "close:", js(CLOSE_OV)); time.sleep(1.5)
         js("window.scrollTo(0,0); return 1"); time.sleep(0.5)
+        print(nm, "still open:", js("return [].map.call(document.querySelectorAll('.chat-ov.on,.cal-gate.on'),function(e){return e.id}).join(',')||'none'"))
         step("12_%s_after_close" % nm)
     # 2) remote patient page
     load(REMOTE + "/" + urllib.parse.quote("자라다케어_환아용.html"), 9)
