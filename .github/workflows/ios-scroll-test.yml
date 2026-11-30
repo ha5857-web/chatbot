@@ -1,0 +1,60 @@
+name: iOS Safari scroll test
+on:
+  push:
+    branches: [ios-test]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-scroll-test
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ha5857-web/remote_jarada
+          path: _remote
+      - name: Pick simulator
+        id: sim
+        run: |
+          xcrun simctl list devices available
+          LINE=$(xcrun simctl list devices available -j | python3 .github/ios-test/pick.py)
+          echo "$LINE"
+          echo "udid=$(echo $LINE | cut -d'|' -f1)" >> $GITHUB_OUTPUT
+          echo "name=$(echo $LINE | cut -d'|' -f2)" >> $GITHUB_OUTPUT
+          echo "ver=$(echo $LINE | cut -d'|' -f3)" >> $GITHUB_OUTPUT
+      - name: Boot simulator
+        run: |
+          xcrun simctl boot "${{ steps.sim.outputs.udid }}" || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+      - name: Install Appium
+        run: |
+          npm install -g appium@2
+          appium driver install xcuitest
+          pip3 install --break-system-packages Appium-Python-Client==4.* || pip3 install Appium-Python-Client==4.*
+      - name: Serve sites
+        run: |
+          (python3 -m http.server 8000 >/tmp/s1.log 2>&1 &)
+          (cd _remote && python3 -m http.server 8001 >/tmp/s2.log 2>&1 &)
+          (appium --log-level warn >/tmp/appium.log 2>&1 &)
+          sleep 8
+          curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/app.html
+      - name: Run test
+        env:
+          DEV: ${{ steps.sim.outputs.name }}
+          VER: ${{ steps.sim.outputs.ver }}
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: python3 .github/ios-test/test.py || true
+      - name: Publish results to ios-results branch
+        if: always()
+        run: |
+          mkdir -p out && cp /tmp/appium.log out/ 2>/dev/null || true
+          cd out
+          git init -q -b ios-results
+          git config user.name "ios-test-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "results ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ios-results
