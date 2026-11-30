@@ -34,10 +34,18 @@ if d is None:
     sys.exit(1)
 
 WEB = None
+WANT = ""
 def web():
     global WEB
-    if WEB is None or WEB not in d.contexts:
-        WEB = [c for c in d.contexts if c != "NATIVE_APP"][-1]
+    ctxs = [c for c in d.contexts if c != "NATIVE_APP"]
+    if WEB not in ctxs or WANT:
+        try:
+            info = d.execute_script("mobile: getContexts")
+            cands = [c for c in info if c.get("id") != "NATIVE_APP" and WANT and WANT in (c.get("url") or "")]
+            if cands: WEB = cands[-1]["id"]
+        except Exception as e:
+            print("getContexts fail", e)
+        if WEB not in ctxs: WEB = ctxs[-1]
     if d.current_context != WEB:
         d.switch_to.context(WEB)
 def native():
@@ -87,8 +95,26 @@ def shot(name):
     try: d.get_screenshot_as_file(os.path.join(OUT, name + ".png"))
     except Exception as e: print("shot fail", name, e)
 
+def dismiss_popups():
+    native()
+    from appium.webdriver.common.appiumby import AppiumBy
+    n = 0
+    for name in ["Close", "닫기", "Not Now", "Continue", "Dismiss", "OK"]:
+        try:
+            for el in d.find_elements(AppiumBy.ACCESSIBILITY_ID, name):
+                if el.is_displayed(): el.click(); n += 1; time.sleep(0.6)
+        except Exception: pass
+    return n
+
+SWIPE_MODE = "w3c"
 def swipe(direction="up"):
     native()
+    s = d.get_window_size(); w, h = s["width"], s["height"]
+    if SWIPE_MODE == "mobile":
+        d.execute_script("mobile: swipe", {"direction": direction}); return
+    if SWIPE_MODE == "drag":
+        y1, y2 = (h * 0.68, h * 0.32) if direction == "up" else (h * 0.32, h * 0.68)
+        d.execute_script("mobile: dragFromToForDuration", {"duration": 0.5, "fromX": w/2, "fromY": y1, "toX": w/2, "toY": y2}); return
     s = d.get_window_size(); w, h = s["width"], s["height"]
     x = w * 0.5
     y1, y2 = (h * 0.68, h * 0.32) if direction == "up" else (h * 0.32, h * 0.68)
@@ -117,7 +143,11 @@ def step(name, note=""):
     json.dump(results, open(os.path.join(OUT, "results.json"), "w"), ensure_ascii=False, indent=1)
 
 def load(url, wait=7):
+    global WANT
     web(); d.get(url); time.sleep(wait)
+    WANT = url.split("?")[0]
+    print("popups dismissed:", dismiss_popups()); time.sleep(0.5)
+    web()
 
 SKIP_TOURS = """
 var n=0; function k(doc){ try{ doc.querySelectorAll('.jt-skip').forEach(function(b){b.click();n++});
@@ -127,6 +157,15 @@ CLOSE_OV = """
 var b=document.querySelector('.chat-ov.on .chat-ov-x'); if(b){b.click();return 'closed'} return 'none';"""
 
 try:
+    # 0) calibrate the swipe on a plain long page
+    load(LOCAL + "/.github/ios-test/control.html", 5)
+    for mode in ["w3c", "mobile", "drag"]:
+        SWIPE_MODE = mode
+        js("window.scrollTo(0,0); return 1"); time.sleep(0.8)
+        step("00_control_" + mode)
+    ok = [r["step"][11:] for r in results if r.get("scrolled")]
+    print("working swipe modes:", ok)
+    SWIPE_MODE = ok[0] if ok else "w3c"
     # 1) first visit, exactly as a new visitor sees it
     load(LOCAL + "/app.html", 9)
     step("01_home_first_visit")
