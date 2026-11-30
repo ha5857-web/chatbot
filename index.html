@@ -23,7 +23,7 @@ gtag('config', 'G-JWXVM7ZSMR');
   try { if (!qr) { if (/[?&]pc=1/.test(q)) { sessionStorage.setItem('jrd_pc', '1'); return; } if (sessionStorage.getItem('jrd_pc') === '1') return; } } catch(e) {}
   var phone = /Android.+Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
   if (phone || qr) {
-    var m = /^#t=(\w+)/.exec(h), map = {cal:'calendar', chat:'chatbot', kchat:'kids', kguide:'kidsguide'};
+    var m = /^#t=(\w+)/.exec(h), map = {cal:'calendar', chat:'chatbot', kchat:'kids', kguide:'kidsguide', kmap:'kidsmap'};
     if (m) h = '#' + (map[m[1]] || m[1]);
     location.replace('app.html' + q + h);
   }
@@ -251,10 +251,14 @@ const KD = () => KIDS[LANG] || KIDS.ko;
 const QMAP_URL = "https://ha5857-web.github.io/remote_jarada/qmap/";
 const QMAP_TX = {"ko": {"t": "자라다 질문 지도", "d": "키·사춘기·성장호르몬·비만, 부모님이 자주 묻는 45가지 질문을 원장님 영상으로 확인하세요"}, "en": {"t": "Jarada Question Map", "d": "45 questions parents often ask about height, puberty, growth hormone and obesity, answered by Dr. Ha on video (in Korean)"}, "zh": {"t": "佳拉达问题地图", "d": "身高、青春期、生长激素、肥胖——家长常问的45个问题，由院长用视频解答（韩语）"}, "zh-TW": {"t": "佳拉達問題地圖", "d": "身高、青春期、生長激素、肥胖——家長常問的45個問題，由院長用影片解答（韓語）"}, "ja": {"t": "ジャラダ質問マップ", "d": "身長・思春期・成長ホルモン・肥満について、保護者がよく尋ねる45の質問に院長が動画でお答えします（韓国語）"}, "vi": {"t": "Bản đồ câu hỏi Jarada", "d": "45 câu hỏi phụ huynh hay hỏi về chiều cao, dậy thì, hormone tăng trưởng và béo phì, được bác sĩ giải đáp bằng video (tiếng Hàn)"}, "th": {"t": "แผนที่คำถามจาราดา", "d": "45 คำถามที่ผู้ปกครองถามบ่อยเรื่องส่วนสูง วัยแรกรุ่น ฮอร์โมนการเจริญเติบโต และโรคอ้วน คุณหมอตอบด้วยวิดีโอ (ภาษาเกาหลี)"}, "id": {"t": "Peta Pertanyaan Jarada", "d": "45 pertanyaan yang sering diajukan orang tua tentang tinggi badan, pubertas, hormon pertumbuhan, dan obesitas, dijawab dokter lewat video (bahasa Korea)"}, "es": {"t": "Mapa de preguntas Jarada", "d": "45 preguntas frecuentes de los padres sobre estatura, pubertad, hormona de crecimiento y obesidad, respondidas en video por el Dr. Ha (en coreano)"}, "ar": {"t": "خريطة أسئلة جارادا", "d": "45 سؤالًا يطرحها الآباء كثيرًا عن الطول والبلوغ وهرمون النمو والسمنة، يجيب عنها الطبيب بالفيديو (باللغة الكورية)"}, "mn": {"t": "Жарада асуултын зураглал", "d": "Өндөр, бэлгийн бойжилт, өсөлтийн даавар, таргалалтын талаар эцэг эхчүүдийн түгээмэл 45 асуултад эмч видеогоор хариулна (солонгос хэлээр)"}};
 const QMD = () => QMAP_TX[LANG] || QMAP_TX.en;
+/* 보호자 안내서 3D 지도 (kids-map.html) */
+const KMAP_TX = {"ko": {"t": "보호자 안내서 3D 지도", "d": "1,665개 질문을 별자리 지도로 한눈에 — 눌러서 바로 답을 읽어보세요"}, "en": {"t": "Parent Guide 3D Map", "d": "All 1,665 questions as a 3D star map — tap any one to read the answer"}, "zh": {"t": "家长指南 3D 地图", "d": "1,665 个问题一图尽览，点击即可阅读答案"}, "ja": {"t": "保護者ガイド 3Dマップ", "d": "1,665の質問を星図のように一望。タップして答えを読めます"}, "vi": {"t": "Bản đồ 3D cẩm nang phụ huynh", "d": "Toàn bộ 1.665 câu hỏi trên bản đồ sao 3D — chạm để đọc câu trả lời"}, "th": {"t": "แผนที่ 3 มิติของคู่มือผู้ปกครอง", "d": "คำถามทั้ง 1,665 ข้อในแผนที่ดาว 3 มิติ — แตะเพื่ออ่านคำตอบ"}, "id": {"t": "Peta 3D Panduan Orang Tua", "d": "1.665 pertanyaan dalam peta bintang 3D — ketuk untuk membaca jawabannya"}, "es": {"t": "Mapa 3D de la guía para padres", "d": "Las 1.665 preguntas en un mapa estelar 3D: toque una para leer la respuesta"}, "ar": {"t": "الخريطة ثلاثية الأبعاد لدليل الوالدين", "d": "جميع الأسئلة الـ1665 في خريطة نجوم ثلاثية الأبعاد — اضغط على أي سؤال لقراءة الإجابة"}, "mn": {"t": "Эцэг эхийн гарын авлагын 3D газрын зураг", "d": "1,665 асуултыг 3D одны зургаар — дарж хариултыг уншина уу"}, "zt": {"t": "家長指南 3D 地圖", "d": "1,665 個問題一圖盡覽，點擊即可閱讀答案"}};
+const KMD = () => KMAP_TX[LANG] || KMAP_TX.en;
+const KMAP_V = "20261201c";
 const TOOL_ORDER = ['ins','cost','prep','test','faq','cal'];
 function toolsMeta(){
   const t = T(), h = D.HOME2[LANG];
-  return { ins:{ico:'🛡️',t:t.c1t,d:t.c1d}, cost:{ico:'💰',t:t.c2t,d:h.c2d}, prep:{ico:'🎒',t:t.c3t,d:h.c3d}, test:{ico:'🔬',t:t.c4t,d:h.c4d}, faq:{ico:'💬',t:t.c5t,d:h.c5d}, cal:{ico:'📈',t:t.c6t,d:t.c6d}, chat:{ico:'🤖',t:sp('ql')[1],d:s('svc_chat')}, kchat:{ico:'🩺',t:KD().ct,d:KD().cd}, kguide:{ico:'📚',t:KD().gt,d:KD().gd}, qmap:{ico:'🗺️',t:QMD().t,d:QMD().d}, manual:{ico:'▶️',t:t.manualT,d:t.manualD} };
+  return { ins:{ico:'🛡️',t:t.c1t,d:t.c1d}, cost:{ico:'💰',t:t.c2t,d:h.c2d}, prep:{ico:'🎒',t:t.c3t,d:h.c3d}, test:{ico:'🔬',t:t.c4t,d:h.c4d}, faq:{ico:'💬',t:t.c5t,d:h.c5d}, cal:{ico:'📈',t:t.c6t,d:t.c6d}, chat:{ico:'🤖',t:sp('ql')[1],d:s('svc_chat')}, kchat:{ico:'🩺',t:KD().ct,d:KD().cd}, kguide:{ico:'📚',t:KD().gt,d:KD().gd}, kmap:{ico:'🌌',t:KMD().t,d:KMD().d}, qmap:{ico:'🗺️',t:QMD().t,d:QMD().d}, manual:{ico:'▶️',t:t.manualT,d:t.manualD} };
 }
 function renderShell(){
   const t = T(), a = sp('nav');
@@ -295,7 +299,8 @@ function renderShell(){
     `<button class="blk" data-tool="chat"><div class="ico">🤖</div><h3>${esc(ql[1])}</h3><p>${esc(s('svc_chat'))}</p><span class="go">${esc(go[3])}</span></button>` +
     `<button class="blk" data-tool="qmap"><div class="ico">🗺️</div><h3>${esc(QMD().t)}</h3><p>${esc(QMD().d)}</p><span class="go">${esc(go[0])}</span></button>` +
     `<button class="blk" data-tool="kchat"><span class="badge">${esc(KD().gh)}</span><div class="ico">🩺</div><h3>${esc(KD().ct)}</h3><p>${esc(KD().cd)}</p><span class="go">${esc(go[3])}</span></button>` +
-    `<button class="blk" data-tool="kguide"><span class="badge">${esc(KD().gh)}</span><div class="ico">📚</div><h3>${esc(KD().gt)}</h3><p>${esc(KD().gd)}</p><span class="go">${esc(go[0])}</span></button>`;
+    `<button class="blk" data-tool="kguide"><span class="badge">${esc(KD().gh)}</span><div class="ico">📚</div><h3>${esc(KD().gt)}</h3><p>${esc(KD().gd)}</p><span class="go">${esc(go[0])}</span></button>` +
+    `<button class="blk" data-tool="kmap"><span class="badge">${esc(KD().gh)}</span><div class="ico">🌌</div><h3>${esc(KMD().t)}</h3><p>${esc(KMD().d)}</p><span class="go">${esc(go[0])}</span></button>`;
   $('#blogAll').textContent = s('blog_all');
   const b1 = sp('blog1');
   $('#blogbox').innerHTML = `<div class="bb dark" data-href="https://blog.naver.com/ha5857" data-out="blog1" role="link" tabindex="0"><span class="lbl">NAVER BLOG</span><h3>${esc(b1[0])}</h3><p>${esc(b1[1])}</p><a class="btn sm" style="background:#fff;color:var(--green);border-color:#fff" data-out="blog1" href="https://blog.naver.com/ha5857" target="_blank" rel="noopener"><span class="nv">N</span> ${esc(s('blog_visit'))}</a></div><div class="bb" data-href="https://blog.naver.com/jarada_korea" data-out="blog2" role="link" tabindex="0"><span class="lbl">NAVER BLOG</span><h3>jarada_korea</h3><p>${esc(s('blog2_d'))}</p><a class="btn sm" data-out="blog2" href="https://blog.naver.com/jarada_korea" target="_blank" rel="noopener"><span class="nv">N</span> ${esc(s('visit'))}</a></div>`;
@@ -370,12 +375,12 @@ document.addEventListener('click', e => {
   const box = b.closest('.mv'); if (box) mvPlay(box, b.dataset.mv);
 });
 function rManual(){ mvRender(mBody, LANG); }
-function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,qmap:rQmap,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
+function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,kmap:rKmap,qmap:rQmap,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
 function setModalHead(id){ if (id === 'search') { $('#mIco').textContent = '🔍'; $('#mTitle').textContent = s('s_title'); return; } const m = toolsMeta()[id]; $('#mIco').textContent = m.ico; $('#mTitle').textContent = m.t; }
 function openTool(id, preset){
   if (!TOOLS_R(id)) return; cur = id; if (preset && id === 'cost') Object.assign(S.cost, preset);
   setModalHead(id); modal.classList.add('on'); document.body.style.overflow = 'hidden';
-  mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide' || id === 'qmap'); modal.classList.toggle('full', id === 'kguide' || id === 'qmap'); mBody.scrollTop = 0; TOOLS_R(id)();
+  mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide' || id === 'kmap' || id === 'qmap'); modal.classList.toggle('full', id === 'kguide' || id === 'kmap' || id === 'qmap'); mBody.scrollTop = 0; TOOLS_R(id)();
   if (id !== 'search') history.replaceState(null, '', '#t=' + id); track('pc_tool_open', {tool:id});
 }
 function closeTool(){ modal.classList.remove('on', 'full'); document.body.style.overflow = ''; cur = null; history.replaceState(null, '', location.pathname + location.search); mBody.innerHTML = ''; }
@@ -539,6 +544,7 @@ function rChat(){
 function kidsFrame(file, w, title){ mBody.innerHTML = `<div style="height:100%;display:flex;justify-content:center;background:var(--paper)"><iframe class="frame" style="width:${w};box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(20,60,58,.12)" src="${file}${langQ()}" title="${esc(title)}"></iframe></div>`; }
 function rKchat(){ kidsFrame('kids-chatbot.html', 'min(560px,100%)', KD().ct); }
 function rKguide(){ kidsFrame('kids-guide.html', '100%', KD().gt); }
+function rKmap(){ mBody.innerHTML = `<div style="height:100%;display:flex;background:#07140f"><iframe class="frame" style="width:100%" src="kids-map.html${langQ()}&v=${KMAP_V}" title="${esc(KMD().t)}"></iframe></div>`; }
 function rQmap(){ mBody.innerHTML = `<div style="height:100%;display:flex;background:#07140f"><iframe class="frame" style="width:100%" src="${QMAP_URL}" title="${esc(QMD().t)}" allow="fullscreen" allowfullscreen></iframe></div>`; }
 
 /* ═══ 사이트 검색 ═══ */
