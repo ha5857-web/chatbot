@@ -640,9 +640,9 @@
             position: fixed; inset: 0; z-index: 500;
             background: #0F2027;
             display: flex; flex-direction: column;
-            opacity: 0; pointer-events: none; transition: opacity .18s;
+            opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .18s, visibility 0s linear .18s;
         }
-        .chart-zoom-ov.on { opacity: 1; pointer-events: auto; }
+        .chart-zoom-ov.on { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .18s, visibility 0s; }
         .chart-zoom-bar {
             flex-shrink: 0; height: 48px; display: flex; align-items: center;
             justify-content: space-between; padding: 0 10px;

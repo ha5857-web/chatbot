@@ -370,8 +370,9 @@ html[dir="rtl"] .chk-crit{margin-left:0;margin-right:5px}
 html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
 .chat-ov{position:fixed;inset:0;z-index:999;background:#fff;
   overflow-y:auto;-webkit-overflow-scrolling:touch;
-  opacity:0;pointer-events:none;transition:opacity .18s}
-.chat-ov.on{opacity:1;pointer-events:auto}
+  opacity:0;pointer-events:none;visibility:hidden;transition:opacity .18s,visibility 0s linear .18s}
+.chat-ov.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .18s,visibility 0s}
+/* 아이폰: 닫힌 겹화면(투명)이 화면 전체를 덮고 있으면 사파리가 손가락 스크롤을 그쪽에 뺏길 수 있어 visibility로 완전히 숨긴다 */
 /* 아이폰: 안에 iframe(또는 자체 스크롤 화면)이 있는 겹화면은 바깥은 스크롤하지 않고, 안쪽 화면 하나만 스크롤되게 한다.
    (스크롤 상자 안에 또 스크롤 상자가 있으면 사파리가 손가락 움직임을 바깥에 뺏겨 안쪽이 안 움직인다) */
 .chat-ov{overscroll-behavior:contain}
@@ -431,8 +432,8 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
 /* ── 성장 달력 이용 코드 화면 ── */
 .cal-gate{position:fixed;inset:0;z-index:1000;background:rgba(15,59,76,.55);
   display:flex;align-items:center;justify-content:center;padding:24px;
-  opacity:0;pointer-events:none;transition:opacity .18s}
-.cal-gate.on{opacity:1;pointer-events:auto}
+  opacity:0;pointer-events:none;visibility:hidden;transition:opacity .18s,visibility 0s linear .18s}
+.cal-gate.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .18s,visibility 0s}
 .cal-gate-card{background:#fff;border-radius:20px;padding:28px 24px;max-width:340px;width:100%;
   text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .cal-gate-key{font-size:38px;margin-bottom:10px}
