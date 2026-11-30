@@ -1,0 +1,65 @@
+# 주제 제목<TAB>자기 key<TAB>개념key~정규식 ...
+열나는 아이와 응급실	fever	febsz~열성|경련	er~응급실|밤에|주말|명절|기다려|아침에	dehyd~탈수	mening~뇌막염|뇌수막염	antipyretic~해열	youngbaby~3개월|몇 개월	feverbrain~뇌 손상|머리가 나빠
+화상	burn	blister~물집	cooling~냉각|얼음|물이 없|뜨거운 물|열기	scar~흉터	dressing~드레싱|연고|소독|된장|간장|씻	burntype~저온|화학|세제|전기|감전|1도|하얗	homesafe~주방|욕실|거실|침실|예방|안전 교육	parentmind~부모|죄책감|당황
+이물질 사고	fb	airway~기도|하임리히|질식|의식이 없|기침을|폐쇄	battery~전지	magnet~자석	sap~폴리머	noseear~코에|코와|귀에|귀의	endo~내시경|수술|배출|대변으로|토하게	foodchoke~음식|열매|작고 둥근|뚜껑	homesafe~보관|예방|안전 교육|장난감
+장중첩증	intus	bloodstool~혈변	vomit~구토	reduction~정복|관장	ultrasound~초음파|엑스레이|CT	surgery~수술	recur~재발	gastroent~장염|감기	vaccine~백신
+벌쏘임	bee	anaphylaxis~아나필락시스|응급|여러 번	stinger~벌침	epipen~에피펜	outdoor~야외|가만히|가르치|예방	folk~된장|오줌	antihist~약을 써
+독감과 호흡기 질환	flu	vaccine~백신|접종	antiviral~치료제|타미플루|페라미플루	covid~코로나	rsv~RS|메타뉴모|호흡기바이러스|호흡기 병|겨울철	febsz~열성경련	er~응급|주말|야간	hygiene~손 씻|위생|기침 예절|면역력	highrisk~고위험군|가족 모두
+예방접종 선택(일본뇌염)	jev	vaccine~백신|접종
+마이코플라즈마 폐렴	myco	abx_res~내성	abx~항생제	admit~입원|퇴원|등원	contagion~전염|면역	antipyretic~해열제	severe~중증|열이 안	cold~감기
+소아 천식	asthma	cough~기침|쌕쌕|천명|숨이 차|답답	inhaler~흡입|조절제|확장제|스테로이드|약 용량|약과	exercise~운동	allergen~알레르|환경|미세먼지|진드기|계절	viral~감기|RSV|바이러스|호흡기 감염	asthma_attack~발작|행동계획	atopic~아토피	growth~성장|키	vaccine~예방접종|백신	pft~폐기능|진단	smoke~담배
+모세기관지염	bronchiolitis	rsv~RS|바이러스	abx~항생제	admit~입원	asthma~천식	smoke~담배|흡연	homecare~집에서|기침약|감기약	vaccine~예방 주사
+소아 수면무호흡증과 코골이	osa	snore~코골이|자는|모습|낮에	adenoid~편도|아데노이드	surgery~수술	cpap~양압기	growth~키	adhd~ADHD	dental~치과|턱
+비염과 축농증	rhinitis	sinus~축농증|부비동	nasalster~스프레이|스테로이드	saline~식염수|코 빼	allergen~알레르|진드기|곰팡이|환경|공사|냄새|새집|온도차	abx~항생제	cough~기침	growth~성장	cold~감기|콧물	xray~X-ray
+열 동반 발진 구분	rash	varicella~수두	measles~홍역	scarlet~성홍열	rubella~풍진	roseola~돌발진	hfmd~수족구	abx~항생제	antipyretic~해열제
+돌발진	roseola	hfever~고열|열이	rashlook~발진	febsz~열성|경련	contagion~전염|어린이집	measles~홍역	allergy~알레르기	bloodtest~백혈병|혈액|검사
+수족구병	hfmd	blister~물집	mouthpain~입안|밥|아이스크림|먹이	dehyd~탈수	mening~뇌수막염|합병증	contagion~전염|격리|형제|유행|소독|임산부|어른	abx~항생제	antipyretic~열이 나면|약을	nails~손발톱|반점
+중이염	otitis	abx~항생제	tube~환기관|튜브|수술	hearing~청력|발달|후유증	viral~감기	rhinitis~비염	swim~수영|목욕	vaccine~백신|면역	earsign~아프|신호|알아챌|고막|귀지	daycare~어린이집
+설하 면역치료	slit	viral~감기	immuno~알레르기 주사|면역치료	allergy~알레르기
+항생제 바로 알기	abx	abx_res~내성	abx_dose~중단|끊|며칠|빠뜨|중간에|여러 개|센 약|우유와 함께|같은 약	drugallergy~알레르기|아나필락시스|독한|면역력	breast~모유	youngbaby~아기	abx_when~언제 항생제|써야|세균감염	viral~감기	otitis~중이염|부비동염	wound~연고|찰과상
+신생아 수유	feeding	breast~모유|초유|유방	formula~분유	hunger~배고픔|신호	feedamount~간격|몇 시간|수유량|권장량|30~100|패턴|온디맨드|온타임	nightfeed~밤중	weight~체중|성장|두뇌|급성장	parentmind~부모|스트레스
+영아산통	colic	cry~울음	formula~수유|분유	parentmind~부모|지칠	er~병원
+아기 변 색깔	stool	green~녹색	mucus~점액	whitestool~흰색|회백색	blackstool~검은색	breast~모유	formula~분유	probiotic~유산균	constip~변비|며칠|딱딱	photo~사진	diaperrash~엉덩이	food~음식
+영유아 비만 예방과 이유식	obesity	breast~모유	formula~분유	weaning~이유식|과일	responsive~반응적	weight~체격|살이|비만
+수면 교육	sleeptrain	nightfeed~밤중|수유	ferber~퍼버|안눕|마크	cry~울음|울어|울다|울면	separatesleep~분리수면	twins~쌍둥이	culture~한국|서구|문화	dawn~새벽|깨
+야경증	nightterror	sleep~수면|낮잠|취침|잠들	nightmare~악몽|몽유병	osa~수면무호흡	stress~스트레스|환경변화|심리|야단	wake~깨워|안아|불을|예방적각성	fever~열이
+사두증	plagio	helmet~헬멧	tummy~엎드	position~자세|눕혀|방향|시선|베개	skull~뇌|두개골|대천문|머리둘레	xray~X-ray|CT|MRI
+사경	torti	stretch~스트레칭|재활	necklump~멍울	surgery~수술	plagio~비대칭|머리가 비뚤	strab~사시	homecare~생활 속
+장염·구토·설사	gastro	dehyd~탈수|물을|수액|ORS	vomit~구토	diarrhea~설사|지사제	abx~항생제	probiotic~프로바이오틱스	food~먹이|음식|유제품|유당	daycare~어린이집	vaccine~예방접종
+소아 변비	constip	food~식습관|우유|물을|음식	probiotic~유산균	laxative~약물|약을|자연치료	stress~심리|스트레스|태도	exercise~운동	er~응급
+염증성 장질환(크론병·궤양성 대장염)	ibd	crohn~크론	uc~궤양성	biologic~생물학적|면역억제|약 농도|약을 중단	steroid~스테로이드	nutrition~영양|식사	growth~키|뼈|골다공	vaccine~예방접종	perianal~항문|협착|누공	school~학교|마음
+배변훈련	toilet	potty~변기|두려움|무서|질겁	diaper~기저귀|팬티	nightdiaper~밤 기저귀|밤에	boys~남자아이|서서|앉아서	readiness~시작|신호|시기|속도	accident~실수|거부|태도|비교|자존감|싫어
+경련과 뇌전증	epi	febsz~열성	epi~뇌전증|경련파	sz_type~종류|유형|국소|멍|뻣뻣|움찔|영아연축|발작 때|이것도	sz_er~대처|119|응급|입에|파래|끝난 후|해서는 안|일으켰을 때	sz_dx~검사|진단|동영상|일지|뇌파	sz_tx~치료|약|케톤|수술|신경자극|뇌량|난치	school~학교|친구|마음|형제|ADHD|집중력|기억력
+어지럼증	dizzy	anemia~빈혈	hypo~저혈당	dehyd~탈수|물을|수분	vaso~미주신경	ortho~기립	migraine~편두통	bppv~이석|중이염|현훈	er~응급|즉시 병원|병원은 어디
+멀미	motion	motionmed~멀미약|패치|스코폴라민	seat~자리|차 안|창밖|스마트폰	vomit~구토	stress~불안|심리	drowsy~졸리|부작용|의존	travel~여행
+두드러기	urticaria	food~음식|이유식	drugallergy~약을 먹은	viral~감기|바이러스	physical~찬물|찬 공기|온도	antihist~항히스타민	steroid~스테로이드	allergytest~알레르기검사|알레르기 검사|검사	chronic~6주|만성|반복	anaphylaxis~응급실
+아토피 피부염 약물치료	atopic	steroid~스테로이드	calcin~칼시뉴린	moist~보습|목욕|표백제|땀|옷|세제	antihist~항히스타민	skininfect~감염|물집|항생제	systemic~주사|먹는|면역억제|생물학적|JAK|광선	growth~키|성장|수면	asthma~행진	food~음식
+감염성 피부질환	skininf	impetigo~농가진	molluscum~물사마귀	wart~(?<!물)사마귀	tinea~백선|어루러기	scabies~옴	atopic~아토피|습진	varicella~수두
+모기기피제	repellent	deet~DEET	icaridin~이카리딘|피카리딘|피엠디|IR3535|천연	travel~여행|비행기|고위험지역	mosqdisease~질병|병에	clothes~옷|외에|초음파|밴드	ageuse~언제부터|임산부
+사시	strab	eso~내사시	exo~외사시	amb~약시	glasses~안경|프리즘	surgery~수술|마취	patch~가림	stereo~입체|양안시	screen~스마트폰|티비	gene~유전
+소아 근시	myopia	orthok~드림렌즈	atropine~아트로핀	outdoortime~실외	screen~스마트폰|태블릿|티비	glasses~안경|콘택트|마이사이트	eyetest~검사|진단	eyestrain~두통|찡그|성적
+원시·굴절 이상과 약시	hyperopia	amb~약시	glasses~안경|드림렌즈	eyestrain~피곤|머리가	eyetest~검사	myopia~근시
+색각이상	colorvision	gene~유전|보인자|확률|남자|여자	cvtypes~적록|청색|전색|색맹|색약	acquired~후천	eyetest~검사	career~직업|운전|미술	school~학교|자존감|적응
+구강 관리	oral	brush~양치|칫솔	fluoride~불소	floss~치실|구강세정|혀	sugar~탄산|간식|음식	checkup~검진|예방치료|치과	babyteeth~유치|잇몸|첫 번째 치아|착색
+과잉치	superdent	extraction~발치|빼|마취	braces~교정	xray~검사|진단|발견	checkup~검진	cost~비용	gene~유전
+성장 교정	orthodontic	appliance~장치|투명|인비절라인	timing~일찍|시기|언제|조기|늦은|미뤄|만 8세	jaw~무턱|주걱턱|턱뼈|부정교합|아랫니	surgery~수술	cost~비용|보험
+오다리·엑스다리	legs	bowleg~오다리	knockknee~엑스다리|X자	growthplate~성장판|에이트플레이트|성장 조절	pelvis~골반|자세	shoes~신발|보조기	exercise~운동	surgery~수술	obese~체중
+척추측만증	scoliosis	brace~보조기	exercise~운동|철봉|달리기	surgery~수술	angle~각도|MRI|확인|경과관찰	pelvis~자세	gene~가족력|엄마가	growthhormone~성장호르몬	pain~아프
+평발	flatfoot	shoes~깔창|보조기|신발	exercise~운동|맨발	flexflat~유연성|강직성	surgery~수술	obese~비만	gene~유전	pain~불편|아프
+소아 요로감염	uti	pyelo~신우신염	cystitis~방광염	abx~항생제	constip~변비	toilethabit~습관|위생|예방	ultrasound~역류|초음파|검사	fever~열
+서혜부탈장과 음낭수종	hernia	hernia~탈장	hydrocele~음낭수종	incarc~감돈	surgery~수술
+잠복고환	undesc	retractile~활주	surgery~수술	testcancer~암|합병증
+포경수술	circum	phimosis~포경이란|포경 상태|생리적|병적|포피|부풀|자연포경	surgery~필요|언제|시기|꼭 (해야|시켜)	aftercare~수술 후|관리와|흉터|소대|감각|합병증	uti~요로감염|감염
+발달 체크리스트 0~12개월	dev1	gross~가누기|뒤집기|앉|기기는|서기|걷|배밀이|되집기	fine~잡기|소근육	lang~옹알이|단어|말이|소리 반응	social~미소|낯가림|이름을 불러|가리키기|모방	asd~자폐
+발달 체크리스트 18~71개월	dev2	gross~대근육|걷기|발을 못|혼자 걷	fine~소근육	lang~말을|말이|발음|더듬|언어|한글|단어	social~놀이|감정|사회성	asd~자폐|M-CHAT	adhd~ADHD	toilet~배변
+발달 지연 평가와 치료	devdelay	asd~자폐	adhd~ADHD	devdelay~단순|지연	therapy~치료
+언어발달	langdev	lang~단어|말	therapy~언어치료	asd~자폐
+웩슬러 지능검사	wechsler	adhd~ADHD|약이	lang~언어
+틱장애	tic	tictype~운동|음성|단순|복합	tourette~뚜렛	habit~습관	adhd~ADHD|동반	stress~악화|스트레스	therapy~습관역전|치료법
+자폐 스펙트럼 장애	asd	therapy~치료	lang~말|언어
+ADHD	adhd	admed~약	school~학교|공부
+자가면역질환	autoimmune	autoab~검사|자가항체	food~음식	pregnancy~임신
+철분 결핍	iron	anemia~빈혈	ironfood~음식|우유|고기|이유식|먹	ironsup~철분제|보충
+유전과 유전자 검사	genetic	genetest~검사|엑솜
+자주 묻는 기타 질환	misc
+집에 꼭 있어야 할 상비약	medkit	antipyretic~해열제	wound~상처|연고	diarrhea~지사|설사	coldmed~감기|비염|콧물	antihist~항히스타민	steroid~스테로이드	storage~보관|유통|원칙

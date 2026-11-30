@@ -64,6 +64,7 @@ button.crumb:hover{color:var(--ink)}
 .ph .ct{margin-top:8px;font-size:12px;color:var(--or)}
 .grp{margin:14px 2px 4px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em}
 .gb{display:flex;align-items:center;gap:7px;width:100%;text-align:start;background:none;border:0;padding:6px 4px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer}
+.kl .xo{color:var(--ink);border-style:dashed}.kl .xo i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:5px;vertical-align:1px}
 .kl{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 6px}.kl button{font:inherit;font-size:11.5px;color:var(--mut);background:rgba(242,239,230,.07);border:1px solid var(--line);border-radius:99px;padding:3px 9px;cursor:pointer}
 .gb i{width:7px;height:7px;border-radius:50%;flex:none}.gb.gh{color:var(--ink,#f2efe6);font-size:13.5px;margin-top:18px}.gb.on{background:rgba(242,239,230,.1);color:var(--ink,#f2efe6)}
 .it{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 10px;margin:2px 0;border-radius:12px;font-size:14.5px;line-height:1.45;color:var(--ink)}
@@ -185,17 +186,17 @@ button.crumb:hover{color:var(--ink)}
 <script>
 "use strict";
 const UI={
-ko:{t:"보호자 안내서 지도",sub:"{c}개 장 · {p}개 주제 · {q}개 질문",all:"전체",search:"질문 검색",none:"찾는 질문이 없습니다",hint:"끌어서 돌려 보고, 장 이름을 눌러 들어가세요",back:"뒤로",prev:"이전 질문",next:"다음 질문",close:"닫기",qn:"{n}개 질문",tn:"{n}개 주제",load:"지도를 불러오는 중…",err:"불러오지 못했습니다. 다시 시도해 주세요",retry:"다시 시도",note:"일반적인 안내입니다. 아이 상태에 대한 판단은 진료 때 의사와 상의해 주세요.",hub:"보호자 안내서",tip:"핵심 정리",lang:"언어",list:"목록 펼치기·접기",hint2:"주제를 누르면 질문 별이 펼쳐집니다",hint3:"별이나 목록의 질문을 누르면 답을 읽을 수 있어요"},
-en:{t:"Parent Guide Map",sub:"{c} chapters · {p} topics · {q} questions",all:"All",search:"Search questions",none:"No matching questions",hint:"Drag to turn the map, tap a chapter to go in",back:"Back",prev:"Previous",next:"Next",close:"Close",qn:"{n} questions",tn:"{n} topics",load:"Loading the map…",err:"Couldn't load. Please try again",retry:"Try again",note:"General information only. Please talk with your child's doctor about your child's own situation.",hub:"Parent Guide",tip:"Key points",lang:"Language",list:"Show or hide the list",hint2:"Tap a topic to open its question stars",hint3:"Tap a star or a question in the list to read the answer"},
-zh:{t:"家长指南地图",sub:"{c}章 · {p}个主题 · {q}个问题",all:"全部",search:"搜索问题",none:"没有找到相关问题",hint:"拖动旋转地图，点击章节名进入",back:"返回",prev:"上一题",next:"下一题",close:"关闭",qn:"{n}个问题",tn:"{n}个主题",load:"正在加载地图…",err:"加载失败，请重试",retry:"重试",note:"本内容为一般信息。孩子的具体情况请在就诊时咨询医生。",hub:"家长指南",tip:"要点整理",lang:"语言",list:"展开或收起列表",hint2:"点击主题即可展开问题星",hint3:"点击星星或列表中的问题即可阅读答案"},
-zt:{t:"家長指南地圖",sub:"{c}章 · {p}個主題 · {q}個問題",all:"全部",search:"搜尋問題",none:"沒有找到相關問題",hint:"拖曳旋轉地圖，點選章節名稱進入",back:"返回",prev:"上一題",next:"下一題",close:"關閉",qn:"{n}個問題",tn:"{n}個主題",load:"正在載入地圖…",err:"載入失敗，請重試",retry:"重試",note:"本內容為一般資訊。孩子的具體情況請在就診時諮詢醫師。",hub:"家長指南",tip:"重點整理",lang:"語言",list:"展開或收合列表",hint2:"點選主題即可展開問題星",hint3:"點選星星或列表中的問題即可閱讀答案"},
-ja:{t:"保護者ガイドマップ",sub:"{c}章 · {p}トピック · {q}の質問",all:"すべて",search:"質問を検索",none:"該当する質問がありません",hint:"ドラッグで回転、章名をタップして入れます",back:"戻る",prev:"前の質問",next:"次の質問",close:"閉じる",qn:"{n}の質問",tn:"{n}トピック",load:"マップを読み込み中…",err:"読み込めませんでした。もう一度お試しください",retry:"再試行",note:"一般的な情報です。お子さまの状態については診察時に医師にご相談ください。",hub:"保護者ガイド",tip:"要点まとめ",lang:"言語",list:"リストの表示・非表示",hint2:"トピックをタップすると質問の星が広がります",hint3:"星かリストの質問をタップすると答えを読めます"},
-vi:{t:"Bản đồ cẩm nang phụ huynh",sub:"{c} chương · {p} chủ đề · {q} câu hỏi",all:"Tất cả",search:"Tìm câu hỏi",none:"Không tìm thấy câu hỏi phù hợp",hint:"Kéo để xoay bản đồ, chạm tên chương để vào",back:"Quay lại",prev:"Câu trước",next:"Câu sau",close:"Đóng",qn:"{n} câu hỏi",tn:"{n} chủ đề",load:"Đang tải bản đồ…",err:"Không tải được. Vui lòng thử lại",retry:"Thử lại",note:"Đây là thông tin chung. Hãy trao đổi với bác sĩ về tình trạng cụ thể của con bạn.",hub:"Cẩm nang",tip:"Điểm chính",lang:"Ngôn ngữ",list:"Mở hoặc thu gọn danh sách",hint2:"Chạm một chủ đề để mở các ngôi sao câu hỏi",hint3:"Chạm ngôi sao hoặc câu hỏi trong danh sách để đọc câu trả lời"},
-th:{t:"แผนที่คู่มือผู้ปกครอง",sub:"{c} บท · {p} หัวข้อ · {q} คำถาม",all:"ทั้งหมด",search:"ค้นหาคำถาม",none:"ไม่พบคำถามที่ตรงกัน",hint:"ลากเพื่อหมุนแผนที่ แตะชื่อบทเพื่อเข้าไปดู",back:"กลับ",prev:"ข้อก่อนหน้า",next:"ข้อถัดไป",close:"ปิด",qn:"{n} คำถาม",tn:"{n} หัวข้อ",load:"กำลังโหลดแผนที่…",err:"โหลดไม่สำเร็จ โปรดลองอีกครั้ง",retry:"ลองอีกครั้ง",note:"เป็นข้อมูลทั่วไปเท่านั้น โปรดปรึกษาแพทย์เกี่ยวกับอาการของบุตรหลานในวันที่มาตรวจ",hub:"คู่มือ",tip:"สรุปประเด็นสำคัญ",lang:"ภาษา",list:"แสดงหรือซ่อนรายการ",hint2:"แตะหัวข้อเพื่อกางดาวคำถาม",hint3:"แตะดาวหรือคำถามในรายการเพื่ออ่านคำตอบ"},
-id:{t:"Peta Panduan Orang Tua",sub:"{c} bab · {p} topik · {q} pertanyaan",all:"Semua",search:"Cari pertanyaan",none:"Tidak ada pertanyaan yang cocok",hint:"Seret untuk memutar peta, ketuk nama bab untuk masuk",back:"Kembali",prev:"Sebelumnya",next:"Berikutnya",close:"Tutup",qn:"{n} pertanyaan",tn:"{n} topik",load:"Memuat peta…",err:"Gagal memuat. Silakan coba lagi",retry:"Coba lagi",note:"Ini informasi umum. Konsultasikan kondisi anak Anda dengan dokter saat pemeriksaan.",hub:"Panduan",tip:"Poin penting",lang:"Bahasa",list:"Tampilkan atau sembunyikan daftar",hint2:"Ketuk topik untuk membuka bintang pertanyaannya",hint3:"Ketuk bintang atau pertanyaan di daftar untuk membaca jawabannya"},
-es:{t:"Mapa de la guía para padres",sub:"{c} capítulos · {p} temas · {q} preguntas",all:"Todo",search:"Buscar preguntas",none:"No hay preguntas que coincidan",hint:"Arrastre para girar el mapa y toque un capítulo para entrar",back:"Atrás",prev:"Anterior",next:"Siguiente",close:"Cerrar",qn:"{n} preguntas",tn:"{n} temas",load:"Cargando el mapa…",err:"No se pudo cargar. Inténtelo de nuevo",retry:"Reintentar",note:"Información general. Consulte con el médico sobre la situación concreta de su hijo.",hub:"Guía",tip:"Puntos clave",lang:"Idioma",list:"Mostrar u ocultar la lista",hint2:"Toque un tema para abrir sus estrellas de preguntas",hint3:"Toque una estrella o una pregunta de la lista para leer la respuesta"},
-mn:{t:"Эцэг эхийн гарын авлагын газрын зураг",sub:"{c} бүлэг · {p} сэдэв · {q} асуулт",all:"Бүгд",search:"Асуулт хайх",none:"Тохирох асуулт олдсонгүй",hint:"Чирж эргүүлээд, бүлгийн нэр дээр дарж орно уу",back:"Буцах",prev:"Өмнөх",next:"Дараах",close:"Хаах",qn:"{n} асуулт",tn:"{n} сэдэв",load:"Газрын зургийг ачаалж байна…",err:"Ачаалж чадсангүй. Дахин оролдоно уу",retry:"Дахин оролдох",note:"Энэ бол ерөнхий мэдээлэл. Хүүхдийнхээ байдлын талаар үзлэгийн үеэр эмчтэй зөвлөлдөнө үү.",hub:"Гарын авлага",tip:"Гол санаа",lang:"Хэл",list:"Жагсаалтыг нээх эсвэл хаах",hint2:"Сэдэв дээр дарахад асуултын одод дэлгэгдэнэ",hint3:"Од эсвэл жагсаалтын асуулт дээр дарж хариултыг уншина уу"},
-ar:{t:"خريطة دليل الوالدين",sub:"{c} فصلاً · {p} موضوعاً · {q} سؤالاً",all:"الكل",search:"ابحث في الأسئلة",none:"لا توجد أسئلة مطابقة",hint:"اسحب لتدوير الخريطة، واضغط على اسم الفصل للدخول",back:"رجوع",prev:"السابق",next:"التالي",close:"إغلاق",qn:"{n} سؤال",tn:"{n} مواضيع",load:"جارٍ تحميل الخريطة…",err:"تعذّر التحميل. حاول مرة أخرى",retry:"إعادة المحاولة",note:"معلومات عامة فقط. استشر طبيب طفلك بشأن حالته الخاصة عند الزيارة.",hub:"الدليل",tip:"النقاط الأساسية",lang:"اللغة",list:"إظهار القائمة أو إخفاؤها",hint2:"اضغط على موضوع لتنفتح نجوم أسئلته",hint3:"اضغط على نجمة أو على سؤال في القائمة لقراءة الإجابة"}};
+ko:{t:"보호자 안내서 지도",sub:"{c}개 장 · {p}개 주제 · {q}개 질문",all:"전체",search:"질문 검색",none:"찾는 질문이 없습니다",hint:"끌어서 돌려 보고, 장 이름을 눌러 들어가세요",back:"뒤로",prev:"이전 질문",next:"다음 질문",close:"닫기",qn:"{n}개 질문",tn:"{n}개 주제",load:"지도를 불러오는 중…",err:"불러오지 못했습니다. 다시 시도해 주세요",retry:"다시 시도",note:"일반적인 안내입니다. 아이 상태에 대한 판단은 진료 때 의사와 상의해 주세요.",hub:"보호자 안내서",tip:"핵심 정리",lang:"언어",list:"목록 펼치기·접기",hint2:"주제를 누르면 질문 별이 펼쳐집니다",hint3:"별이나 목록의 질문을 누르면 답을 읽을 수 있어요",xn:"다른 주제 {n}"},
+en:{t:"Parent Guide Map",sub:"{c} chapters · {p} topics · {q} questions",all:"All",search:"Search questions",none:"No matching questions",hint:"Drag to turn the map, tap a chapter to go in",back:"Back",prev:"Previous",next:"Next",close:"Close",qn:"{n} questions",tn:"{n} topics",load:"Loading the map…",err:"Couldn't load. Please try again",retry:"Try again",note:"General information only. Please talk with your child's doctor about your child's own situation.",hub:"Parent Guide",tip:"Key points",lang:"Language",list:"Show or hide the list",hint2:"Tap a topic to open its question stars",hint3:"Tap a star or a question in the list to read the answer",xn:"{n} other topics"},
+zh:{t:"家长指南地图",sub:"{c}章 · {p}个主题 · {q}个问题",all:"全部",search:"搜索问题",none:"没有找到相关问题",hint:"拖动旋转地图，点击章节名进入",back:"返回",prev:"上一题",next:"下一题",close:"关闭",qn:"{n}个问题",tn:"{n}个主题",load:"正在加载地图…",err:"加载失败，请重试",retry:"重试",note:"本内容为一般信息。孩子的具体情况请在就诊时咨询医生。",hub:"家长指南",tip:"要点整理",lang:"语言",list:"展开或收起列表",hint2:"点击主题即可展开问题星",hint3:"点击星星或列表中的问题即可阅读答案",xn:"其他主题 {n}"},
+zt:{t:"家長指南地圖",sub:"{c}章 · {p}個主題 · {q}個問題",all:"全部",search:"搜尋問題",none:"沒有找到相關問題",hint:"拖曳旋轉地圖，點選章節名稱進入",back:"返回",prev:"上一題",next:"下一題",close:"關閉",qn:"{n}個問題",tn:"{n}個主題",load:"正在載入地圖…",err:"載入失敗，請重試",retry:"重試",note:"本內容為一般資訊。孩子的具體情況請在就診時諮詢醫師。",hub:"家長指南",tip:"重點整理",lang:"語言",list:"展開或收合列表",hint2:"點選主題即可展開問題星",hint3:"點選星星或列表中的問題即可閱讀答案",xn:"其他主題 {n}"},
+ja:{t:"保護者ガイドマップ",sub:"{c}章 · {p}トピック · {q}の質問",all:"すべて",search:"質問を検索",none:"該当する質問がありません",hint:"ドラッグで回転、章名をタップして入れます",back:"戻る",prev:"前の質問",next:"次の質問",close:"閉じる",qn:"{n}の質問",tn:"{n}トピック",load:"マップを読み込み中…",err:"読み込めませんでした。もう一度お試しください",retry:"再試行",note:"一般的な情報です。お子さまの状態については診察時に医師にご相談ください。",hub:"保護者ガイド",tip:"要点まとめ",lang:"言語",list:"リストの表示・非表示",hint2:"トピックをタップすると質問の星が広がります",hint3:"星かリストの質問をタップすると答えを読めます",xn:"ほかのテーマ {n}"},
+vi:{t:"Bản đồ cẩm nang phụ huynh",sub:"{c} chương · {p} chủ đề · {q} câu hỏi",all:"Tất cả",search:"Tìm câu hỏi",none:"Không tìm thấy câu hỏi phù hợp",hint:"Kéo để xoay bản đồ, chạm tên chương để vào",back:"Quay lại",prev:"Câu trước",next:"Câu sau",close:"Đóng",qn:"{n} câu hỏi",tn:"{n} chủ đề",load:"Đang tải bản đồ…",err:"Không tải được. Vui lòng thử lại",retry:"Thử lại",note:"Đây là thông tin chung. Hãy trao đổi với bác sĩ về tình trạng cụ thể của con bạn.",hub:"Cẩm nang",tip:"Điểm chính",lang:"Ngôn ngữ",list:"Mở hoặc thu gọn danh sách",hint2:"Chạm một chủ đề để mở các ngôi sao câu hỏi",hint3:"Chạm ngôi sao hoặc câu hỏi trong danh sách để đọc câu trả lời",xn:"{n} chủ đề khác"},
+th:{t:"แผนที่คู่มือผู้ปกครอง",sub:"{c} บท · {p} หัวข้อ · {q} คำถาม",all:"ทั้งหมด",search:"ค้นหาคำถาม",none:"ไม่พบคำถามที่ตรงกัน",hint:"ลากเพื่อหมุนแผนที่ แตะชื่อบทเพื่อเข้าไปดู",back:"กลับ",prev:"ข้อก่อนหน้า",next:"ข้อถัดไป",close:"ปิด",qn:"{n} คำถาม",tn:"{n} หัวข้อ",load:"กำลังโหลดแผนที่…",err:"โหลดไม่สำเร็จ โปรดลองอีกครั้ง",retry:"ลองอีกครั้ง",note:"เป็นข้อมูลทั่วไปเท่านั้น โปรดปรึกษาแพทย์เกี่ยวกับอาการของบุตรหลานในวันที่มาตรวจ",hub:"คู่มือ",tip:"สรุปประเด็นสำคัญ",lang:"ภาษา",list:"แสดงหรือซ่อนรายการ",hint2:"แตะหัวข้อเพื่อกางดาวคำถาม",hint3:"แตะดาวหรือคำถามในรายการเพื่ออ่านคำตอบ",xn:"หัวข้ออื่น {n}"},
+id:{t:"Peta Panduan Orang Tua",sub:"{c} bab · {p} topik · {q} pertanyaan",all:"Semua",search:"Cari pertanyaan",none:"Tidak ada pertanyaan yang cocok",hint:"Seret untuk memutar peta, ketuk nama bab untuk masuk",back:"Kembali",prev:"Sebelumnya",next:"Berikutnya",close:"Tutup",qn:"{n} pertanyaan",tn:"{n} topik",load:"Memuat peta…",err:"Gagal memuat. Silakan coba lagi",retry:"Coba lagi",note:"Ini informasi umum. Konsultasikan kondisi anak Anda dengan dokter saat pemeriksaan.",hub:"Panduan",tip:"Poin penting",lang:"Bahasa",list:"Tampilkan atau sembunyikan daftar",hint2:"Ketuk topik untuk membuka bintang pertanyaannya",hint3:"Ketuk bintang atau pertanyaan di daftar untuk membaca jawabannya",xn:"{n} topik lain"},
+es:{t:"Mapa de la guía para padres",sub:"{c} capítulos · {p} temas · {q} preguntas",all:"Todo",search:"Buscar preguntas",none:"No hay preguntas que coincidan",hint:"Arrastre para girar el mapa y toque un capítulo para entrar",back:"Atrás",prev:"Anterior",next:"Siguiente",close:"Cerrar",qn:"{n} preguntas",tn:"{n} temas",load:"Cargando el mapa…",err:"No se pudo cargar. Inténtelo de nuevo",retry:"Reintentar",note:"Información general. Consulte con el médico sobre la situación concreta de su hijo.",hub:"Guía",tip:"Puntos clave",lang:"Idioma",list:"Mostrar u ocultar la lista",hint2:"Toque un tema para abrir sus estrellas de preguntas",hint3:"Toque una estrella o una pregunta de la lista para leer la respuesta",xn:"{n} temas más"},
+mn:{t:"Эцэг эхийн гарын авлагын газрын зураг",sub:"{c} бүлэг · {p} сэдэв · {q} асуулт",all:"Бүгд",search:"Асуулт хайх",none:"Тохирох асуулт олдсонгүй",hint:"Чирж эргүүлээд, бүлгийн нэр дээр дарж орно уу",back:"Буцах",prev:"Өмнөх",next:"Дараах",close:"Хаах",qn:"{n} асуулт",tn:"{n} сэдэв",load:"Газрын зургийг ачаалж байна…",err:"Ачаалж чадсангүй. Дахин оролдоно уу",retry:"Дахин оролдох",note:"Энэ бол ерөнхий мэдээлэл. Хүүхдийнхээ байдлын талаар үзлэгийн үеэр эмчтэй зөвлөлдөнө үү.",hub:"Гарын авлага",tip:"Гол санаа",lang:"Хэл",list:"Жагсаалтыг нээх эсвэл хаах",hint2:"Сэдэв дээр дарахад асуултын одод дэлгэгдэнэ",hint3:"Од эсвэл жагсаалтын асуулт дээр дарж хариултыг уншина уу",xn:"Бусад сэдэв {n}"},
+ar:{t:"خريطة دليل الوالدين",sub:"{c} فصلاً · {p} موضوعاً · {q} سؤالاً",all:"الكل",search:"ابحث في الأسئلة",none:"لا توجد أسئلة مطابقة",hint:"اسحب لتدوير الخريطة، واضغط على اسم الفصل للدخول",back:"رجوع",prev:"السابق",next:"التالي",close:"إغلاق",qn:"{n} سؤال",tn:"{n} مواضيع",load:"جارٍ تحميل الخريطة…",err:"تعذّر التحميل. حاول مرة أخرى",retry:"إعادة المحاولة",note:"معلومات عامة فقط. استشر طبيب طفلك بشأن حالته الخاصة عند الزيارة.",hub:"الدليل",tip:"النقاط الأساسية",lang:"اللغة",list:"إظهار القائمة أو إخفاؤها",hint2:"اضغط على موضوع لتنفتح نجوم أسئلته",hint3:"اضغط على نجمة أو على سؤال في القائمة لقراءة الإجابة"},xn:"{n} مواضيع أخرى"};
 const LN=[["ko","한국어"],["en","English"],["zh","简体中文"],["zt","繁體中文"],["ja","日本語"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],["es","Español"],["mn","Монгол"],["ar","العربية"]];
 function pickLang(){let l=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
  if(l==="zt"||/^zh-(tw|hk|mo|hant)/.test(l))return"zt";if(l.startsWith("zh"))return"zh";l=l.slice(0,2);return LN.some(x=>x[0]===l)?l:"ko"}
@@ -220,11 +221,25 @@ sel.onchange=()=>{const u=new URL(location.href);u.searchParams.set("lang",sel.v
 
 /* ── 3D 배치 ── */
 function fib(i,n){const y=n<=1?0:1-2*(i+.5)/n,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.399963229728653;return[Math.cos(a)*r,y,Math.sin(a)*r]}
-const DATA_V="20261201b";   /* kmap 데이터가 바뀌면 이 값을 바꾼다 (휴대폰 캐시 때문) */
+const DATA_V="20261201c";   /* kmap 데이터가 바뀌면 이 값을 바꾼다 (휴대폰 캐시 때문) */
 /* 개념 지도: 개념(노드)끼리 질문으로 이어진다. 질문이 두 개념을 다루면 그 사이에 놓인다 */
+/* 주제끼리 잇기: 같은 key 의 개념끼리, 또는 그 key 를 '자기'로 가진 주제로 */
+let XL=[];
+function crossLinks(){
+ const by=new Map(),self=new Map();
+ for(const c of CH)for(const tp of c.topics){if(tp.self)self.set(tp.self,tp);
+  if(tp.cn)for(const k of tp.cn){if(!k.x)continue;const s=tp.r/tp.lr;k.gp=[tp.p[0]+(k.lp[0]-tp.lp[0])*s,tp.p[1]+(k.lp[1]-tp.lp[1])*s,tp.p[2]+(k.lp[2]-tp.lp[2])*s];k.tp=tp;k.out=[];
+   if(!by.has(k.k))by.set(k.k,[]);by.get(k.k).push(k)}}
+ XL=[];
+ for(const[key,ks]of by){const home=self.get(key);
+  for(let a=0;a<ks.length;a++){
+   for(let b=a+1;b<ks.length;b++){const A=ks[a],B=ks[b];if(A.tp===B.tp)continue;XL.push([A,B]);A.out.push(B);B.out.push(A)}
+   if(home&&home!==ks[a].tp){const H={hub:true,tp:home,gp:home.p,lp:home.lp,k:key,t:home.title};XL.push([ks[a],H]);ks[a].out.push(H)}}}
+}
 function layoutConcepts(tp,raw,rnd){
+ if(raw.self)tp.self=raw.self;
  if(!raw.cn||!raw.cn.length)return false;
- const L=tp.lr,cn=tp.cn=raw.cn.map((c,i)=>({i,k:c.k,t:c.t,qs:[],deg:0})),n=cn.length,W2={};
+ const L=tp.lr,cn=tp.cn=raw.cn.map((c,i)=>({i,k:c.k,t:c.t,x:c.x,qs:[],deg:0})),n=cn.length,W2={};
  tp.qs.forEach(q=>{const h=(q.it.c||[]).filter(i=>cn[i]);q.cs=h.map(i=>cn[i]);q.cs.forEach(c=>c.qs.push(q));
   for(let a=0;a<h.length;a++)for(let b=a+1;b<h.length;b++){const k=Math.min(h[a],h[b])+"-"+Math.max(h[a],h[b]);W2[k]=(W2[k]||0)+1}});
  tp.ce=Object.entries(W2).map(([k,w])=>{const[a,b]=k.split("-").map(Number);cn[a].deg+=w;cn[b].deg+=w;return[a,b,w]});
@@ -378,6 +393,12 @@ function draw(t){
   g.strokeStyle=rgba(c.col,(on?.34:.07)*dep(c.P.z)*ff);g.beginPath();for(const tp of c.topics){g.moveTo(c.P.x,c.P.y);g.lineTo(tp.P.x,tp.P.y)}g.stroke();
   if(on&&lvl>0){g.strokeStyle=rgba(c.col,.12*dep(c.P.z)*ff);g.beginPath();
    for(const tp of c.topics){if(lvl===2&&cc===c.ci&&ct===tp.ti)continue;for(const q of tp.qs){g.moveTo(tp.P.x,tp.P.y);g.lineTo(q.P.x,q.P.y)}}g.stroke()}}
+ // 주제끼리 잇는 개념 선 (신경망) — 같은 개념이 다른 주제에도 있으면 잇는다
+ if(XL.length){const sel=lvl===2?CH[cc].topics[ct]:null;g.lineWidth=1;
+  for(const[A,B]of XL){const P=proj(A.gp,v,f),Q=proj(B.gp,v,f),hit=sel&&(A.tp===sel||B.tp===sel);
+   const a=(lvl===0?.17:hit?.5:.04)*Math.min(dep(P.z),dep(Q.z))*Math.min(frontFade(P.z),frontFade(Q.z))*(lvl===1&&!(focCh(A.tp.ci)||focCh(B.tp.ci))?.4:1);if(a<.01)continue;
+   const g2=g.createLinearGradient(P.x,P.y,Q.x,Q.y);g2.addColorStop(0,rgba(CH[A.tp.ci].col,a));g2.addColorStop(1,rgba(CH[B.tp.ci].col,a));g.strokeStyle=g2;
+   const mx=(P.x+Q.x)/2+(HUB.x-(P.x+Q.x)/2)*.18,my=(P.y+Q.y)/2+(HUB.y-(P.y+Q.y)/2)*.18;g.beginPath();g.moveTo(P.x,P.y);g.quadraticCurveTo(mx,my,Q.x,Q.y);g.stroke()}}
  // 질문 별 — 밝기 4단으로 묶어서 한 번에 칠함
  const rMax=lvl===0?2.2:3.2;
  for(const c of CH){const on=focCh(c.ci),dim=on?(lvl===2?.5:1):.16;const B=[[],[],[],[]];
@@ -470,6 +491,18 @@ function drawCh(t,v,f,mob){
   g.globalAlpha=a;g.fillStyle=q.it.tip?"#ffffff":tp.col;g.beginPath();g.arc(p.x,p.y,r,0,6.2832);g.fill();g.globalAlpha=1;
   if(isC){g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,r+6+Math.sin(t/300)*1.5,0,6.2832);g.stroke();g.lineWidth=1}
   if(on&&a>.25)hits.push({kind:"q",q,x:p.x,y:p.y,r:Math.max(16,r+10),z:p.z})}
+ // 다른 주제와 잇는 선: 같은 장 안이면 실제로 잇고, 다른 장이면 바깥으로 뻗은 점선
+ g.lineWidth=1.2;
+ for(const tp of c.topics){if(!tp.cn)continue;const on=!foc||foc===tp;
+  for(const k of tp.cn){if(!k.out||!k.out.length)continue;const sel=curC===k;
+   for(const o of k.out){if(o.tp.ci===cc){if(o.tp.ti<tp.ti&&!o.hub&&o.out&&o.out.includes(k))continue;const O=o.hub?o.tp.Q:o.Q;if(!O)continue;
+     const a=(foc?(foc===tp||foc===o.tp?(sel?.9:.42):.05):.28)*Math.min(dep(k.Q.z),dep(O.z));g.setLineDash([5,4]);g.strokeStyle=rgba(tp.col,a);
+     g.beginPath();g.moveTo(k.Q.x,k.Q.y);g.quadraticCurveTo((k.Q.x+O.x)/2+(H.x-(k.Q.x+O.x)/2)*.35,(k.Q.y+O.y)/2+(H.y-(k.Q.y+O.y)/2)*.35,O.x,O.y);g.stroke();g.setLineDash([])}}
+   if(foc===tp){const ext=k.out.filter(o=>o.tp.ci!==cc).length;if(!ext)continue;
+    const E2=proj(addv(k.lp,nrm([k.lp[0]-tp.lp[0],k.lp[1]-tp.lp[1],k.lp[2]-tp.lp[2]]),tp.lr*.32),v,f),a=sel?.9:.45;
+    g.setLineDash([3,4]);g.strokeStyle=rgba(tp.col,a);g.beginPath();g.moveTo(k.Q.x,k.Q.y);g.lineTo(E2.x,E2.y);g.stroke();g.setLineDash([]);
+    g.strokeStyle=rgba(tp.col,a);g.beginPath();g.arc(E2.x,E2.y,4,0,6.2832);g.stroke();k.E2=E2;k.ext=ext}}}
+ g.lineWidth=1;
  // 개념 마디
  for(const tp of c.topics){if(!tp.cn)continue;const on=!foc||foc===tp;
   for(const k of tp.cn){const p=k.Q,r=clamp(p.s*.02,4.5,15),a=(on?1:.22)*dep(p.z)*Math.max(.12,ff(p.z))*(tp._ct&&foc===tp&&!tp._lit(k)?.35:1),sel=curC===k;
@@ -497,8 +530,12 @@ function drawCh(t,v,f,mob){
   pill(fitText(tp.title,mob?170:260,ftp),tp.Q.x,y,ftp,rgba(tp.col,a),`rgba(7,20,15,${(.8*a).toFixed(2)})`,boxes,{kind:"t",ci:cc,ti:tp.ti},foc===tp||(!foc&&tp.Q.z>.2))}
  // 개념 이름표 (들어간 주제만, 모두 보이게)
  if(foc&&foc.cn){const fk=FONT(mob?13:15,700);
-  for(const k of [...foc.cn].sort((a,b)=>(curC===b?1:0)-(curC===a?1:0)||b.Q.z-a.Q.z)){const r=clamp(k.Q.s*.02,4.5,15),sel=curC===k,a=(foc._ct&&!foc._lit(k)?.45:1)*clamp(.7+k.Q.z*.3,.6,1);
-   pill(fitText(k.t,mob?150:220,fk),k.Q.x,k.Q.y-r-13,fk,sel?"#0b1a15":rgba(foc.col,a),sel?rgba(foc.col,1):`rgba(7,20,15,${(.88*a).toFixed(2)})`,boxes,{kind:"k",ci:cc,ti:foc.ti,ki:k.i},true)}}
+  const big=new Set([...foc.cn].sort((a,b)=>b.qs.length-a.qs.length).slice(0,mob?7:11));
+  for(const k of [...foc.cn].sort((a,b)=>(curC===b?1:0)-(curC===a?1:0)||(big.has(b)?1:0)-(big.has(a)?1:0)||b.Q.z-a.Q.z)){const r=clamp(k.Q.s*.02,4.5,15),sel=curC===k,a=(foc._ct&&!foc._lit(k)?.45:1)*clamp(.7+k.Q.z*.3,.6,1);
+   pill(fitText(k.t,mob?150:220,fk),k.Q.x,k.Q.y-r-13,fk,sel?"#0b1a15":rgba(foc.col,a),sel?rgba(foc.col,1):`rgba(7,20,15,${(.88*a).toFixed(2)})`,boxes,{kind:"k",ci:cc,ti:foc.ti,ki:k.i},sel||big.has(k)&&!curC)}}
+ if(foc&&foc.cn){const fx=FONT(mob?10.5:11.5,600);for(const k of foc.cn){if(!k.E2||!k.out)continue;const ext=k.out.filter(o=>o.tp.ci!==cc);if(!ext.length)continue;
+  const txt="↗ "+(ext.length===1?fitText(ext[0].tp.title,mob?90:130,fx):fmt(T.xn||"{n}",{n:nf(ext.length)}));
+  pill(txt,k.E2.x,k.E2.y+13,fx,rgba(foc.col,.95),"rgba(7,20,15,.8)",boxes,{kind:"k",ci:cc,ti:foc.ti,ki:k.i},false)}}
  // 가지 이름표 (들어간 주제만): 질환은 꼭, 측면은 자리 있으면
  if(foc&&foc.br){const fb0=FONT(mob?13:14.5,700),fb1=FONT(mob?11.5:12.5,700);
   const ub=x=>bt&&underB(x)?1:0,bs=[...foc.br].sort((a,b)=>(curB===b?1:0)-(curB===a?1:0)||ub(b)-ub(a)||a.dep-b.dep||b.Q.z-a.Q.z);
@@ -588,7 +625,8 @@ function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
    const nb=k=>tp.ce.filter(([a,b])=>a===k.i||b===k.i).sort((x,y)=>y[2]-x[2]).map(([a,b])=>tp.cn[a===k.i?b:a]);
    const order=curC?[curC,...tp.cn.filter(k=>k!==curC)]:tp.cn;
    for(const k of order){h+=`<button class="grp gb gh${curC===k?" on":""}" data-k="${k.i}"><i style="background:${tp.col}"></i>${esc(k.t)}</button>`;
-    const ns=nb(k);if(ns.length)h+=`<div class="kl">${ns.map(x=>`<button data-k="${x.i}">↔ ${esc(x.t)}</button>`).join("")}</div>`;
+    const ns=nb(k),xs=(k.out||[]);
+    if(ns.length||xs.length)h+=`<div class="kl">${ns.map(x=>`<button data-k="${x.i}">↔ ${esc(x.t)}</button>`).join("")}${xs.map(o=>`<button class="xo" data-x="${o.tp.ci},${o.tp.ti},${o.hub?"":o.i}"><i style="background:${o.tp.col}"></i>↗ ${esc(o.tp.title)}</button>`).join("")}</div>`;
     h+=k.qs.map(q=>itm(q.ii)).join("")}
    const lone=tp.qs.filter(q=>!q.cs.length);if(lone.length)h+=`<div class="grp">·</div>`+lone.map(q=>itm(q.ii)).join("");
   }else if(tp.br&&tp.br.length){
@@ -609,6 +647,7 @@ function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
 $("pnb").addEventListener("click",e=>{if(pnMini&&!wide()){pnMini=false;pnPref="half";sync();return}const t=e.target.closest("button");if(!t)return;
  if(t.dataset.c!=null)return goChapter(+t.dataset.c);
  if(t.dataset.t!=null)return goTopic(cc,+t.dataset.t);
+ if(t.dataset.x!=null){const[a,b,k]=t.dataset.x.split(",");goTopic(+a,+b);if(k!=="")goConcept(+a,+b,+k);return}
  if(t.dataset.k!=null)return goConcept(cc,ct,+t.dataset.k);
  if(t.dataset.b!=null)return goBranch(cc,ct,+t.dataset.b);
  if(t.dataset.i!=null)return openQ(cc,ct,+t.dataset.i)});
@@ -662,7 +701,7 @@ function fromHash(){const h=decodeURIComponent((location.hash||"").slice(1));if(
  for(const c of CH){if(c.id===id)return goChapter(c.ci);for(const tp of c.topics)if(tp.id===id){if(ix!=null&&tp.items[+ix])return openQ(c.ci,tp.ti,+ix);return goTopic(c.ci,tp.ti)}}}
 function start(){const ld=$("ld");ld.innerHTML=`<div><div class="spin"></div><div>${esc(T.load)}</div></div>`;
  fetch("kmap/"+L+".json?v="+DATA_V,{cache:"force-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  build(d);$("st").textContent=fmt(T.sub,{c:nf(CH.length),p:nf(NT),q:nf(NQ)});chips();resize();ready=true;ld.remove();sync();fromHash();
+  build(d);crossLinks();$("st").textContent=fmt(T.sub,{c:nf(CH.length),p:nf(NT),q:nf(NQ)});chips();resize();ready=true;ld.remove();sync();fromHash();
  }).catch(()=>{ld.innerHTML=`<div><div>${esc(T.err)}</div><button id="rt">${esc(T.retry)}</button></div>`;$("rt").onclick=start})}
 resize();requestAnimationFrame(draw);start();
 </script>

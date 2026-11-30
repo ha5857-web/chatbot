@@ -3247,7 +3247,7 @@ const KIDS = {
  "mn":{"gh":"Хүүхдийн эрүүл мэндийн мэдлэг","ct":"Хүүхдийн эмчийн асуулт-хариултын чатбот","cd":"Халуурал, ханиад, гэдэсний халдвар, арьс, хөгжил — эцэг эхийн түгээмэл асуулт","gt":"Хүүхдийн эмчийн эцэг эхийн гарын авлага","gd":"Яаралтай тусламжаас хөгжил хүртэлх хүүхдийн ерөнхий асуулт-хариултыг ном шиг уншаарай","mt":"Эцэг эхийн гарын авлагын 3D газрын зураг","md":"1,665 асуултыг 3D одны зургаар — дарж хариултыг уншина уу"}
 };
 function toKids(w){
-  var url = (w === 'guide' ? 'kids-guide.html' : w === 'map' ? 'kids-map.html' : 'kids-chatbot.html') + '?lang=' + encodeURIComponent(LANG);
+  var url = (w === 'guide' ? 'kids-guide.html' : w === 'map' ? 'kids-map.html' : 'kids-chatbot.html') + '?lang=' + encodeURIComponent(LANG) + (w === 'map' ? '&v=20261201c' : '');
   var fr = document.getElementById('kidsFrame');
   if (fr.getAttribute('data-u') !== url) { fr.src = url; fr.setAttribute('data-u', url); }
   document.getElementById('kidsOv').classList.add('on');
