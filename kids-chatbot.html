@@ -19,7 +19,7 @@ body{font-family:var(--fn);background:var(--bg);color:var(--td);display:flex;fle
 .sibtn{width:32px;height:32px;background:rgba(255,255,255,.15);border:none;border-radius:8px;color:white;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent}
 .prg{height:3px;background:var(--gl);flex-shrink:0}
 .prg-f{height:100%;background:linear-gradient(90deg,var(--gm),var(--go));transition:width .4s;border-radius:2px}
-.chat{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.chat{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .chat::-webkit-scrollbar{width:4px}
 .chat::-webkit-scrollbar-thumb{background:#cde;border-radius:2px}
 .row{display:flex;align-items:flex-end;gap:8px;animation:fi .3s ease}
@@ -34,7 +34,7 @@ body{font-family:var(--fn);background:var(--bg);color:var(--td);display:flex;fle
 .b-tip{margin-top:10px;padding:8px 11px;background:var(--gol);border-left:3px solid var(--go);border-radius:6px;font-size:12.5px;color:#7a5a20;line-height:1.5}
 .u-bdg{display:inline-flex;align-items:center;gap:4px;background:#fff0f0;color:#cc2222;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-bottom:8px;border:1px solid #ffcccc}
 .r-cta{margin-top:12px;padding:10px 13px;background:var(--gl);border-radius:10px;font-size:12.5px;color:var(--gd);border:1px solid #bde8d4}
-.opts{flex-shrink:0;padding:8px 16px 4px;background:var(--wh);border-top:1px solid #e8f0ec;box-shadow:0 -4px 16px rgba(0,0,0,.06);max-height:40vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.opts{flex-shrink:0;padding:8px 16px 4px;background:var(--wh);border-top:1px solid #e8f0ec;box-shadow:0 -4px 16px rgba(0,0,0,.06);max-height:40vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .ohint{font-size:11px;color:var(--tl);text-align:center;padding:8px 0 10px}
 .obtn{width:100%;display:flex;align-items:center;gap:10px;padding:11px 15px;margin-bottom:8px;background:var(--gp);border:1.5px solid #d0ead9;border-radius:var(--rb);font-size:13.5px;color:var(--td);text-align:left;cursor:pointer;transition:all .18s;line-height:1.4;font-family:var(--fn);-webkit-tap-highlight-color:transparent}
 .obtn:active{background:var(--gm);color:white;border-color:var(--gm)}

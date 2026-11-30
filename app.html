@@ -2,6 +2,30 @@
 <html lang="ko">
 <head>
 <!-- Google tag (gtag.js) -->
+<script>
+/* ═══ 겹화면이 열려 있을 때만 뒤 화면 스크롤을 잠근다.
+   예전에는 열 때 잠그고 닫을 때 푸는 식이라, 다른 길로 닫히면 잠금이 남아 아이폰에서 홈 화면이 안 움직였다.
+   이제는 열린 겹화면이 하나라도 있는지 매번 보고 정한다. ═══ */
+var JRD_OVS = ['chatOv','kidsOv','readerOv','readerGateOv','calGateOv','calOv','vgOv','vidOv','manOv','ivOv','qmapOv'];
+function syncScrollLock(){
+  var open = false;
+  for (var i = 0; i < JRD_OVS.length; i++){ var e = document.getElementById(JRD_OVS[i]); if (e && e.classList.contains('on')) { open = true; break; } }
+  var v = open ? 'hidden' : '';
+  if (document.body.style.overflow !== v) document.body.style.overflow = v;
+  if (document.documentElement.style.overflow !== v) document.documentElement.style.overflow = v;
+}
+(function(){
+  function watch(){
+    if (window.MutationObserver){
+      var mo = new MutationObserver(function(){ syncScrollLock(); });
+      JRD_OVS.forEach(function(id){ var e = document.getElementById(id); if (e) mo.observe(e, {attributes:true, attributeFilter:['class']}); });
+    }
+    syncScrollLock();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  window.addEventListener('pageshow', syncScrollLock);   /* 뒤로 가기로 돌아왔을 때(사파리 캐시) 잠금 상태 다시 맞춤 */
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JWXVM7ZSMR"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -42,7 +66,6 @@ body{
   max-width:480px;margin:0 auto;
   min-height:100vh;position:relative;
   font-feature-settings:'tnum';
-  -webkit-overflow-scrolling:touch;
 }
 /* 헤더는 화면 위에 고정되고, 본문은 페이지 자체가 스크롤된다.
    (안쪽 div만 스크롤시키는 구조는 iOS 사파리에서 스크롤이 막히는 일이 있어 사용하지 않음) */
@@ -349,6 +372,13 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
   overflow-y:auto;-webkit-overflow-scrolling:touch;
   opacity:0;pointer-events:none;transition:opacity .18s}
 .chat-ov.on{opacity:1;pointer-events:auto}
+/* 아이폰: 안에 iframe(또는 자체 스크롤 화면)이 있는 겹화면은 바깥은 스크롤하지 않고, 안쪽 화면 하나만 스크롤되게 한다.
+   (스크롤 상자 안에 또 스크롤 상자가 있으면 사파리가 손가락 움직임을 바깥에 뺏겨 안쪽이 안 움직인다) */
+.chat-ov{overscroll-behavior:contain}
+.chat-ov.ifr{display:flex;flex-direction:column;overflow:hidden;-webkit-overflow-scrolling:auto;height:100%;height:100dvh}
+.chat-ov.ifr>.chat-ov-bar{flex:none;position:relative}
+.chat-ov.ifr>.chat-ov-frame-fill,.chat-ov.ifr>.reader-host{flex:1 1 auto;height:auto;min-height:0}
+.cal-gate{overscroll-behavior:contain}
 .chat-ov-bar{position:sticky;top:0;z-index:10;flex-shrink:0;height:44px;display:flex;align-items:center;justify-content:flex-end;
   padding:0 8px;background:#0F3B4C;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .chat-ov-x{width:34px;height:34px;border:none;background:rgba(255,255,255,.15);color:#fff;
@@ -919,7 +949,7 @@ function showReader(){
     readerFoldToc(host.shadowRoot);
   }
   ov.classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
   if(rmode === 'pass') refToast(refTx('rdPass', { date: refDate(rS('jrd_reader_until')) }));
   if(!rmode) setTimeout(rvMaybeShow, 4000);   // 읽기 시작하고 잠시 뒤에 조용히 안내 (코드로 연 분만)
 }
@@ -975,7 +1005,7 @@ async function submitReaderGate(){
 function closeReader(){
   rvHide();
   document.getElementById('readerOv').classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
 }
 
 function chatbotHTML(){ return decodeURIComponent(escape(atob(CHATBOT_HTML_B64))); }
@@ -1269,12 +1299,12 @@ function toChatbot(){
   const fr = document.getElementById('chatFrame');
   if(!fr.srcdoc) fr.srcdoc = chatbotHTML();   // 최초 1회만 디코딩
   ov.classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 function closeChatbot(){
   const ov = document.getElementById('chatOv');
   ov.classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
 }
 /* ═══ 성장 달력 이용 코드 검증 ═══
    챗봇과 동일한 코드 체계: 접두사 + 생년뒤2자리 + 생월 + 생일 = 7자리 (예: Z170427)
@@ -1354,12 +1384,12 @@ function openGate(target){
   document.getElementById('calGateErr').style.display = 'none';
   document.getElementById('calGateInp').value = '';
   document.getElementById('calGateOv').classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 function openCalendarGate(){ openGate('calendar'); }   // (하위 호환용 별칭)
 function closeCalendarGate(){
   document.getElementById('calGateOv').classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
 }
 function submitCalendarGate(){
   const v = document.getElementById('calGateInp').value;
@@ -1422,7 +1452,7 @@ function openCalendarOverlay(){
 function closeCalendar(){
   const ov = document.getElementById('calOv');
   ov.classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
 }
 // 영상 도구는 코드가 바뀔 때마다 항상 새로 불러온 뒤, 로드가 끝나면
 // postMessage로 선택된 영상 번호를 전달한다 (blob URL은 일부 인앱 브라우저에서 막혀 사용하지 않음).
@@ -1445,7 +1475,7 @@ function openVideoGuideOverlay(code){
       return vgBtn(n);
     }).join('');
     ov.classList.add('on');
-    document.body.style.overflow = 'hidden';
+    syncScrollLock();
     return;
   }
 
@@ -1459,7 +1489,7 @@ function openVideoGuideOverlay(code){
   fr.addEventListener('load', onLoad);
   fr.srcdoc = videoGuideHTML();   // 매번 새로 불러와 이전 상태가 남지 않게 함
   ov.classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 // 언어별 영상 목록에서 하나를 골랐을 때 — 목록을 감추고 그 자리에 유튜브 임베드를 채운다
 function vgBtn(n){
@@ -1505,7 +1535,7 @@ function closeVideoGuideOv(){
   vgStop();
   const ov = document.getElementById('vgOv');
   ov.classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
   const fr = document.getElementById('vgFrame');
   fr.removeAttribute('srcdoc');
   fr.src = 'about:blank';
@@ -1556,11 +1586,11 @@ function openManual(){
   const ov = document.getElementById('manOv');
   document.getElementById('manOvT').textContent = (document.getElementById('manualT') || {}).textContent || '';
   mvRender(document.getElementById('manBody'), LANG);
-  ov.scrollTop = 0; ov.classList.add('on'); document.body.style.overflow = 'hidden';
+  ov.scrollTop = 0; ov.classList.add('on'); syncScrollLock();
 }
 function closeManual(){
   const ov = document.getElementById('manOv');
-  ov.classList.remove('on'); document.body.style.overflow = '';
+  ov.classList.remove('on'); syncScrollLock();
   document.getElementById('manBody').innerHTML = '';   // 재생 중이던 영상을 멈춤
 }
 const BUY_BOOK_URL = 'https://smartstore.naver.com/ibhb/products/13308605263';
@@ -1571,7 +1601,7 @@ function openBook(){ goURL(BOOK_URL); }
 function closeVideoGuide(){
   const ov = document.getElementById('vidOv');
   ov.classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
   document.getElementById('vidFrame').src = 'about:blank';   // 닫으면 초기화 — 다음에 열 때 새로
   document.getElementById('vidFinishBtn').style.display = 'none';
 }
@@ -1581,7 +1611,7 @@ function openForm(){
   const fr = document.getElementById('vidFrame');
   fr.src = formURL();           // 설문지를 실제 주소로 iframe에 로드 — 페이지 이동 없음
   ov.classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
   // 외국어는 구글폼 응답을 우리 쪽에서 읽어올 방법이 없으므로, 작성 후 '완료' 버튼을 눌러
   // 같은 내용을 체크리스트로 짧게 물어보고 그 답으로 맞는 영상을 바로 보여준다
   document.getElementById('vidFinishBtn').style.display = (LANG !== 'ko' && LANG_VIDEOS[LANG]) ? 'inline-block' : 'none';
@@ -1884,11 +1914,11 @@ function openIntakeChecklist(){
     [...wrap.querySelectorAll('#ivSex button')].forEach(x=>x.setAttribute('aria-pressed', x===b));
   };
   document.getElementById('ivOv').classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 function closeIntakeChecklist(){
   document.getElementById('ivOv').classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
 }
 function finishIntakeForm(){
   // 구글폼 작성을 마쳤다고 알려오면, 같은 창을 체크리스트로 전환한다
@@ -1943,7 +1973,7 @@ function showMatchedVideos(nos, isFallback){
   }).join('');
   list.innerHTML = html;
   ov.classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
 }
 
 
@@ -2203,7 +2233,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && rS('j
 setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
 </script>
   <!-- ═══ 챗봇 전체화면 오버레이 ═══ -->
-  <div class="chat-ov" id="chatOv">
+  <div class="chat-ov ifr" id="chatOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-x" onclick="closeChatbot()" aria-label="닫기">✕</button>
     </div>
@@ -2212,7 +2242,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   </div>
 
   <!-- ═══ 일반 소아과 챗봇·안내서 전체화면 오버레이 ═══ -->
-  <div class="chat-ov" id="kidsOv">
+  <div class="chat-ov ifr" id="kidsOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-x" onclick="closeKids()" aria-label="닫기">✕</button>
     </div>
@@ -2220,7 +2250,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   </div>
 
   <!-- ═══ 보호자 안내서(다국어 리더) 전체화면 오버레이 ═══ -->
-  <div class="chat-ov" id="readerOv">
+  <div class="chat-ov ifr" id="readerOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-x" onclick="closeReader()" aria-label="닫기">✕</button>
     </div>
@@ -2270,7 +2300,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   </div>
 
   <!-- ═══ 성장 달력 전체화면 오버레이 ═══ -->
-  <div class="chat-ov" id="calOv">
+  <div class="chat-ov ifr" id="calOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-x" onclick="closeCalendar()" aria-label="닫기">✕</button>
     </div>
@@ -2290,7 +2320,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   </div>
 
   <!-- ═══ 영상 안내(대기실 모드) 전체화면 오버레이 ═══ -->
-  <div class="chat-ov" id="vidOv">
+  <div class="chat-ov ifr" id="vidOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-finish" id="vidFinishBtn" style="display:none" onclick="finishIntakeForm()">✓</button>
       <button class="chat-ov-x" onclick="closeVideoGuide()" aria-label="닫기">✕</button>
@@ -3220,10 +3250,10 @@ function toKids(w){
   var fr = document.getElementById('kidsFrame');
   if (fr.getAttribute('data-u') !== url) { fr.src = url; fr.setAttribute('data-u', url); }
   document.getElementById('kidsOv').classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
   try { if (typeof gtag === 'function') gtag('event', 'kids_open', {what: w, lang: LANG}); } catch(e) {}
 }
-function closeKids(){ document.getElementById('kidsOv').classList.remove('on'); document.body.style.overflow = ''; }
+function closeKids(){ document.getElementById('kidsOv').classList.remove('on'); syncScrollLock(); }
 function applyKids(){
   var k = KIDS[LANG] || KIDS.ko, set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
   set('ghKids', k.gh); set('kcT', k.ct); set('kcD', k.cd); set('kgT', k.gt); set('kgD', k.gd); set('kmT', k.mt); set('kmD', k.md);
@@ -3238,7 +3268,7 @@ function applyKids(){
 })();
 </script>
   <!-- ═══ 자라다 질문 지도 전체화면 오버레이 (영상은 remote_jarada/qmap 에 있음) ═══ -->
-  <div class="chat-ov" id="qmapOv">
+  <div class="chat-ov ifr" id="qmapOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-x" onclick="closeQmap()" aria-label="닫기">✕</button>
     </div>
@@ -3252,11 +3282,11 @@ function toQmap(){
   var fr = document.getElementById('qmapFrame');
   if (fr.getAttribute('data-u') !== QMAP_URL) { fr.src = QMAP_URL; fr.setAttribute('data-u', QMAP_URL); }
   document.getElementById('qmapOv').classList.add('on');
-  document.body.style.overflow = 'hidden';
+  syncScrollLock();
   try { if (typeof gtag === 'function') gtag('event', 'qmap_open', {lang: LANG}); } catch(e) {}
 }
 function closeQmap(){
-  document.getElementById('qmapOv').classList.remove('on'); document.body.style.overflow = '';
+  document.getElementById('qmapOv').classList.remove('on'); syncScrollLock();
   /* 다른 사이트(github.io) 페이지라 영상을 직접 멈출 수 없어 페이지를 다시 불러 재생을 끝냅니다 */
   var fr = document.getElementById('qmapFrame'); fr.src = 'about:blank'; fr.removeAttribute('data-u');
 }
