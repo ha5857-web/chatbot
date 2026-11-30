@@ -51,8 +51,8 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em
 #zm button:active{background:rgba(30,60,48,.9)}
 /* 장·주제 목록 패널 */
 #pn{position:fixed;z-index:5;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .32s cubic-bezier(.2,.8,.2,1),height .28s ease}
-#pn .grab{flex:none;height:22px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
-#pn .grab::before{content:"";width:40px;height:4px;border-radius:2px;background:rgba(242,239,230,.28)}
+#pn .grab{flex:none;height:34px;width:100%;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0;touch-action:none;cursor:ns-resize}
+#pn .grab::before{content:"";width:48px;height:5px;border-radius:3px;background:rgba(242,239,230,.42)}
 #pnb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:2px 16px calc(env(safe-area-inset-bottom) + 18px)}
 #pnb::-webkit-scrollbar{width:6px}#pnb::-webkit-scrollbar-thumb{background:rgba(242,239,230,.18);border-radius:3px}
 .ph{padding:2px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
@@ -126,7 +126,8 @@ button.crumb:hover{color:var(--ink)}
 @media (max-width:899px){
  #pn{left:0;right:0;bottom:0;height:46dvh;border-radius:22px 22px 0 0;border-bottom:0;transform:translateY(105%)}
  #pn.on{transform:none}
- #pn.mini{height:calc(env(safe-area-inset-bottom) + 92px)}
+ #pn.mini{height:calc(env(safe-area-inset-bottom) + 100px)}
+ #pn.tall{height:82dvh}
  #pn.mini #pnb{overflow:hidden}
  #rd{left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 36px);border-radius:22px 22px 0 0;transform:translateY(105%)}
  #rd.on{transform:none}
@@ -247,10 +248,10 @@ function resize(){DPR=Math.min(innerWidth<600?1.75:2,devicePixelRatio||1);W=inne
 addEventListener("resize",resize);
 const D=5,K=.25,Z0=()=>W<600?1.3:1;
 const cam={yaw:.6,pitch:-.3,zoom:innerWidth<600?1.05:.9,yawG:.6,pitchG:-.3,zoomG:innerWidth<600?1.3:1,c:[0,0,0],cG:[0,0,0],vy:0,vp:0};
-let lvl=0,cc=-1,ct=-1,cur=null,pnOn=false,pnMini=false,rdOn=false,ready=false,dirty=true,lastI=performance.now(),hits=[];
+let lvl=0,cc=-1,ct=-1,cur=null,pnOn=false,pnMini=false,pnTall=false,pnPref=null,rdOn=false,ready=false,dirty=true,lastI=performance.now(),hits=[];
 const wide=()=>W>=900;
 function view(){const w=wide(),top=$("hd").offsetHeight+4;let l=0,r=0,b=0;
- if(pnOn){if(w){RTL?r+=376:l+=376}else b=pnMini?96:H*.46}
+ if(pnOn){if(w){RTL?r+=376:l+=376}else b=pnMini?104:pnTall?H*.82:H*.46}
  if(rdOn&&w){const rw=Math.min(580,W*.46);RTL?l+=rw:r+=rw}
  const vw=Math.max(120,W-l-r),vh=Math.max(120,H-top-b);return{cx:l+vw/2,cy:top+vh/2,m:Math.min(vw,vh)}}
 let RC=[1,0,1,0];
@@ -452,8 +453,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){if($("sr").classList.contain
 /* ── 단계 이동 ── */
 function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(_){}}
 function goAll(){if(lvl>0){cam.zoom=Z0()*.55;cam.c=[0,0,0]}lvl=0;cc=ct=-1;cur=null;rdOn=false;pnOn=false;cam.zoomG=Z0();cam.pitchG=-.3;cam.cG=[0,0,0];cam.vy=cam.vp=0;sync();setHash("")}
-function goChapter(ci){const prev=cc,lvlWas=lvl;lvl=1;cc=ci;ct=-1;cur=null;rdOn=false;pnOn=true;pnMini=!wide();sync();const c=CH[ci];cam.cG=[0,0,0];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}cam.pitchG=-.28;cam.vy=cam.vp=0;cam.zoomG=fit(c.ext,.5);renderPanel();setHash(c.id)}
-function goTopic(ci,ti,keep){const prev=cc,lvlWas=lvl;lvl=2;cc=ci;ct=ti;if(!keep){cur=null;rdOn=false}pnOn=true;if(!keep)pnMini=false;sync();const tp=CH[ci].topics[ti];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}aim(tp.lp);cam.zoomG=fit(tp.lr*1.35,.42);renderPanel();if(!keep)setHash(tp.id)}
+function goChapter(ci){const prev=cc,lvlWas=lvl;lvl=1;cc=ci;ct=-1;cur=null;rdOn=false;pnOn=true;pnMini=pnPref?pnPref==='mini':!wide();pnTall=pnPref==='tall';sync();const c=CH[ci];cam.cG=[0,0,0];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}cam.pitchG=-.28;cam.vy=cam.vp=0;cam.zoomG=fit(c.ext,.5);renderPanel();setHash(c.id)}
+function goTopic(ci,ti,keep){const prev=cc,lvlWas=lvl;lvl=2;cc=ci;ct=ti;if(!keep){cur=null;rdOn=false}pnOn=true;if(!keep){pnMini=pnPref==='mini';pnTall=pnPref==='tall'}sync();const tp=CH[ci].topics[ti];if(prev!==ci||lvlWas===0){cam.c=[0,0,0];cam.zoom=.35}aim(tp.lp);cam.zoomG=fit(tp.lr*1.35,.42);renderPanel();if(!keep)setHash(tp.id)}
 function openQ(ci,ti,ii){const same=lvl===2&&cc===ci&&ct===ti;cur={ci,ti,ii};if(!same)goTopic(ci,ti,true);else renderPanel();rdOn=true;sync();renderRead();setHash(CH[ci].topics[ti].id+"."+ii)}
 function closeRead(){rdOn=false;sync();renderPanel();if(lvl===2)setHash(CH[cc].topics[ct].id)}
 function back(){if(rdOn)return closeRead();if(lvl===2)return goChapter(cc);if(lvl===1)return goAll()}
@@ -462,7 +463,7 @@ function step(dir){if(!cur)return;let{ci,ti,ii}=cur;ii+=dir;const tps=CH[ci].top
  else if(ii>=tps[ti].items.length){ti++;if(ti>=tps.length){ci=(ci+1)%CH.length;ti=0}ii=0}
  openQ(ci,ti,ii)}
 function sync(){dirty=true;lastI=performance.now();
- $("pn").classList.toggle("on",pnOn);$("pn").classList.toggle("mini",pnMini);$("rd").classList.toggle("on",rdOn);
+ $("pn").classList.toggle("on",pnOn);$("pn").classList.toggle("mini",pnMini);$("pn").classList.toggle("tall",pnTall&&!pnMini);$("rd").classList.toggle("on",rdOn);
  $("bk").hidden=lvl===0;
  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.c===cc)));
  const on=document.querySelector('.chip[aria-pressed="true"]');if(on)on.scrollIntoView({block:"nearest",inline:"center",behavior:RM?"auto":"smooth"});
@@ -485,11 +486,19 @@ function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
  }
  b.innerHTML=h;
  if(lvl===2&&cur){const e=b.querySelector(".it.on");if(e)e.scrollIntoView({block:"nearest"})}else b.scrollTop=0}
-$("pnb").addEventListener("click",e=>{if(pnMini&&!wide()){pnMini=false;sync();return}const t=e.target.closest("button");if(!t)return;
+$("pnb").addEventListener("click",e=>{if(pnMini&&!wide()){pnMini=false;pnPref="half";sync();return}const t=e.target.closest("button");if(!t)return;
  if(t.dataset.c!=null)return goChapter(+t.dataset.c);
  if(t.dataset.t!=null)return goTopic(cc,+t.dataset.t);
  if(t.dataset.i!=null)return openQ(cc,ct,+t.dataset.i)});
-$("gb").onclick=()=>{pnMini=!pnMini;sync()};
+/* 목록 손잡이: 끌어내리면 접히고(지도 크게), 끌어올리면 커진다. 그냥 누르면 접기·펴기 */
+(function(){const gb=$("gb"),pn=$("pn");let sy=null,h0=0,moved=false;
+ gb.addEventListener("pointerdown",e=>{if(wide())return;sy=e.clientY;h0=pn.getBoundingClientRect().height;moved=false;try{gb.setPointerCapture(e.pointerId)}catch(_){}pn.style.transition="none"});
+ gb.addEventListener("pointermove",e=>{if(sy==null)return;const dy=e.clientY-sy;if(Math.abs(dy)>6)moved=true;if(moved)pn.style.height=clamp(h0-dy,80,H*.88)+"px"});
+ function up(e){if(sy==null)return;const h=pn.getBoundingClientRect().height;sy=null;pn.style.transition="";pn.style.height="";
+  if(!moved){pnMini=!pnMini;pnTall=false}
+  else if(h<H*.3){pnMini=true;pnTall=false}else if(h>H*.64){pnMini=false;pnTall=true}else{pnMini=false;pnTall=false}
+  pnPref=pnMini?"mini":pnTall?"tall":"half";sync()}
+ gb.addEventListener("pointerup",up);gb.addEventListener("pointercancel",up)})();
 $("zi").onclick=()=>zoomBy(1.45);$("zo").onclick=()=>zoomBy(1/1.45);
 $("bk").onclick=back;
 
