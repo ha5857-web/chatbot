@@ -189,6 +189,18 @@ try:
         js("window.scrollTo(0,0); return 1"); time.sleep(0.5)
         print(nm, "still open:", js("return [].map.call(document.querySelectorAll('.chat-ov.on,.cal-gate.on'),function(e){return e.id}).join(',')||'none'"))
         step("12_%s_after_close" % nm)
+    # calendar is a separate page: open it, scroll, go back with its back button, scroll home
+    load(LOCAL + "/app.html", 6)
+    js("openCalendarOverlay(); return 1"); time.sleep(7)
+    WANT = LOCAL + "/calendar.html"; js(SKIP_TOURS); time.sleep(1)
+    step("13_calendar_page")
+    print("back:", js("history.back(); return 1")); time.sleep(6)
+    WANT = LOCAL + "/app.html"
+    js("window.scrollTo(0,0); return 1"); time.sleep(0.5)
+    step("14_home_after_calendar_back")
+    # e-book code gate (card overlay)
+    js("openReaderGate(false); return 1"); time.sleep(2)
+    step("15_reader_gate")
     # 2) remote patient page
     load(REMOTE + "/" + urllib.parse.quote("자라다케어_환아용.html"), 9)
     step("20_remote_first")

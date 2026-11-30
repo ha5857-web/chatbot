@@ -12,6 +12,10 @@ jobs:
   test:
     runs-on: macos-15
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        ios: ["18", "26"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -22,6 +26,7 @@ jobs:
         id: sim
         run: |
           xcrun simctl list devices available
+          export IOS_MAJOR=${{ matrix.ios }}
           LINE=$(xcrun simctl list devices available -j | python3 .github/ios-test/pick.py)
           echo "$LINE"
           echo "udid=$(echo $LINE | cut -d'|' -f1)" >> $GITHUB_OUTPUT
@@ -54,7 +59,7 @@ jobs:
         run: |
           mkdir -p out && date > out/run.txt && cp /tmp/appium.log out/ 2>/dev/null || true
           cd out
-          git init -q -b ios-results
+          git init -q -b ios-results-${{ matrix.ios }}
           git config user.name "ios-test-bot"; git config user.email "bot@users.noreply.github.com"
           git add -A && git commit -qm "results ${{ github.sha }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ios-results
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ios-results-${{ matrix.ios }}

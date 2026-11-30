@@ -1,4 +1,5 @@
-import json, re, sys
+import json, os, re, sys
+WANT = os.environ.get("IOS_MAJOR", "")
 data = json.load(sys.stdin)["devices"]
 best = None
 for rt, devs in data.items():
@@ -6,6 +7,8 @@ for rt, devs in data.items():
     if not m:
         continue
     ver = (int(m.group(1)), int(m.group(2)))
+    if WANT and str(ver[0]) != WANT:
+        continue
     for d in devs:
         if not d.get("isAvailable", True):
             continue
