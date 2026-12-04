@@ -468,11 +468,11 @@ function drawCh(t,v,f,mob){
   if(tp.cn){const ct2=curC&&tp.cn.includes(curC)?curC:null,lit=x=>!ct2||x===ct2||tp.ce.some(([a,b])=>(tp.cn[a]===ct2&&tp.cn[b]===x)||(tp.cn[b]===ct2&&tp.cn[a]===x));
    g.strokeStyle=rgba(tp.col,(foc===tp?.12:on?.08:.03)*a);g.beginPath();for(const k of tp.cn){g.moveTo(tp.Q.x,tp.Q.y);g.lineTo(k.Q.x,k.Q.y)}g.stroke();
    for(const[x,y,w]of tp.ce){const A=tp.cn[x],B=tp.cn[y],hl=ct2&&(A===ct2||B===ct2);
-    g.strokeStyle=rgba(tp.col,(foc===tp?(ct2?(hl?.95:.12):.55+.1*Math.min(3,w)):on?.25:.05)*a);g.lineWidth=(foc===tp?1.4+Math.min(3,w)*.7:1)*(hl?1.3:1);
+    if(ct2&&!hl&&foc===tp)continue;g.strokeStyle=rgba(tp.col,(foc===tp?(ct2?.95:.13+.03*Math.min(3,w)):on?.07:.02)*a);g.lineWidth=foc===tp&&hl?2.2:1;
     g.beginPath();g.moveTo(A.Q.x,A.Q.y);g.lineTo(B.Q.x,B.Q.y);g.stroke()}
    g.lineWidth=1;
-   for(const q of tp.qs){const ql=!ct2||q.cs.includes(ct2);g.strokeStyle=rgba(tp.col,(foc===tp?(ql?.4:.06):on?.12:.03)*a);g.beginPath();
-    if(!q.cs.length){g.moveTo(tp.Q.x,tp.Q.y);g.lineTo(q.Q.x,q.Q.y)}else for(const k of q.cs){g.moveTo(k.Q.x,k.Q.y);g.lineTo(q.Q.x,q.Q.y)}g.stroke()}
+   for(const q of tp.qs){if(ct2&&!q.cs.includes(ct2))continue;const K=ct2||q.cs[0];g.strokeStyle=rgba(tp.col,(foc===tp?(ct2?.5:.16):on?.04:.015)*a);g.beginPath();
+    if(!K){g.moveTo(tp.Q.x,tp.Q.y);g.lineTo(q.Q.x,q.Q.y)}else{g.moveTo(K.Q.x,K.Q.y);g.lineTo(q.Q.x,q.Q.y)}g.stroke()}
    tp._lit=lit;tp._ct=ct2}
   else if(tp.br&&tp.br.length){
    // 가지: 주제 → 질환 → 측면 (굵게), 가지 → 질문 (가늘게)
@@ -486,8 +486,8 @@ function drawCh(t,v,f,mob){
  // 별 (뒤에서 앞으로)
  const all=[];for(const tp of c.topics)for(const q of tp.qs)all.push(q);all.sort((a,b)=>a.Q.z-b.Q.z);
  for(const q of all){const p=q.Q,tp=c.topics[q.ti],on=!foc||foc===tp,isC=cur&&cur.ci===q.ci&&cur.ti===q.ti&&cur.ii===q.ii;
-  const r=clamp(p.s*.016,2.6,foc===tp?10:7.5),a=(on?1:.18)*dep(p.z)*ff(p.z)*(bt===tp?dimB(q.br):1)*(tp._ct&&foc===tp&&!q.cs.includes(tp._ct)?.25:1);if(a<.03)continue;
-  blit(sprite(tp.col,"g"),p.x,p.y,r*3,(isC?.8:.38)*a);
+  const r=clamp(p.s*.012,2,foc===tp?6:4.5),a=(on?(foc?1:.7):.15)*dep(p.z)*ff(p.z)*(bt===tp?dimB(q.br):1)*(tp._ct&&foc===tp&&!q.cs.includes(tp._ct)?.15:1);if(a<.03)continue;
+  blit(sprite(tp.col,"g"),p.x,p.y,r*2.2,(isC?.8:.2)*a);
   g.globalAlpha=a;g.fillStyle=q.it.tip?"#ffffff":tp.col;g.beginPath();g.arc(p.x,p.y,r,0,6.2832);g.fill();g.globalAlpha=1;
   if(isC){g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,r+6+Math.sin(t/300)*1.5,0,6.2832);g.stroke();g.lineWidth=1}
   if(on&&a>.25)hits.push({kind:"q",q,x:p.x,y:p.y,r:Math.max(16,r+10),z:p.z})}
@@ -496,9 +496,9 @@ function drawCh(t,v,f,mob){
  for(const tp of c.topics){if(!tp.cn)continue;const on=!foc||foc===tp;
   for(const k of tp.cn){if(!k.out||!k.out.length)continue;const sel=curC===k;
    for(const o of k.out){if(o.tp.ci===cc){if(o.tp.ti<tp.ti&&!o.hub&&o.out&&o.out.includes(k))continue;const O=o.hub?o.tp.Q:o.Q;if(!O)continue;
-     const a=(foc?(foc===tp||foc===o.tp?(sel?.9:.42):.05):.28)*Math.min(dep(k.Q.z),dep(O.z));g.setLineDash([5,4]);g.strokeStyle=rgba(tp.col,a);
+     if(foc&&!sel)continue;const a=(foc?.9:.08)*Math.min(dep(k.Q.z),dep(O.z));g.setLineDash([5,4]);g.strokeStyle=rgba(tp.col,a);
      g.beginPath();g.moveTo(k.Q.x,k.Q.y);g.quadraticCurveTo((k.Q.x+O.x)/2+(H.x-(k.Q.x+O.x)/2)*.35,(k.Q.y+O.y)/2+(H.y-(k.Q.y+O.y)/2)*.35,O.x,O.y);g.stroke();g.setLineDash([])}}
-   if(foc===tp){const ext=k.out.filter(o=>o.tp.ci!==cc).length;if(!ext)continue;
+   if(foc===tp&&sel){const ext=k.out.filter(o=>o.tp.ci!==cc).length;if(!ext)continue;
     const E2=proj(addv(k.lp,nrm([k.lp[0]-tp.lp[0],k.lp[1]-tp.lp[1],k.lp[2]-tp.lp[2]]),tp.lr*.32),v,f),a=sel?.9:.45;
     g.setLineDash([3,4]);g.strokeStyle=rgba(tp.col,a);g.beginPath();g.moveTo(k.Q.x,k.Q.y);g.lineTo(E2.x,E2.y);g.stroke();g.setLineDash([]);
     g.strokeStyle=rgba(tp.col,a);g.beginPath();g.arc(E2.x,E2.y,4,0,6.2832);g.stroke();k.E2=E2;k.ext=ext}}}
@@ -525,15 +525,15 @@ function drawCh(t,v,f,mob){
  if(!foc)pill(c.title,H.x,H.y+Math.max(20,H.s*.05),FONT(mob?15:17,700),rgba(c.col,1),"rgba(7,20,15,.82)",boxes,{kind:"c",ci:cc},true);
  const ftp=FONT(mob?13:15,700);
  const tps=[...c.topics].sort((a,b)=>(foc===b?9:0)-(foc===a?9:0)||b.Q.z-a.Q.z);
- for(const tp of tps){const on=!foc||foc===tp,a=(on?clamp(.5+tp.Q.z*.45,.35,1):.45)*Math.max(.3,ff(tp.Q.z));
+ for(const tp of tps){const on=!foc||foc===tp,a=(on?clamp(.5+tp.Q.z*.45,.35,1):.3)*Math.max(.3,ff(tp.Q.z));if(foc&&!on&&a<.2)continue;
   const y=foc===tp?tp.Q.y-tp.Q.s*tp.lr*1.15-14:tp.Q.y-Math.max(16,tp.Q.s*.03);
   pill(fitText(tp.title,mob?170:260,ftp),tp.Q.x,y,ftp,rgba(tp.col,a),`rgba(7,20,15,${(.8*a).toFixed(2)})`,boxes,{kind:"t",ci:cc,ti:tp.ti},foc===tp||(!foc&&tp.Q.z>.2))}
  // 개념 이름표 (들어간 주제만, 모두 보이게)
  if(foc&&foc.cn){const fk=FONT(mob?13:15,700);
   const big=new Set([...foc.cn].sort((a,b)=>b.qs.length-a.qs.length).slice(0,mob?7:11));
   for(const k of [...foc.cn].sort((a,b)=>(curC===b?1:0)-(curC===a?1:0)||(big.has(b)?1:0)-(big.has(a)?1:0)||b.Q.z-a.Q.z)){const r=clamp(k.Q.s*.02,4.5,15),sel=curC===k,a=(foc._ct&&!foc._lit(k)?.45:1)*clamp(.7+k.Q.z*.3,.6,1);
-   pill(fitText(k.t,mob?150:220,fk),k.Q.x,k.Q.y-r-13,fk,sel?"#0b1a15":rgba(foc.col,a),sel?rgba(foc.col,1):`rgba(7,20,15,${(.88*a).toFixed(2)})`,boxes,{kind:"k",ci:cc,ti:foc.ti,ki:k.i},sel||big.has(k)&&!curC)}}
- if(foc&&foc.cn){const fx=FONT(mob?10.5:11.5,600);for(const k of foc.cn){if(!k.E2||!k.out)continue;const ext=k.out.filter(o=>o.tp.ci!==cc);if(!ext.length)continue;
+   if(!sel&&!big.has(k))continue;pill(fitText(k.t,mob?150:220,fk),k.Q.x,k.Q.y-r-13,fk,sel?"#0b1a15":rgba(foc.col,a),sel?rgba(foc.col,1):`rgba(7,20,15,${(.88*a).toFixed(2)})`,boxes,{kind:"k",ci:cc,ti:foc.ti,ki:k.i},sel||big.has(k)&&!curC)}}
+ if(foc&&foc.cn){const fx=FONT(mob?10.5:11.5,600);for(const k of foc.cn){if(!k.E2||!k.out||curC!==k)continue;const ext=k.out.filter(o=>o.tp.ci!==cc);if(!ext.length)continue;
   const txt="↗ "+(ext.length===1?fitText(ext[0].tp.title,mob?90:130,fx):fmt(T.xn||"{n}",{n:nf(ext.length)}));
   pill(txt,k.E2.x,k.E2.y+13,fx,rgba(foc.col,.95),"rgba(7,20,15,.8)",boxes,{kind:"k",ci:cc,ti:foc.ti,ki:k.i},false)}}
  // 가지 이름표 (들어간 주제만): 질환은 꼭, 측면은 자리 있으면
@@ -544,8 +544,8 @@ function drawCh(t,v,f,mob){
  // 질문 이름표: 앞쪽 별부터 겹치지 않게
  const fq=FONT(mob?11.5:12.5),mw=mob?150:230;
  const fct=foc&&foc._ct,qs=all.filter(q=>foc?q.ti===ct&&(!bt||underB(q.br))&&(!fct||q.cs.includes(fct)):q.Q.z>.25).sort((a,b)=>{const ca=cur&&cur.ti===a.ti&&cur.ii===a.ii?1:0,cb=cur&&cur.ti===b.ti&&cur.ii===b.ii?1:0;return cb-ca||b.Q.z-a.Q.z});
- let n=0;const lim=foc?999:(mob?28:60);
- for(const q of qs){if(n>=lim)break;const isC=cur&&cur.ti===q.ti&&cur.ii===q.ii,a=isC?1:clamp(.55+q.Q.z*.35,.45,.95)*Math.max(.3,ff(q.Q.z));
+ let n=0;const lim=foc&&fct?(mob?8:14):0;
+ for(const q of qs){const isC=cur&&cur.ti===q.ti&&cur.ii===q.ii;if(n>=lim&&!isC)continue;const a=isC?1:clamp(.55+q.Q.z*.35,.45,.95)*Math.max(.3,ff(q.Q.z));
   const r=clamp(q.Q.s*.016,2.6,10);
   if(pill(fitText(q.it.q,mw,fq),q.Q.x,q.Q.y+r+12,fq,isC?"#0b1a15":`rgba(242,239,230,${a.toFixed(2)})`,isC?"#f2efe6":"rgba(7,20,15,.72)",boxes,{kind:"q",q},isC))n++}
 }
