@@ -355,7 +355,7 @@ function mvItem(L, ep){
 }
 function mvListHTML(L){
   const g = MANUAL_TITLES[L].g;
-  return mvItem(L, 'F') + mvItem(L, 'A') + mvItem(L, 'P') + `<div class="mv-g">${mvEsc(g.C)}</div>` + ['C1','C2','C3','C4','C5'].map(e => mvItem(L, e)).join('')
+  return mvItem(L, 'F') + mvItem(L, 'A') + `<div class="mv-g">${mvEsc(g.C)}</div>` + ['C1','C2','C3','C4','C5'].map(e => mvItem(L, e)).join('')
        + `<div class="mv-g">${mvEsc(g.R)}</div>` + ['R1','R2','R3'].map(e => mvItem(L, e)).join('');
 }
 function mvPlay(box, ep){
@@ -620,6 +620,56 @@ async function refShareRun(){
   const day = new Date().toDateString();
   if (refLS('jrd_ref_ready') !== day) { const res = await refGet('refstat', 'probe0000'); if (!(res && (res.ok || res.reason === 'not-owner'))) return; refLS('jrd_ref_ready', day); }
   REF_OK = true; const b = document.getElementById('refBlk'); if (b) b.outerHTML = refBlkHTML();
+})();
+</script>
+<!-- 1분 소개 영상 팝업 (첫 화면, 하루 숨김 가능) -->
+<style>
+.pp1{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(10,20,18,.62);padding:16px}
+.pp1.on{display:flex}
+.pp1-b{width:min(720px,100%);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit}
+.pp1-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 18px;font-weight:800;font-size:16px;color:#14261A}
+.pp1-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#6B7F80;padding:0 4px}
+.pp1-v{position:relative;background:#000;aspect-ratio:16/9}
+.pp1-v video{width:100%;height:100%;display:block}
+.pp1-s{position:absolute;top:10px;right:10px;border:0;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;background:rgba(255,255,255,.92);color:#14261A;cursor:pointer}
+.pp1-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 12px;flex-wrap:wrap}
+.pp1-f label{font-size:13px;color:#3D5145;display:flex;align-items:center;gap:6px;cursor:pointer}
+.pp1-f .pp1-go{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;background:#1D6C6B;color:#fff;cursor:pointer}
+</style>
+<div class="pp1" id="pp1" role="dialog" aria-modal="true"><div class="pp1-b"><div class="pp1-h"><span id="pp1T"></span><button type="button" class="pp1-x" id="pp1X">×</button></div><div class="pp1-v"><video id="pp1V" controls playsinline muted preload="none"></video><button type="button" class="pp1-s" id="pp1S"></button></div><div class="pp1-f"><label><input type="checkbox" id="pp1D"><span id="pp1DT"></span></label><button type="button" class="pp1-go" id="pp1G"></button></div></div></div>
+<script>
+(function(){
+  var TX={"ko": ["1분 소개 영상", "오늘 하루 보지 않기", "닫기", "전체 영상 보기", "소리 켜기"], "en": ["1-minute introduction", "Don’t show again today", "Close", "Watch full video", "Sound on"], "vi": ["Video giới thiệu 1 phút", "Không hiện lại hôm nay", "Đóng", "Xem video đầy đủ", "Bật tiếng"], "zh-TW": ["1分鐘介紹影片", "今天不再顯示", "關閉", "觀看完整影片", "開啟聲音"], "zh": ["1分钟介绍视频", "今天不再显示", "关闭", "观看完整视频", "打开声音"], "ja": ["1分紹介動画", "今日は表示しない", "閉じる", "フル版を見る", "音声オン"], "th": ["วิดีโอแนะนำ 1 นาที", "ไม่ต้องแสดงอีกวันนี้", "ปิด", "ดูวิดีโอฉบับเต็ม", "เปิดเสียง"], "id": ["Video perkenalan 1 menit", "Jangan tampilkan lagi hari ini", "Tutup", "Tonton video lengkap", "Nyalakan suara"], "es": ["Presentación en 1 minuto", "No mostrar más hoy", "Cerrar", "Ver video completo", "Activar sonido"], "ar": ["فيديو تعريفي في دقيقة", "لا تعرض مرة أخرى اليوم", "إغلاق", "شاهد الفيديو الكامل", "تشغيل الصوت"], "mn": ["1 минутын танилцуулга", "Өнөөдөр дахин бүү харуул", "Хаах", "Бүтэн бичлэг үзэх", "Дуу асаах"]}, FA={ko:'ko',en:'en',vi:'vi','zh-TW':'zh-TW',zh:'zh-TW'};
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  try{
+    if (location.hash || /[?&](v|code|tour|book|t)=/.test(location.search)) return;
+    if (localStorage.getItem('jrd_pop1m') === today() || sessionStorage.getItem('jrd_pop1m_s')) return;
+  }catch(_){}
+  var el=document.getElementById('pp1'), v=document.getElementById('pp1V'), s=document.getElementById('pp1S');
+  function close(){
+    try{ if (document.getElementById('pp1D').checked) localStorage.setItem('jrd_pop1m', today()); }catch(_){}
+    v.pause(); v.removeAttribute('src'); v.load(); el.classList.remove('on');
+  }
+  setTimeout(function(){
+    if (document.querySelector('.ov.on, #sheet.on')) return;
+    var L=(typeof LANG!=='undefined' && TX[LANG]) ? LANG : 'ko', t=TX[L], f=FA[L]||'en';
+    el.dir = L==='ar' ? 'rtl' : 'ltr';
+    document.getElementById('pp1T').textContent=t[0]; document.getElementById('pp1DT').textContent=t[1];
+    document.getElementById('pp1X').setAttribute('aria-label',t[2]); document.getElementById('pp1G').textContent=t[3]; s.textContent='\uD83D\uDD0A '+t[4];
+    v.poster='v/'+f+'/A.jpg'; v.src='v/'+f+'/A.mp4'; el.classList.add('on');
+    try{ sessionStorage.setItem('jrd_pop1m_s','1'); }catch(_){}
+    var p=v.play(); if (p && p.catch) p.catch(function(){});
+    try{ if (typeof gtag==='function') gtag('event','popup_1min_show',{lang:L}); }catch(_){}
+  }, 1500);
+  s.onclick=function(){ v.muted=false; v.currentTime=0; v.play(); s.style.display='none'; };
+  v.addEventListener('volumechange',function(){ if(!v.muted) s.style.display='none'; });
+  document.getElementById('pp1X').onclick=close;
+  el.addEventListener('click',function(e){ if(e.target===el) close(); });
+  document.getElementById('pp1G').onclick=function(){
+    close();
+    if (typeof openManual==='function') openManual(); else if (typeof openTool==='function') openTool('manual');
+    try{ if (typeof gtag==='function') gtag('event','popup_1min_full'); }catch(_){}
+  };
 })();
 </script>
 </body>
