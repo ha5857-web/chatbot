@@ -137,6 +137,25 @@ body{
 .grid-h{font-size:12.5px;font-weight:800;color:var(--ink-2);margin:12px 2px 0;padding-bottom:2px;display:flex;align-items:center;gap:8px}
 .grid-h::after{content:'';flex:1;height:1px;background:var(--line)}
 .grid-h.out{margin:24px 20px 0}
+/* 홈 개편: 챗봇 2개 묶음 / 지도 강조 / 책 3개 나란히 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.card.tile{flex-direction:column;align-items:flex-start;gap:8px;padding:13px 11px;text-align:left}
+.card.tile .card-ico{width:36px;height:36px;font-size:19px}
+.card.tile .card-t{font-size:13px;line-height:1.3;letter-spacing:-.4px;word-break:keep-all}
+.card.tile .card-d{font-size:10.8px;line-height:1.4;margin-top:4px;word-break:keep-all}
+.trio .card.tile .card-d{display:none}
+.card.tile-buy{border-color:#8B6F3E;background:#FBF6EC}
+.card.tile-buy .card-t{color:#6B4F1D}
+.map-h{color:#1B3FAE;font-size:14px}
+.card-map{position:relative;border:2px solid #2F5BFF;background:linear-gradient(135deg,#EEF3FF 0%,#F6F0FF 100%);animation:mapPulse 2.8s ease-out infinite}
+.card-map .card-t{color:#1B3FAE;font-size:15.5px}
+.card-map .card-d{color:#4B5A86}
+.card-map-kids{border-width:2.5px}
+.map-badge{position:absolute;top:-10px;right:14px;background:#2F5BFF;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:4px 10px;border-radius:10px;letter-spacing:-.01em}
+@keyframes mapPulse{0%{box-shadow:0 0 0 0 rgba(47,91,255,.34)}70%{box-shadow:0 0 0 9px rgba(47,91,255,0)}100%{box-shadow:0 0 0 0 rgba(47,91,255,0)}}
+@media (prefers-reduced-motion:reduce){.card-map{animation:none}}
+
 /* 보호자 안내서: iframe 대신 같은 문서 안(Shadow DOM)에 그려서 iOS/iPadOS 스크롤 문제를 피한다 */
 .reader-host{position:relative;width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:hidden;transform:translateZ(0)}
 .card{
@@ -552,45 +571,36 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
         <div class="card-ar">›</div>
       </button>
 
-      <div class="grid-h" id="ghCare">진료받고 계신 분께</div>
-      <button class="card" onclick="toVideoGuide()">
-        <div class="card-ico">🔒🎬</div>
-        <div class="card-b">
-          <div class="card-t" id="vidGT">맞춤 영상</div>
-          <div class="card-d" id="vidGD">초진 기록지 작성 후 문자로 안내받은 분만 이용 가능해요</div>
-        </div>
-        <div class="card-ar">›</div>
-      </button>
-      <button class="card" onclick="toReader()">
-        <div class="card-ico">📖</div>
-        <div class="card-b">
-          <div class="card-t" id="rdT">보호자 안내서</div>
-          <div class="card-d" id="rdD">성장·성조숙증·비만 Q&amp;A 116개를 책처럼 읽어보세요</div>
-        </div>
-        <div class="card-ar">›</div>
-      </button>
-      <button class="card" onclick="shareSend()" id="shCard" style="margin-top:-6px;margin-left:28px;width:calc(100% - 28px);box-sizing:border-box;padding-top:12px;padding-bottom:12px;border-style:dashed;background:#FBFDF9;">
-        <div class="card-ico" style="width:40px;height:40px;font-size:20px;">💌</div>
-        <div class="card-b">
-          <div class="card-t" id="shT" style="font-size:15px;">보호자 안내서 7일 이용권 받기</div>
-          <div class="card-d" id="shD">자라다 케어를 친구에게 보내고, 친구가 링크를 열면 보호자 안내서를 7일 동안 볼 수 있어요</div>
-          <div class="card-d" id="shStat" style="display:none;font-weight:700;"></div>
-        </div>
-        <div class="card-ar">›</div>
-      </button>
-      
-      
+      <div class="grid-h" id="ghBot">AI 챗봇에게 물어보기</div>
+      <div class="pair">
+        <button class="card tile" onclick="toChatbot()">
+          <div class="card-ico">🤖</div>
+          <div class="card-b">
+            <div class="card-t" id="brT">성장·성조숙증이 궁금하세요?</div>
+            <div class="card-d" id="brD">자라다 챗봇에서 150개 주제를 확인하실 수 있어요</div>
+          </div>
+        </button>
+        <button class="card tile" onclick="toKids('chat')">
+          <div class="card-ico">🩺</div>
+          <div class="card-b">
+            <div class="card-t" id="kcT">소아과 상식 챗봇</div>
+            <div class="card-d" id="kcD">열·감기·장염·피부·발달 등 엄마들이 자주 묻는 소아과 질문</div>
+          </div>
+        </button>
+      </div>
 
-      <button class="card" onclick="toChatbot()">
-        <div class="card-ico">🤖</div>
+      <div class="grid-h map-h" id="ghMap">🗺️ 지도로 확인</div>
+      <button class="card card-map card-map-kids" onclick="toKids('map')">
+        <span class="map-badge" id="kmB">일반 소아과 질문</span>
+        <div class="card-ico">🌌</div>
         <div class="card-b">
-          <div class="card-t" id="brT">성장·성조숙증이 궁금하세요?</div>
-          <div class="card-d" id="brD">자라다 챗봇에서 150개 주제를 확인하실 수 있어요</div>
+          <div class="card-t" id="kmT">보호자 안내서 3D 지도</div>
+          <div class="card-d" id="kmD">1,665개 질문을 별자리 지도로 한눈에 — 눌러서 바로 답을 읽어보세요</div>
         </div>
         <div class="card-ar">›</div>
       </button>
-
-      <button class="card" onclick="toQmap()">
+      <button class="card card-map" onclick="toQmap()">
+        <span class="map-badge" id="qmB">성장·사춘기·비만</span>
         <div class="card-ico">🗺️</div>
         <div class="card-b">
           <div class="card-t" id="qmT">자라다 질문 지도</div>
@@ -599,28 +609,36 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
         <div class="card-ar">›</div>
       </button>
 
-      <div class="grid-h" id="ghKids">우리 아이 건강 상식</div>
-      <button class="card" onclick="toKids('chat')">
-        <div class="card-ico">🩺</div>
+      <div class="grid-h" id="ghBook">책처럼 읽기 · 저서</div>
+      <div class="trio">
+        <button class="card tile" onclick="toReader()">
+          <div class="card-ico">📖</div>
+          <div class="card-b">
+            <div class="card-t" id="rdT">보호자 안내서</div>
+            <div class="card-d" id="rdD">성장·성조숙증·비만 Q&amp;A 116개를 책처럼 읽어보세요</div>
+          </div>
+        </button>
+        <button class="card tile" onclick="toKids('guide')">
+          <div class="card-ico">📚</div>
+          <div class="card-b">
+            <div class="card-t" id="kgT">소아과 보호자 안내서</div>
+            <div class="card-d" id="kgD">응급부터 발달까지 일반 소아과 Q&amp;A를 책처럼 읽어보세요</div>
+          </div>
+        </button>
+        <button class="card tile tile-buy" onclick="openBuyBook()">
+          <div class="card-ico">🛒</div>
+          <div class="card-b">
+            <div class="card-t" id="buyBookT">저서 「자라다」 구매</div>
+            <div class="card-d" id="buyBookD">우리 아이 건강한 성장의 모든 것</div>
+          </div>
+        </button>
+      </div>
+      <button class="card" onclick="shareSend()" id="shCard" style="margin-top:-6px;margin-left:28px;width:calc(100% - 28px);box-sizing:border-box;padding-top:12px;padding-bottom:12px;border-style:dashed;background:#FBFDF9;">
+        <div class="card-ico" style="width:40px;height:40px;font-size:20px;">💌</div>
         <div class="card-b">
-          <div class="card-t" id="kcT">소아과 상식 챗봇</div>
-          <div class="card-d" id="kcD">열·감기·장염·피부·발달 등 엄마들이 자주 묻는 소아과 질문</div>
-        </div>
-        <div class="card-ar">›</div>
-      </button>
-      <button class="card" onclick="toKids('guide')">
-        <div class="card-ico">📚</div>
-        <div class="card-b">
-          <div class="card-t" id="kgT">소아과 보호자 안내서</div>
-          <div class="card-d" id="kgD">응급부터 발달까지 일반 소아과 Q&amp;A를 책처럼 읽어보세요</div>
-        </div>
-        <div class="card-ar">›</div>
-      </button>
-      <button class="card" onclick="toKids('map')">
-        <div class="card-ico">🌌</div>
-        <div class="card-b">
-          <div class="card-t" id="kmT">보호자 안내서 3D 지도</div>
-          <div class="card-d" id="kmD">1,665개 질문을 별자리 지도로 한눈에 — 눌러서 바로 답을 읽어보세요</div>
+          <div class="card-t" id="shT" style="font-size:15px;">보호자 안내서 7일 이용권 받기</div>
+          <div class="card-d" id="shD">자라다 케어를 친구에게 보내고, 친구가 링크를 열면 보호자 안내서를 7일 동안 볼 수 있어요</div>
+          <div class="card-d" id="shStat" style="display:none;font-weight:700;"></div>
         </div>
         <div class="card-ar">›</div>
       </button>
@@ -692,14 +710,6 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
       <div class="call-b">
         <div class="call-t" id="reviewT">방문 리뷰 남기기</div>
         <div class="call-d" id="reviewD">네이버 MY플레이스에서 후기를 남겨주세요</div>
-      </div>
-    </button>
-
-    <button class="call buybook" onclick="openBuyBook()">
-      <div class="call-i">📖</div>
-      <div class="call-b">
-        <div class="call-t" id="buyBookT">저서 「자라다」 구매</div>
-        <div class="call-d" id="buyBookD">우리 아이 건강한 성장의 모든 것</div>
       </div>
     </button>
 
@@ -1101,6 +1111,18 @@ function setLang(c){
   document.getElementById('sheet').classList.remove('on');
 }
 
+var HOMENEW={
+ ko:{ghBot:'AI 챗봇에게 물어보기',ghMap:'🗺️ 지도로 확인',ghBook:'책처럼 읽기 · 저서',kmB:'일반 소아과 질문',qmB:'성장·사춘기·비만'},
+ en:{ghBot:'Ask the AI chatbots',ghMap:'🗺️ Explore on a map',ghBook:'Read like a book · Our book',kmB:'General pediatrics',qmB:'Growth · puberty · obesity'},
+ ja:{ghBot:'AIチャットボットに質問',ghMap:'🗺️ マップで確認',ghBook:'本のように読む・著書',kmB:'一般小児科',qmB:'成長・思春期・肥満'},
+ zh:{ghBot:'向AI聊天机器人提问',ghMap:'🗺️ 地图查看',ghBook:'像书一样阅读 · 著作',kmB:'一般儿科问题',qmB:'成长·青春期·肥胖'},
+ 'zh-TW':{ghBot:'向AI聊天機器人提問',ghMap:'🗺️ 地圖查看',ghBook:'像書一樣閱讀 · 著作',kmB:'一般兒科問題',qmB:'成長·青春期·肥胖'}
+};
+function applyHomeNew(){
+  var h=HOMENEW[LANG]||HOMENEW.en;
+  ['ghBot','ghMap','ghBook','kmB','qmB'].forEach(function(id){var e=document.getElementById(id); if(e) e.textContent=h[id];});
+}
+
 function applyText(){
   const d = t();
   const set = (id,v,html)=>{ const e=document.getElementById(id); if(e){ html ? e.innerHTML=v : e.textContent=v; } };
@@ -1120,7 +1142,7 @@ function applyText(){
   set('callD',d.callD); set('closedD',d.closedD); set('manualT',d.manualT); set('manualD',d.manualD); set('bookT',d.bookT); set('bookD',d.bookD);
   set('buyBookT',d.buyBookT); set('buyBookD',d.buyBookD);
   set('reviewT',d.reviewT); set('reviewD',d.reviewD);
-  set('vidGT',d.vidGT); set('vidGD',d.vidGD);
+  set('vidGT',d.vidGT); set('vidGD',d.vidGD); applyHomeNew();
   set('footTxt',d.foot,1); set('sheetT',d.sheetT);
   ['bk1','bk2','bk3','bk4','bk5'].forEach(i=>set(i,d.back));
   set('insH',d.insH); set('insL',d.insL); set('insN',d.insN,1);
@@ -3254,6 +3276,7 @@ const KIDS = {
  "ar":{"gh":"صحة الطفل اليومية","ct":"روبوت أسئلة طب الأطفال","cd":"الحمى والزكام والنزلات المعوية والجلد والنمو — أسئلة الوالدين الشائعة","gt":"دليل طب الأطفال للوالدين","gd":"اقرأ أسئلة وأجوبة طب الأطفال العامة، من الطوارئ إلى النمو، ككتاب","mt":"الخريطة ثلاثية الأبعاد لدليل الوالدين","md":"جميع الأسئلة الـ1665 في خريطة نجوم ثلاثية الأبعاد — اضغط على أي سؤال لقراءة الإجابة"},
  "mn":{"gh":"Хүүхдийн эрүүл мэндийн мэдлэг","ct":"Хүүхдийн эмчийн асуулт-хариултын чатбот","cd":"Халуурал, ханиад, гэдэсний халдвар, арьс, хөгжил — эцэг эхийн түгээмэл асуулт","gt":"Хүүхдийн эмчийн эцэг эхийн гарын авлага","gd":"Яаралтай тусламжаас хөгжил хүртэлх хүүхдийн ерөнхий асуулт-хариултыг ном шиг уншаарай","mt":"Эцэг эхийн гарын авлагын 3D газрын зураг","md":"1,665 асуултыг 3D одны зургаар — дарж хариултыг уншина уу"}
 };
+
 function toKids(w){
   var url = (w === 'guide' ? 'kids-guide.html' : w === 'map' ? 'kids-map.html' : 'kids-chatbot.html') + '?lang=' + encodeURIComponent(LANG) + (w === 'map' ? '&v=20261201c' : '');
   var fr = document.getElementById('kidsFrame');
