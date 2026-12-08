@@ -526,11 +526,9 @@ function filterFaq(raw){
 
 /* ═══ 6) 성장 달력 ═══ */
 function validCode(raw){ const c = (raw||'').trim().toUpperCase(); if (c === '1111') return true; if (c[0] !== 'Z') return false; const d = c.slice(1); if (!/^\d{6}$/.test(d)) return false; const mm = +d.slice(2,4), dd = +d.slice(4,6); if (mm < 1 || mm > 12) return false; return dd >= 1 && dd <= [0,31,29,31,30,31,30,31,31,30,31,30,31][mm]; }
-function rCal(){
-  let saved = ''; try { saved = localStorage.getItem('jrd_cal_code') || ''; } catch(_){}
-  const d = T(), g = D.GATE[LANG].code;
-  mBody.innerHTML = `<div class="gate"><div class="big">📈</div><h3>${esc(d.cgT)}</h3><p>${esc(g[1])}</p><input class="inp" id="gc" placeholder="${esc(d.cgPh)}" maxlength="10" autocapitalize="characters" value="${esc(saved)}" dir="ltr" style="text-align:center;font-size:20px;letter-spacing:2px"><div class="err" id="ge"></div><button class="btn pri full" data-act="gate" style="padding:14px">${esc(d.cgGo)}</button><p style="font-size:12.5px;color:var(--ink3);margin-top:14px">${esc(s('gate_note'))}</p></div>`;
-  setTimeout(() => { const g = $('#gc'); if (g) g.focus(); }, 60);
+function rCal(){   // 성장 달력은 누구나 코드 없이 열 수 있어요
+  const d = T();
+  mBody.innerHTML = `<div class="gate"><div class="big">📈</div><h3>${esc(d.c6t)}</h3><p>${esc(d.c6d)}</p><button class="btn pri full" data-act="gate" style="padding:14px">${esc(d.c6t)} ›</button></div>`;
 }
 /* ═══ 7) 챗봇 ═══ */
 function rChat(){
@@ -577,7 +575,7 @@ mBody.addEventListener('click', e => {
   if ((b = t.closest('[data-ti]'))) { S.test = +b.dataset.ti; rTest(); mBody.scrollTop = 0; return; }
   if ((b = t.closest('.fqq'))) { b.parentNode.classList.toggle('open'); return; }
   if ((b = t.closest('[data-sr]'))) { const r = S.hits[+b.dataset.sr]; S.q = r.type === 'faq' ? r.title.replace(/<[^>]+>/g,'') : ''; if (r.type === 'test') S.test = r.i; openTool(r.type); return; }
-  if ((b = t.closest('[data-act="gate"]'))) { const v = $('#gc').value; if (validCode(v)) { try { localStorage.setItem('jrd_cal_code', v.trim().toUpperCase()); } catch(_){} track('pc_calendar_open'); window.open(CFG.CAL_URL + langQ(), '_blank'); $('#ge').textContent = ''; } else $('#ge').textContent = T().cgErr; return; }
+  if ((b = t.closest('[data-act="gate"]'))) { track('pc_calendar_open'); window.open(CFG.CAL_URL + langQ(), '_blank'); return; }
 });
 mBody.addEventListener('input', e => { if (e.target.id === 'cw') { S.cost.w = e.target.value; costResult(); } if (e.target.id === 'fs') { S.q = e.target.value; filterFaq(S.q); } });
 mBody.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'gc') { const b = $('[data-act="gate"]'); if (b) b.click(); } });

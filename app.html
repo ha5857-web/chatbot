@@ -149,6 +149,13 @@ body{
 .card-man{border-color:#FF3B30;background:#FFF1F0}
 .card-man .card-t{color:#D32F2F}
 .card-man .card-d{color:#8A5A57}
+/* 성장 달력: 빨간 박스로 눈에 띄게 (누구나 코드 없이 이용) */
+.card-cal{position:relative;border:2px solid #FF3B30;background:#FFF1F0;animation:calPulse 2.4s ease-out infinite}
+.card-cal .card-t{color:#D32F2F}
+.card-cal .card-d{color:#8A5A57}
+.card-cal .cal-badge{position:absolute;top:-10px;right:14px;background:#FF3B30;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:4px 10px;border-radius:10px;letter-spacing:-.01em}
+@keyframes calPulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.38)}70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+@media (prefers-reduced-motion:reduce){.card-cal{animation:none}}
 .card-ico.hi{background:var(--green);color:#fff}
 .card-ico{
   width:38px;height:38px;border-radius:10px;background:var(--green-lt);
@@ -535,7 +542,8 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
         <div class="card-ar">›</div>
       </button>
 
-      <button class="card" onclick="toCalendar()">
+      <button class="card card-cal" onclick="toCalendar()">
+        <span class="cal-badge" id="c6b">누구나 무료</span>
         <div class="card-ico">📅</div>
         <div class="card-b">
           <div class="card-t" id="c6t">성장 달력</div>
@@ -1101,7 +1109,7 @@ function applyText(){
   set('c0t',d.c0t); set('c0d',d.c0d); set('fmT',d.fmT); set('fmD',d.fmD);
   set('c1t',d.c1t); set('c1d',d.c1d); set('c2t',d.c2t); set('c2d',d.c2d);
   set('c3t',d.c3t); set('c3d',d.c3d); set('c4t',d.c4t); set('c4d',d.c4d);
-  set('c5t',d.c5t); set('c5d',d.c5d); set('c6t',d.c6t); set('c6d',d.c6d); set('rdT',d.rdT||T.ko.rdT); set('rdD',d.rdD||T.ko.rdD); set('rpT',d.rpT); set('rpD',d.rpD); set('rpErr',d.rpErr); set('rpGo',d.rpGo); set('rpTel',d.rpTel); set('rpCancel',d.cgCancel||'취소'); set('ghCare',d.ghCare); set('ghFirst',d.ghFirst); set('ghClinic',d.ghClinic);
+  set('c5t',d.c5t); set('c5d',d.c5d); set('c6t',d.c6t); set('c6d',d.c6d); set('c6b',({ko:'누구나 무료',en:'Free for all',zh:'免费使用','zh-TW':'免費使用',ja:'無料',vi:'Miễn phí',th:'ฟรี',id:'Gratis',es:'Gratis',ar:'مجاني',mn:'Үнэгүй'})[LANG]||'Free'); set('rdT',d.rdT||T.ko.rdT); set('rdD',d.rdD||T.ko.rdD); set('rpT',d.rpT); set('rpD',d.rpD); set('rpErr',d.rpErr); set('rpGo',d.rpGo); set('rpTel',d.rpTel); set('rpCancel',d.cgCancel||'취소'); set('ghCare',d.ghCare); set('ghFirst',d.ghFirst); set('ghClinic',d.ghClinic);
   set('cgT',d.cgT); set('cgD',d.cgD); set('cgErr',d.cgErr); set('cgGo',d.cgGo);
   set('cgCancel',d.cgCancel);
   const calGateInpEl = document.getElementById('calGateInp');
@@ -1346,9 +1354,8 @@ function isCalendarSpecialCode(raw){
 }
 
 function toCalendar(){
-  const saved = localStorage.getItem('jrd_cal_code');
-  if(saved && (isValidJaradaCode(saved) || isCalendarSpecialCode(saved))){ openCalendarOverlay(); return; }
-  openGate('calendar');
+  // 성장 달력은 이제 누구나 코드 없이 바로 열린다 (이용 코드 입력창은 맞춤 영상에만 사용)
+  openCalendarOverlay();
 }
 /* ═══ 초진 기록지 → 진료 전 영상 자동 추천 ═══
    구글 시트에 붙인 Apps Script(자라다_영상추천_AppsScript.gs)를 "웹 앱"으로 배포한 주소를 넣는다.
