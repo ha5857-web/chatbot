@@ -940,7 +940,7 @@ let readerAPI = null, readerModeLoaded = null;
 /* 전자책 목차: 처음 열면 큰 목차(장)만 보이게 — 열린 장의 세부 목록(Part·Q)을 접어 두고, 그 장을 누르면 펼치고 다시 누르면 접습니다.
    본문 묶음(암호화)의 구조를 건드리지 않도록, 「Q숫자」 항목들을 품은 목록을 바로 뒤에 둔 줄을 장 줄로 알아봅니다. */
 function readerTocSub(row){ const n = row && row.nextElementSibling; if(!n) return null; let q = 0; n.querySelectorAll('*').forEach(e => { if(!e.children.length && /^\s*Q\s?\d+[.)]/.test(e.textContent||'')) q++; }); return q >= 2 ? n : null; }
-function readerTocRows(root){ const out = []; if(!root) return out; root.querySelectorAll('*').forEach(e => { const n = e.nextElementSibling; if(n && e.children.length <= 4 && (e.textContent||'').length < 80 && readerTocSub(e)) out.push(e); }); return out; }
+function readerTocRows(root){ const out = []; if(!root) return out; root.querySelectorAll('*').forEach(e => { const n = e.nextElementSibling; if(n && e.children.length <= 4 && (e.textContent||'').length < 80 && readerTocSub(e)) out.push(e); }); return out.filter(r => !out.some(o => o !== r && r.nextElementSibling.contains(o))); }   /* 「목차」 제목 줄처럼 장 줄들을 통째로 품은 목록은 접지 않는다(목차가 통째로 사라지던 문제 방지) */
 function readerFoldToc(root){
   if(!root) return;
   const run = () => {
