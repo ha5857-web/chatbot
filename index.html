@@ -157,6 +157,15 @@ footer{background:#0F3433;color:#B6D2CF;font-size:13px}footer .wrap{padding-top:
 .mv-it:disabled{opacity:.45;cursor:default}
 .mv-n{flex:0 0 30px;height:30px;border-radius:50%;background:#1D6C6B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 @media (max-width:900px){.mv{flex-direction:column}.mv-list{flex-basis:auto;width:100%}}
+
+.hsec{margin:0 0 38px}.g1,.g2,.g3{display:grid;gap:16px}.g1{grid-template-columns:1fr}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hsec-ref{margin:-22px 0 38px}.hsec-ref .blk{flex-direction:row;align-items:center;gap:14px;border-style:dashed}.hsec-ref .blk .ico{flex:none}
+.blk.man{border-color:#FF3B30;background:#FFF1F0}.blk.man h3{color:#D32F2F}
+.blk.cal{border:2px solid #FF3B30;background:#FFF1F0}.blk.cal h3{color:#D32F2F}
+.badge.red{background:#FF3B30;color:#fff}.badge.blue{background:#2F5BFF;color:#fff}
+.blk.map{border:2px solid #2F5BFF;background:linear-gradient(135deg,#EEF3FF 0%,#F6F0FF 100%)}.blk.map h3{color:#1B3FAE}
+.blk.buy{border-color:#8B6F3E;background:#FBF6EC}.blk.buy h3{color:#6B4F1D}
+@media(max-width:900px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -184,8 +193,7 @@ footer{background:#0F3433;color:#B6D2CF;font-size:13px}footer .wrap{padding-top:
 <section class="wrap qls" id="qls"></section>
 
 <div class="wrap main">
-  <section id="tools"><div class="sec-h"><h2 id="h_tools"></h2></div><p class="sec-s" id="s_tools"></p><div class="grid3" id="toolGrid"></div></section>
-  <section id="service"><div class="sec-h"><h2 id="h_service"></h2></div><p class="sec-s" id="s_service"></p><div class="grid3" id="svcGrid"></div></section>
+  <section id="tools"><div id="homeGrid"></div></section>
   <section id="blog"><div class="sec-h"><h2 id="h_blog"></h2><a id="blogAll" data-out="blog1" href="https://blog.naver.com/ha5857" target="_blank" rel="noopener"></a></div><p class="sec-s" id="s_blog"></p><div class="blogbox" id="blogbox"></div><div class="socbox" id="socbox"></div><div class="posts" id="posts"></div></section>
   <section id="book"><div class="card book" id="bookBox"></div></section>
   <section id="info"><div class="sec-h"><h2 id="h_info"></h2></div><div class="card info" id="infoBox"></div></section>
@@ -255,6 +263,14 @@ const QMD = () => QMAP_TX[LANG] || QMAP_TX.en;
 const KMAP_TX = {"ko": {"t": "소아과 상식 3D 지도", "d": "1,665개 질문을 별자리 지도로 한눈에 — 눌러서 바로 답을 읽어보세요"}, "en": {"t": "Pediatric Basics 3D Map", "d": "All 1,665 questions as a 3D star map — tap any one to read the answer"}, "zh": {"t": "儿科常识 3D 地图", "d": "1,665 个问题一图尽览，点击即可阅读答案"}, "ja": {"t": "小児科の基礎知識 3Dマップ", "d": "1,665の質問を星図のように一望。タップして答えを読めます"}, "vi": {"t": "Bản đồ 3D kiến thức nhi khoa", "d": "Toàn bộ 1.665 câu hỏi trên bản đồ sao 3D — chạm để đọc câu trả lời"}, "th": {"t": "แผนที่ 3 มิติความรู้กุมารเวช", "d": "คำถามทั้ง 1,665 ข้อในแผนที่ดาว 3 มิติ — แตะเพื่ออ่านคำตอบ"}, "id": {"t": "Peta 3D Pengetahuan Anak", "d": "1.665 pertanyaan dalam peta bintang 3D — ketuk untuk membaca jawabannya"}, "es": {"t": "Mapa 3D de pediatría básica", "d": "Las 1.665 preguntas en un mapa estelar 3D: toque una para leer la respuesta"}, "ar": {"t": "خريطة ثلاثية الأبعاد لمعلومات طب الأطفال", "d": "جميع الأسئلة الـ1665 في خريطة نجوم ثلاثية الأبعاد — اضغط على أي سؤال لقراءة الإجابة"}, "mn": {"t": "Хүүхдийн эмнэлгийн мэдлэгийн 3D газрын зураг", "d": "1,665 асуултыг 3D одны зургаар — дарж хариултыг уншина уу"}, "zt": {"t": "兒科常識 3D 地圖", "d": "1,665 個問題一圖盡覽，點擊即可閱讀答案"}};
 const KMD = () => KMAP_TX[LANG] || KMAP_TX.en;
 const KMAP_V = "20261201c";
+var HOMENEW={
+ ko:{ghBot:'AI 챗봇에게 물어보기',ghMap:'🗺️ 지도로 확인',ghBook:'책처럼 읽기 · 저서',kmB:'일반 소아과 질문',qmB:'성장·사춘기·비만'},
+ en:{ghBot:'Ask the AI chatbots',ghMap:'🗺️ Explore on a map',ghBook:'Read like a book · Our book',kmB:'General pediatrics',qmB:'Growth · puberty · obesity'},
+ ja:{ghBot:'AIチャットボットに質問',ghMap:'🗺️ マップで確認',ghBook:'本のように読む・著書',kmB:'一般小児科',qmB:'成長・思春期・肥満'},
+ zh:{ghBot:'向AI聊天机器人提问',ghMap:'🗺️ 地图查看',ghBook:'像书一样阅读 · 著作',kmB:'一般儿科问题',qmB:'成长·青春期·肥胖'},
+ 'zh-TW':{ghBot:'向AI聊天機器人提問',ghMap:'🗺️ 地圖查看',ghBook:'像書一樣閱讀 · 著作',kmB:'一般兒科問題',qmB:'成長·青春期·肥胖'}
+}
+var HOMENEW2={"ko": {"ghClinic": "병원 이용", "ghCare": "진료받고 계신 분께", "ghFirst": "처음 오시기 전에"}, "en": {"ghClinic": "Using the clinic", "ghCare": "For current patients", "ghFirst": "Before your first visit"}, "zh": {"ghClinic": "就诊服务", "ghCare": "正在就诊的家庭", "ghFirst": "首次就诊前"}, "zh-TW": {"ghClinic": "就診服務", "ghCare": "正在就診的家庭", "ghFirst": "首次就診前"}, "ja": {"ghClinic": "病院のご利用", "ghCare": "通院中の方へ", "ghFirst": "初めて来院される前に"}, "vi": {"ghClinic": "Sử dụng phòng khám", "ghCare": "Dành cho bệnh nhân đang điều trị", "ghFirst": "Trước lần khám đầu tiên"}, "th": {"ghClinic": "บริการของคลินิก", "ghCare": "สำหรับผู้ที่รักษาอยู่", "ghFirst": "ก่อนมาครั้งแรก"}, "id": {"ghClinic": "Layanan klinik", "ghCare": "Untuk pasien yang sedang berobat", "ghFirst": "Sebelum kunjungan pertama"}, "es": {"ghClinic": "Servicios de la clínica", "ghCare": "Para pacientes en seguimiento", "ghFirst": "Antes de su primera visita"}, "ar": {"ghClinic": "خدمات العيادة", "ghCare": "للمراجعين الحاليين", "ghFirst": "قبل زيارتكم الأولى"}, "mn": {"ghClinic": "Эмнэлгийн үйлчилгээ", "ghCare": "Эмчлүүлж буй хүмүүст", "ghFirst": "Анх ирэхээсээ өмнө"}};
 const TOOL_ORDER = ['ins','cost','prep','test','faq','cal'];
 function toolsMeta(){
   const t = T(), h = D.HOME2[LANG];
@@ -285,22 +301,40 @@ function renderShell(){
   if (CFG.HOMEPAGE_URL) q.push(`<a class="ql" data-out="homepage" href="${CFG.HOMEPAGE_URL}" target="_blank" rel="noopener"><b>${esc(ql[4])}</b><span class="vw">VIEW &gt;</span></a>`);
   $('#qls').innerHTML = q.join('');
   const [th, ts] = sp('sec_tools'), [sh2, ss] = sp('sec_service'), [bh, bs] = sp('sec_blog');
-  $('#h_tools').textContent = th; $('#s_tools').textContent = ts; $('#h_service').textContent = sh2; $('#s_service').textContent = ss; $('#h_blog').textContent = bh; $('#s_blog').textContent = bs; $('#h_info').textContent = s('sec_info');
-  const M = toolsMeta();
-  $('#toolGrid').innerHTML = TOOL_ORDER.map(k => `<button class="blk" data-tool="${k}"><div class="ico">${M[k].ico}</div><h3>${esc(M[k].t)}</h3><p>${esc(M[k].d)}</p><span class="go">${esc(sp('go')[0])}</span></button>`).join('');
-  const go = sp('go'), bd = sp('badge');
-  $('#svcGrid').innerHTML =
-    `<button class="blk" data-tool="manual"><div class="ico">▶️</div><h3>${esc(t.manualT)}</h3><p>${esc(t.manualD)}</p><span class="go">${esc(go[4])}</span></button>` +
-    `<a class="blk hi" data-out="form" href="${formUrl()}" target="_blank" rel="noopener"><div class="ico">📝</div><h3>${esc(t.c0t)}</h3><p>${esc(s('svc_form'))}</p><span class="go">${esc(go[1])}</span></a>` +
-    `<a class="blk" data-out="book" href="${CFG.BOOK}" target="_blank" rel="noopener"><div class="ico">🗓️</div><h3>${esc(t.bookT)}</h3><p>${esc(t.bookD)}</p><span class="go">${esc(go[2])}</span></a>` +
-    `<a class="blk" data-out="reader" href="app.html${langQ()}#reader" target="_blank" rel="noopener"><span class="badge">${esc(bd[0])}</span><div class="ico">📖</div><h3>${esc(t.rdT)}</h3><p>${esc(t.rdD)} ${esc(s('pw_note'))}</p><span class="go">${esc(go[0])}</span></a>` +
-    refBlkHTML() +
-    `<a class="blk" data-out="video" href="app.html${langQ()}#video" target="_blank" rel="noopener"><span class="badge">${esc(bd[1])}</span><div class="ico">🎬</div><h3>${esc(t.vidGT)}</h3><p>${esc(t.vidGD)}</p><span class="go">${esc(go[0])}</span></a>` +
-    `<button class="blk" data-tool="chat"><div class="ico">🤖</div><h3>${esc(ql[1])}</h3><p>${esc(s('svc_chat'))}</p><span class="go">${esc(go[3])}</span></button>` +
-    `<button class="blk" data-tool="qmap"><div class="ico">🗺️</div><h3>${esc(QMD().t)}</h3><p>${esc(QMD().d)}</p><span class="go">${esc(go[0])}</span></button>` +
-    `<button class="blk" data-tool="kchat"><span class="badge">${esc(KD().gh)}</span><div class="ico">🩺</div><h3>${esc(KD().ct)}</h3><p>${esc(KD().cd)}</p><span class="go">${esc(go[3])}</span></button>` +
-    `<button class="blk" data-tool="kguide"><span class="badge">${esc(KD().gh)}</span><div class="ico">📚</div><h3>${esc(KD().gt)}</h3><p>${esc(KD().gd)}</p><span class="go">${esc(go[0])}</span></button>` +
-    `<button class="blk" data-tool="kmap"><span class="badge">${esc(KD().gh)}</span><div class="ico">🌌</div><h3>${esc(KMD().t)}</h3><p>${esc(KMD().d)}</p><span class="go">${esc(go[0])}</span></button>`;
+  $('#h_blog').textContent = bh; $('#s_blog').textContent = bs; $('#h_info').textContent = s('sec_info');
+  const M = toolsMeta(), go = sp('go'), bd = sp('badge'), HN = HOMENEW[LANG] || HOMENEW.en, H2 = HOMENEW2[LANG] || HOMENEW2.en;
+  const CALB = ({ko:'누구나 무료',en:'Free for all',zh:'免费使用','zh-TW':'免費使用',ja:'無料',vi:'Miễn phí',th:'ฟรี',id:'Gratis',es:'Gratis',ar:'مجاني',mn:'Үнэгүй'})[LANG] || 'Free';
+  // 모바일 앱 홈과 같은 순서: 진료 전 → 진료받고 계신 분 → AI 챗봇 → 지도 → 책 → 처음 오시기 전에 → 병원 이용
+  const blk = (o) => {
+    const attrs = o.tool ? `data-tool="${o.tool}"` : `data-out="${o.out}" href="${o.href}" target="_blank" rel="noopener"`;
+    return `<${o.tool ? 'button' : 'a'} class="blk ${o.cls || ''}" ${attrs}>${o.badge ? `<span class="badge ${o.bcls || ''}">${esc(o.badge)}</span>` : ''}<div class="ico">${o.ico}</div><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p><span class="go">${esc(o.go || go[0])}</span></${o.tool ? 'button' : 'a'}>`;
+  };
+  const sec = (h, sub, cols, html) => `<div class="hsec"><div class="sec-h"><h2>${esc(h)}</h2></div>${sub ? `<p class="sec-s">${esc(sub)}</p>` : ''}<div class="g${cols}">${html}</div></div>`;
+  const K = KD(), KM = KMD(), QM = QMD();
+  $('#homeGrid').innerHTML =
+    sec(sh2, ss, 3,
+      blk({tool:'manual', ico:'▶️', t:t.manualT, d:t.manualD, go:go[4], cls:'man'}) +
+      blk({out:'form', href:formUrl(), ico:'📝', t:t.c0t, d:s('svc_form'), go:go[1], cls:'hi'}) +
+      blk({tool:'cal', ico:'📅', t:M.cal.t, d:M.cal.d, badge:CALB, cls:'cal', bcls:'red'})) +
+    sec(H2.ghCare, '', 1,
+      `<a class="blk" data-out="video" href="app.html${langQ()}#video" target="_blank" rel="noopener"><span class="badge">${esc(bd[1])}</span><div class="ico">🎬</div><h3>${esc(t.vidGT)}</h3><p>${esc(t.vidGD)}</p><span class="go">${esc(go[0])}</span></a>`) +
+    sec(HN.ghBot, '', 2,
+      blk({tool:'chat', ico:'🤖', t:sp('ql')[1], d:s('svc_chat'), go:go[3]}) +
+      blk({tool:'kchat', ico:'🩺', t:K.ct, d:K.cd, go:go[3]})) +
+    sec(HN.ghMap, '', 2,
+      blk({tool:'kmap', ico:'🌌', t:KM.t, d:KM.d, badge:HN.kmB, cls:'map', bcls:'blue'}) +
+      blk({tool:'qmap', ico:'🗺️', t:QM.t, d:QM.d, badge:HN.qmB, cls:'map', bcls:'blue'})) +
+    sec(HN.ghBook, '', 3,
+      `<a class="blk" data-out="reader" href="app.html${langQ()}#reader" target="_blank" rel="noopener"><span class="badge">${esc(bd[0])}</span><div class="ico">📖</div><h3>${esc(t.rdT)}</h3><p>${esc(t.rdD)} ${esc(s('pw_note'))}</p><span class="go">${esc(go[0])}</span></a>` +
+      blk({tool:'kguide', ico:'📚', t:K.gt, d:K.gd}) +
+      blk({out:'buy', href:CFG.BUY, ico:'🛒', t:t.buyBookT, d:t.buyBookD || sp('book')[0], cls:'buy', go:go[2]})) +
+    `<div class="hsec hsec-ref">${refBlkHTML()}</div>` +
+    sec(H2.ghFirst, '', 3, TOOL_ORDER.filter(k => k !== 'cal').map(k => blk({tool:k, ico:M[k].ico, t:M[k].t, d:M[k].d})).join('')) +
+    sec(H2.ghClinic, '', 3,
+      blk({out:'book', href:CFG.BOOK, ico:'🗓️', t:t.bookT, d:t.bookD, go:go[2]}) +
+      blk({out:'review', href:CFG.REVIEW, ico:'✍️', t:t.reviewT, d:t.reviewD || '', go:go[0]}) +
+      `<a class="blk" href="tel:025230111" dir="ltr"><div class="ico">📞</div><h3>02-523-0111</h3><p>${esc(s('hrs_wd'))} 10:00–20:00</p><span class="go">${esc(go[0])}</span></a>`);
+  { const hs = document.querySelectorAll('#homeGrid .hsec'); if (hs[2]) hs[2].id = 'service'; }   // 상단 메뉴 「서비스」 이동 자리
   $('#blogAll').textContent = s('blog_all');
   const b1 = sp('blog1');
   $('#blogbox').innerHTML = `<div class="bb dark" data-href="https://blog.naver.com/ha5857" data-out="blog1" role="link" tabindex="0"><span class="lbl">NAVER BLOG</span><h3>${esc(b1[0])}</h3><p>${esc(b1[1])}</p><a class="btn sm" style="background:#fff;color:var(--green);border-color:#fff" data-out="blog1" href="https://blog.naver.com/ha5857" target="_blank" rel="noopener"><span class="nv">N</span> ${esc(s('blog_visit'))}</a></div><div class="bb" data-href="https://blog.naver.com/jarada_korea" data-out="blog2" role="link" tabindex="0"><span class="lbl">NAVER BLOG</span><h3>jarada_korea</h3><p>${esc(s('blog2_d'))}</p><a class="btn sm" data-out="blog2" href="https://blog.naver.com/jarada_korea" target="_blank" rel="noopener"><span class="nv">N</span> ${esc(s('visit'))}</a></div>`;
