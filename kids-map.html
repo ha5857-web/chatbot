@@ -96,10 +96,19 @@ button.crumb:hover{color:var(--ink)}
 #rb p{margin:14px 0 0;font-size:16px;line-height:1.9;color:#2a3634}
 #rb ul{margin:12px 0 0;padding-inline-start:22px}
 #rb li{margin-top:6px;font-size:16px;line-height:1.8;color:#2a3634}
-#rb .vb{display:inline-flex;align-items:center;gap:7px;margin:12px 0 2px;padding:8px 15px 8px 12px;border:1px solid var(--brand);border-radius:999px;background:#fff;color:var(--brand);font:600 13.5px/1 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rb .vb{display:inline-flex;align-items:center;gap:7px;margin:12px 0 2px;padding:8px 15px 8px 12px;border:1px solid var(--brand);border-radius:999px;background:#fff;color:var(--brand);font-family:inherit;font-size:13.5px;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #rb .vb svg{width:16px;height:16px;flex:none;fill:currentColor}
 #rb .vb.on{background:var(--brand);color:#fff}
 #rb .vb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#rb .vc{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--pm)}
+#rb .vc span{margin-inline-end:2px}
+#rb .vc button{padding:6px 12px;border:1px solid var(--pl);border-radius:999px;background:#fff;color:var(--pm);font-family:inherit;font-size:12.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rb .vc button[aria-pressed="true"]{background:var(--box);border-color:var(--brand);color:var(--brand);font-weight:700}
+#rb .vmsg{margin:6px 0 0;font-size:12.5px;color:var(--brand)}
+#rb .vmsg:empty{display:none}
+.plb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:12px 0 2px;padding:11px 14px;border:0;border-radius:12px;background:#1F6B66;color:#fff;font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plb small{font-weight:500;font-size:12px;opacity:.85}
+.plb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #rb .note{margin-top:30px;padding:12px 14px;border-radius:10px;background:var(--box);font-size:13px;line-height:1.6;color:var(--pm)}
 #rb .tipwrap{background:var(--box);border-radius:10px;padding:14px 16px 18px;margin-top:10px}
 .rf{flex:none;display:flex;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--pl);background:var(--paper)}
@@ -602,10 +611,10 @@ function goBranch(ci,ti,bi){const tp=CH[ci].topics[ti],b=tp.br&&tp.br[bi];if(!b)
 function openQ(ci,ti,ii){const same=lvl===2&&cc===ci&&ct===ti;cur={ci,ti,ii};if(!same)goTopic(ci,ti,true);else renderPanel();rdOn=true;sync();renderRead();setHash(CH[ci].topics[ti].id+"."+ii)}
 function closeRead(){audStop();rdOn=false;sync();renderPanel();if(lvl===2)setHash(CH[cc].topics[ct].id)}
 function back(){if(rdOn)return closeRead();if(lvl===2)return goChapter(cc);if(lvl===1)return goAll()}
-function step(dir){if(!cur)return;let{ci,ti,ii}=cur;ii+=dir;const tps=CH[ci].topics;
+function step(dir){if(!cur)return;const keep=PLMODE!=="off"&&au&&!au.paused&&!au.ended;let{ci,ti,ii}=cur;ii+=dir;const tps=CH[ci].topics;
  if(ii<0){ti--;if(ti<0){ci=(ci-1+CH.length)%CH.length;ti=CH[ci].topics.length-1}ii=CH[ci].topics[ti].items.length-1}
  else if(ii>=tps[ti].items.length){ti++;if(ti>=tps.length){ci=(ci+1)%CH.length;ti=0}ii=0}
- openQ(ci,ti,ii)}
+ openQ(ci,ti,ii);if(keep)playCur()}
 function sync(){dirty=true;lastI=performance.now();
  $("pn").classList.toggle("on",pnOn);$("pn").classList.toggle("mini",pnMini);$("pn").classList.toggle("tall",pnTall&&!pnMini);$("rd").classList.toggle("on",rdOn);
  $("bk").hidden=lvl===0;
@@ -618,11 +627,11 @@ function sync(){dirty=true;lastI=performance.now();
 function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
  const c=CH[cc];let h="";
  if(lvl===1){
-  h+=`<div class="ph"><span class="crumb"><i style="background:${c.col}"></i>${esc(fmt(T.tn,{n:nf(c.topics.length)}))} · ${esc(fmt(T.qn,{n:nf(c.nq)}))}</span><h2>${esc(c.title)}</h2></div>`;
+  h+=`<div class="ph"><span class="crumb"><i style="background:${c.col}"></i>${esc(fmt(T.tn,{n:nf(c.topics.length)}))} · ${esc(fmt(T.qn,{n:nf(c.nq)}))}</span><h2>${esc(c.title)}</h2>${plBtn("chapter",c.nq)}</div>`;
   c.topics.forEach(tp=>{h+=`<button class="tc" data-t="${tp.ti}"><i style="background:${tp.col}"></i><div><b>${esc(tp.title)}</b>${tp.desc?`<span>${esc(tp.desc)}</span>`:""}<em>${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</em></div></button>`});
  }else{
   const tp=c.topics[ct];
-  h+=`<div class="ph"><button class="crumb" data-c="${cc}"><i style="background:${c.col}"></i>${esc(c.title)}</button><h2>${esc(tp.title)}</h2>${tp.desc?`<p>${esc(tp.desc)}</p>`:""}<div class="ct">${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</div></div>`;
+  h+=`<div class="ph"><button class="crumb" data-c="${cc}"><i style="background:${c.col}"></i>${esc(c.title)}</button><h2>${esc(tp.title)}</h2>${tp.desc?`<p>${esc(tp.desc)}</p>`:""}<div class="ct">${esc(fmt(T.qn,{n:nf(tp.items.length)}))}</div>${plBtn("topic",tp.items.length)}</div>`;
   const itm=ii=>{const it=tp.items[ii],on=cur&&cur.ci===cc&&cur.ti===ct&&cur.ii===ii;
    return`<button class="it${on?" on":""}" data-i="${ii}">${it.tip?`<span class="tg">${esc(T.tip)}</span>`:""}${esc(it.q)}</button>`};
   if(tp.cn){
@@ -649,6 +658,7 @@ function renderPanel(){const b=$("pnb");if(lvl===0){b.innerHTML="";return}
  else if(lvl===2&&curC){b.scrollTop=0}
  else if(lvl===2&&curB){const e=b.querySelector(`.gb[data-b="${curB.i}"]`);if(e)b.scrollTop=e.offsetTop-b.offsetTop-6}else b.scrollTop=0}
 $("pnb").addEventListener("click",e=>{if(pnMini&&!wide()){pnMini=false;pnPref="half";sync();return}const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.pl){setPL(t.dataset.pl);openQ(cc,t.dataset.pl==="topic"?ct:0,0);playCur();return}
  if(t.dataset.c!=null)return goChapter(+t.dataset.c);
  if(t.dataset.t!=null)return goTopic(cc,+t.dataset.t);
  if(t.dataset.x!=null){const[a,b,k]=t.dataset.x.split(",");goTopic(+a,+b);if(k!=="")goConcept(+a,+b,+k);return}
@@ -668,15 +678,42 @@ $("zi").onclick=()=>zoomBy(1.45);$("zo").onclick=()=>zoomBy(1/1.45);
 $("bk").onclick=back;
 
 /* ── 음성 듣기 (한국어 전용) ── */
-const AUDIO_BASE="audio/ko/",AUDIO_V="20261209c";let AUD=null,auKey=null;const au=typeof Audio!=="undefined"?new Audio():null;
-const VB_ON="일시정지",VB_OFF="음성으로 듣기";
+const AUDIO_BASE="audio/ko/",AUDIO_V="20261209d";let AUD=null,auKey=null,PLMODE="off";
+try{const m=localStorage.getItem("kmapPL");if(m==="topic"||m==="chapter")PLMODE=m}catch(_){}
+const au=typeof Audio!=="undefined"?new Audio():null;
+const VB_ON="일시정지",VB_OFF="음성으로 듣기",PLN={off:"끔",topic:"이 주제",chapter:"이 장"};
 const VB_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 function vbState(b,on){if(!b)return;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");const t=b.querySelector("span");if(t)t.textContent=on?VB_ON:VB_OFF}
+function setPL(m){PLMODE=m;try{localStorage.setItem("kmapPL",m)}catch(_){}document.querySelectorAll("#rb .vc button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)))}
+function vmsg(t){const e=document.getElementById("vmsg");if(e)e.textContent=t||""}
 function audStop(){if(!au)return;try{au.pause()}catch(_){}auKey=null;vbState(document.getElementById("vb"),false)}
-if(au){au.preload="none";au.onended=()=>{vbState(document.getElementById("vb"),false);auKey=null}}
-function loadAud(){if(L!=="ko"||AUD||!au)return;fetch(AUDIO_BASE+"manifest.json?v="+AUDIO_V).then(r=>r.ok?r.json():null).then(j=>{if(j){AUD=j;if(rdOn&&cur)renderRead()}}).catch(()=>{})}
+function nextIn(scope){if(!cur)return null;const{ci,ti,ii}=cur,tps=CH[ci].topics;
+ if(ii+1<tps[ti].items.length)return{ci,ti,ii:ii+1};
+ if(scope==="chapter"&&ti+1<tps.length)return{ci,ti:ti+1,ii:0};
+ return null}
+function mediaMeta(){try{if(!("mediaSession" in navigator)||!cur||typeof MediaMetadata==="undefined")return;const tp=CH[cur.ci].topics[cur.ti],it=tp.items[cur.ii];
+ navigator.mediaSession.metadata=new MediaMetadata({title:it.q,artist:tp.title,album:"삼성자라다 보호자 안내서"})}catch(_){}}
+function playCur(){if(!au||!AUD||!cur)return;const k=cur.ci+"."+cur.ti+"."+cur.ii;if(!AUD[k])return;
+ au.src=AUDIO_BASE+AUD[k].f+"?v="+AUDIO_V;auKey=k;
+ au.play().then(()=>{vbState(document.getElementById("vb"),true);mediaMeta();vmsg("")}).catch(()=>{auKey=null;vbState(document.getElementById("vb"),false)});
+ try{if(typeof parent!=="undefined"&&parent!==window&&parent.gtag)parent.gtag("event","kmap_audio",{topic:CH[cur.ci].topics[cur.ti].id,i:cur.ii,mode:PLMODE})}catch(_){}}
+function toggleCur(){if(!cur)return;const k=cur.ci+"."+cur.ti+"."+cur.ii;
+ if(auKey===k&&!au.paused){au.pause();vbState(document.getElementById("vb"),false);return}
+ if(auKey===k&&au.paused&&!au.ended){au.play().catch(()=>{});return}
+ playCur()}
+function skipAudio(dir){if(!cur)return;step(dir);if(au.paused)playCur()}
+if(au){au.preload="none";
+ au.onended=()=>{vbState(document.getElementById("vb"),false);auKey=null;
+  if(PLMODE!=="off"){const n=nextIn(PLMODE);if(n){openQ(n.ci,n.ti,n.ii);playCur()}else vmsg(PLMODE==="topic"?"이 주제의 마지막 질문까지 들었어요.":"이 장의 마지막 질문까지 들었어요.")}};
+ au.onpause=()=>{if(!au.ended)vbState(document.getElementById("vb"),false)};
+ au.onplay=()=>vbState(document.getElementById("vb"),true);
+ try{if("mediaSession" in navigator){const ms=navigator.mediaSession;
+  ms.setActionHandler("play",()=>{au.play().catch(()=>{})});ms.setActionHandler("pause",()=>{au.pause()});
+  ms.setActionHandler("nexttrack",()=>skipAudio(1));ms.setActionHandler("previoustrack",()=>skipAudio(-1))}}catch(_){}}
+function plBtn(scope,n){return(L==="ko"&&AUD)?`<button class="plb" type="button" data-pl="${scope}">▶ ${scope==="topic"?"이 주제":"이 장"} 이어 듣기<small>질문 ${nf(n)}개</small></button>`:""}
+function loadAud(){if(L!=="ko"||AUD||!au)return;fetch(AUDIO_BASE+"manifest.json?v="+AUDIO_V).then(r=>r.ok?r.json():null).then(j=>{if(j){AUD=j;if(lvl>0)renderPanel();if(rdOn&&cur)renderRead()}}).catch(()=>{})}
 /* ── 읽기 ── */
-function renderRead(){const{ci,ti,ii}=cur,c=CH[ci],tp=c.topics[ti],it=tp.items[ii];audStop();const vk=ci+"."+ti+"."+ii,vb0=(L==="ko"&&AUD&&AUD[vk])?`<button id="vb" class="vb" type="button" aria-pressed="false">${VB_SVG}<span>${VB_OFF}</span></button>`:"";
+function renderRead(){const{ci,ti,ii}=cur,c=CH[ci],tp=c.topics[ti],it=tp.items[ii];audStop();const vk=ci+"."+ti+"."+ii,vb0=(L==="ko"&&AUD&&AUD[vk])?`<button id="vb" class="vb" type="button" aria-pressed="false">${VB_SVG}<span>${VB_OFF}</span></button><div class="vc" role="group" aria-label="이어 듣기"><span>이어 듣기</span>${["off","topic","chapter"].map(m=>`<button type="button" data-m="${m}" aria-pressed="${PLMODE===m}">${PLN[m]}</button>`).join("")}</div><div id="vmsg" class="vmsg" role="status" aria-live="polite"></div>`:"";
  $("rc").innerHTML=`<i style="background:${c.col}"></i><span>${esc(c.title)} › ${esc(tp.title)}</span>`;
  $("rn").textContent=`${nf(ii+1)} / ${nf(tp.items.length)}`;
  let h="";if(it.sec)h+=`<div class="sec">${esc(it.sec)}</div>`;
@@ -686,7 +723,7 @@ function renderRead(){const{ci,ti,ii}=cur,c=CH[ci],tp=c.topics[ti],it=tp.items[i
  else h+=`<h2 id="rq">${esc(it.q)}</h2>${vb0}${body}`;
  h+=`<p class="note">${esc(T.note)}</p>`;
  const rb=$("rb");rb.innerHTML=h;rb.scrollTop=0;rb.setAttribute("dir",RTL?"rtl":"ltr");
- {const vb=document.getElementById("vb");if(vb)vb.onclick=()=>{if(auKey===vk&&!au.paused){au.pause();vbState(vb,false);return}if(auKey!==vk){au.src=AUDIO_BASE+AUD[vk].f+"?v="+AUDIO_V;auKey=vk}au.play().then(()=>vbState(vb,true)).catch(()=>{});try{if(typeof parent!=="undefined"&&parent!==window&&parent.gtag)parent.gtag("event","kmap_audio",{topic:tp.id,i:ii})}catch(_){}}}
+ {const vb=document.getElementById("vb");if(vb){vb.onclick=toggleCur;rb.querySelectorAll(".vc button").forEach(x=>x.onclick=()=>{setPL(x.dataset.m);if(x.dataset.m!=="off"&&au.paused)playCur()})}}
  try{if(typeof parent!=="undefined"&&parent!==window&&parent.gtag)parent.gtag("event","kmap_read",{topic:tp.id,i:ii,lang:L})}catch(_){}}
 $("rx").onclick=closeRead;$("rp").onclick=()=>step(-1);$("rnx").onclick=()=>step(1);
 
