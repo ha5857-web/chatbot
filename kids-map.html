@@ -668,7 +668,7 @@ $("zi").onclick=()=>zoomBy(1.45);$("zo").onclick=()=>zoomBy(1/1.45);
 $("bk").onclick=back;
 
 /* ── 음성 듣기 (한국어 전용) ── */
-const AUDIO_BASE="audio/ko/",AUDIO_V="20261209";let AUD=null,auKey=null;const au=typeof Audio!=="undefined"?new Audio():null;
+const AUDIO_BASE="audio/ko/",AUDIO_V="20261209b";let AUD=null,auKey=null;const au=typeof Audio!=="undefined"?new Audio():null;
 const VB_ON="일시정지",VB_OFF="음성으로 듣기";
 const VB_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 function vbState(b,on){if(!b)return;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");const t=b.querySelector("span");if(t)t.textContent=on?VB_ON:VB_OFF}
