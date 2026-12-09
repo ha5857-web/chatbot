@@ -96,6 +96,10 @@ button.crumb:hover{color:var(--ink)}
 #rb p{margin:14px 0 0;font-size:16px;line-height:1.9;color:#2a3634}
 #rb ul{margin:12px 0 0;padding-inline-start:22px}
 #rb li{margin-top:6px;font-size:16px;line-height:1.8;color:#2a3634}
+#rb .vb{display:inline-flex;align-items:center;gap:7px;margin:12px 0 2px;padding:8px 15px 8px 12px;border:1px solid var(--brand);border-radius:999px;background:#fff;color:var(--brand);font:600 13.5px/1 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rb .vb svg{width:16px;height:16px;flex:none;fill:currentColor}
+#rb .vb.on{background:var(--brand);color:#fff}
+#rb .vb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 #rb .note{margin-top:30px;padding:12px 14px;border-radius:10px;background:var(--box);font-size:13px;line-height:1.6;color:var(--pm)}
 #rb .tipwrap{background:var(--box);border-radius:10px;padding:14px 16px 18px;margin-top:10px}
 .rf{flex:none;display:flex;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--pl);background:var(--paper)}
@@ -596,7 +600,7 @@ function goConcept(ci,ti,ki){const tp=CH[ci].topics[ti],k=tp.cn&&tp.cn[ki];if(!k
 function goBranch(ci,ti,bi){const tp=CH[ci].topics[ti],b=tp.br&&tp.br[bi];if(!b)return;
  if(!(lvl===2&&cc===ci&&ct===ti))goTopic(ci,ti);curB=b;rdOn=false;sync();aim(b.lp);cam.zoomG=fit(Math.max(b.ext,tp.lr*.2)*.95,.44);renderPanel()}
 function openQ(ci,ti,ii){const same=lvl===2&&cc===ci&&ct===ti;cur={ci,ti,ii};if(!same)goTopic(ci,ti,true);else renderPanel();rdOn=true;sync();renderRead();setHash(CH[ci].topics[ti].id+"."+ii)}
-function closeRead(){rdOn=false;sync();renderPanel();if(lvl===2)setHash(CH[cc].topics[ct].id)}
+function closeRead(){audStop();rdOn=false;sync();renderPanel();if(lvl===2)setHash(CH[cc].topics[ct].id)}
 function back(){if(rdOn)return closeRead();if(lvl===2)return goChapter(cc);if(lvl===1)return goAll()}
 function step(dir){if(!cur)return;let{ci,ti,ii}=cur;ii+=dir;const tps=CH[ci].topics;
  if(ii<0){ti--;if(ti<0){ci=(ci-1+CH.length)%CH.length;ti=CH[ci].topics.length-1}ii=CH[ci].topics[ti].items.length-1}
@@ -663,17 +667,26 @@ $("pnb").addEventListener("click",e=>{if(pnMini&&!wide()){pnMini=false;pnPref="h
 $("zi").onclick=()=>zoomBy(1.45);$("zo").onclick=()=>zoomBy(1/1.45);
 $("bk").onclick=back;
 
+/* ── 음성 듣기 (한국어 전용) ── */
+const AUDIO_BASE="audio/ko/",AUDIO_V="20261209";let AUD=null,auKey=null;const au=typeof Audio!=="undefined"?new Audio():null;
+const VB_ON="일시정지",VB_OFF="음성으로 듣기";
+const VB_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function vbState(b,on){if(!b)return;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");const t=b.querySelector("span");if(t)t.textContent=on?VB_ON:VB_OFF}
+function audStop(){if(!au)return;try{au.pause()}catch(_){}auKey=null;vbState(document.getElementById("vb"),false)}
+if(au){au.preload="none";au.onended=()=>{vbState(document.getElementById("vb"),false);auKey=null}}
+function loadAud(){if(L!=="ko"||AUD||!au)return;fetch(AUDIO_BASE+"manifest.json?v="+AUDIO_V).then(r=>r.ok?r.json():null).then(j=>{if(j){AUD=j;if(rdOn&&cur)renderRead()}}).catch(()=>{})}
 /* ── 읽기 ── */
-function renderRead(){const{ci,ti,ii}=cur,c=CH[ci],tp=c.topics[ti],it=tp.items[ii];
+function renderRead(){const{ci,ti,ii}=cur,c=CH[ci],tp=c.topics[ti],it=tp.items[ii];audStop();const vk=ci+"."+ti+"."+ii,vb0=(L==="ko"&&AUD&&AUD[vk])?`<button id="vb" class="vb" type="button" aria-pressed="false">${VB_SVG}<span>${VB_OFF}</span></button>`:"";
  $("rc").innerHTML=`<i style="background:${c.col}"></i><span>${esc(c.title)} › ${esc(tp.title)}</span>`;
  $("rn").textContent=`${nf(ii+1)} / ${nf(tp.items.length)}`;
  let h="";if(it.sec)h+=`<div class="sec">${esc(it.sec)}</div>`;
  let body="";if(it.lead)body+=`<p class="lead">${esc(it.lead)}</p>`;
  (it.blocks||[]).forEach(b=>{if(b.t==="ul")body+="<ul>"+(b.x||[]).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";else body+=`<p>${esc(b.x)}</p>`});
- if(it.tip)h+=`<span class="tipb">${esc(T.tip)}</span><h2 id="rq">${esc(it.q)}</h2><div class="tipwrap">${body}</div>`;
- else h+=`<h2 id="rq">${esc(it.q)}</h2>${body}`;
+ if(it.tip)h+=`<span class="tipb">${esc(T.tip)}</span><h2 id="rq">${esc(it.q)}</h2>${vb0}<div class="tipwrap">${body}</div>`;
+ else h+=`<h2 id="rq">${esc(it.q)}</h2>${vb0}${body}`;
  h+=`<p class="note">${esc(T.note)}</p>`;
  const rb=$("rb");rb.innerHTML=h;rb.scrollTop=0;rb.setAttribute("dir",RTL?"rtl":"ltr");
+ {const vb=document.getElementById("vb");if(vb)vb.onclick=()=>{if(auKey===vk&&!au.paused){au.pause();vbState(vb,false);return}if(auKey!==vk){au.src=AUDIO_BASE+AUD[vk].f+"?v="+AUDIO_V;auKey=vk}au.play().then(()=>vbState(vb,true)).catch(()=>{});try{if(typeof parent!=="undefined"&&parent!==window&&parent.gtag)parent.gtag("event","kmap_audio",{topic:tp.id,i:ii})}catch(_){}}}
  try{if(typeof parent!=="undefined"&&parent!==window&&parent.gtag)parent.gtag("event","kmap_read",{topic:tp.id,i:ii,lang:L})}catch(_){}}
 $("rx").onclick=closeRead;$("rp").onclick=()=>step(-1);$("rnx").onclick=()=>step(1);
 
@@ -699,7 +712,7 @@ function chips(){const w=$("chips");let h=`<button class="chip" data-c="-1" aria
  w.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.c;i<0?goAll():goChapter(i)})}
 function fromHash(){const h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;const[id,ix]=h.split(".");
  for(const c of CH){if(c.id===id)return goChapter(c.ci);for(const tp of c.topics)if(tp.id===id){if(ix!=null&&tp.items[+ix])return openQ(c.ci,tp.ti,+ix);return goTopic(c.ci,tp.ti)}}}
-function start(){const ld=$("ld");ld.innerHTML=`<div><div class="spin"></div><div>${esc(T.load)}</div></div>`;
+function start(){loadAud();const ld=$("ld");ld.innerHTML=`<div><div class="spin"></div><div>${esc(T.load)}</div></div>`;
  fetch("kmap/"+L+".json?v="+DATA_V,{cache:"force-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   build(d);crossLinks();$("st").textContent=fmt(T.sub,{c:nf(CH.length),p:nf(NT),q:nf(NQ)});chips();resize();ready=true;ld.remove();sync();fromHash();
  }).catch(()=>{ld.innerHTML=`<div><div>${esc(T.err)}</div><button id="rt">${esc(T.retry)}</button></div>`;$("rt").onclick=start})}
