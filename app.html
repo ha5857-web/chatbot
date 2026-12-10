@@ -2278,7 +2278,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 챗봇 전체화면 오버레이 ═══ -->
   <div class="chat-ov ifr" id="chatOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeChatbot()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeChatbot()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="chatFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank"
       title="자라다 챗봇"></iframe>
@@ -2345,7 +2345,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 성장 달력 전체화면 오버레이 ═══ -->
   <div class="chat-ov ifr" id="calOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeCalendar()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeCalendar()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="calFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank"
       title="삼성자라다 성장 달력"></iframe>
@@ -2354,7 +2354,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 진료 전 영상(초진 기록지 작성자 전용) 전체화면 오버레이 ═══ -->
   <div class="chat-ov" id="vgOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeVideoGuideOv()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeVideoGuideOv()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <div id="vgPlayer" style="display:none;"><video id="vgVideo" controls playsinline preload="metadata" controlslist="nodownload"></video><div id="vgNow"></div></div>
     <div id="vgList" style="display:none;"></div>
@@ -2366,7 +2366,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <div class="chat-ov ifr" id="vidOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-finish" id="vidFinishBtn" style="display:none" onclick="finishIntakeForm()">✓</button>
-      <button class="chat-ov-x" onclick="closeVideoGuide()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeVideoGuide()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="vidFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank"
       title="초진 기록지"></iframe>
@@ -2376,7 +2376,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <div class="chat-ov" id="manOv">
     <div class="chat-ov-bar">
       <div class="man-t" id="manOvT"></div>
-      <button class="chat-ov-x" onclick="closeManual()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeManual()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <div id="manBody"></div>
   </div>
@@ -2384,7 +2384,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 외국어: 초진 기록지 작성 후 짧은 체크리스트 → 언어별 영상 매칭 ═══ -->
   <div class="chat-ov" id="ivOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeIntakeChecklist()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeIntakeChecklist()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <div id="ivBody"></div>
   </div>
@@ -3316,7 +3316,7 @@ function applyKids(){ applyHome();
   <!-- ═══ 자라다 질문 지도 전체화면 오버레이 (영상은 remote_jarada/qmap 에 있음) ═══ -->
   <div class="chat-ov ifr" id="qmapOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeQmap()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeQmap()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="qmapFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank" title="자라다 질문 지도" allow="fullscreen" allowfullscreen></iframe>
   </div>
