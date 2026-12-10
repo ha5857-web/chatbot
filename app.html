@@ -415,6 +415,7 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
 .rv-btns a,.rv-btns button{border:none;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
 .rv-go{background:#fff;color:#0E7C86}.rv-done{background:rgba(255,255,255,.22);color:#fff}.rv-later{background:transparent;color:rgba(255,255,255,.85);font-weight:500!important}
 .chat-ov-x:active{background:rgba(255,255,255,.3)}
+.chat-ov-x.home{width:auto;min-width:34px;padding:0 14px;font-size:14px;font-weight:700;background:rgba(255,255,255,.24);white-space:nowrap}
 /* iOS 사파리는 iframe 안쪽 스크롤을 제대로 처리하지 못하는 오래된 버그가 있어,
    iframe을 스크롤 가능한 래퍼로 감싸고 iframe 자체는 내용 전체 높이를 갖게 한다. */
 .chat-ov-frame{display:block;width:100%;border:none;background:#fff}
@@ -2286,7 +2287,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 일반 소아과 챗봇·안내서 전체화면 오버레이 ═══ -->
   <div class="chat-ov ifr" id="kidsOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeKids()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeKids()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="kidsFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank" title="소아과 상식"></iframe>
   </div>
@@ -2294,7 +2295,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 보호자 안내서(다국어 리더) 전체화면 오버레이 ═══ -->
   <div class="chat-ov ifr" id="readerOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x" onclick="closeReader()" aria-label="닫기">✕</button>
+      <button class="chat-ov-x home" onclick="closeReader()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <div id="readerHost" class="reader-host" aria-label="자라다 보호자 안내서"></div>
     <div id="rvBanner" class="rv-banner" role="status" style="display:none">
@@ -3297,7 +3298,9 @@ function toKids(w){
   try { if (typeof gtag === 'function') gtag('event', 'kids_open', {what: w, lang: LANG}); } catch(e) {}
 }
 function closeKids(){ document.getElementById('kidsOv').classList.remove('on'); syncScrollLock(); }
-function applyKids(){
+var HOME_T = {ko:'홈',en:'Home',zh:'首页','zh-TW':'首頁',ja:'ホーム',vi:'Trang chủ',th:'หน้าแรก',id:'Beranda',es:'Inicio',ar:'الرئيسية',mn:'Нүүр'};
+function applyHome(){ var t = '🏠 ' + (HOME_T[LANG] || HOME_T.en); document.querySelectorAll('.chat-ov-x.home .hm-t').forEach(function(e){ e.textContent = t; }); document.querySelectorAll('.chat-ov-x.home').forEach(function(b){ b.setAttribute('aria-label', HOME_T[LANG] || HOME_T.en); }); }
+function applyKids(){ applyHome();
   var k = KIDS[LANG] || KIDS.ko, set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
   set('ghKids', k.gh); set('kcT', k.ct); set('kcD', k.cd); set('kgT', k.gt); set('kgD', k.gd); set('kmT', k.mt); set('kmD', k.md);
 }
