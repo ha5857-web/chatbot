@@ -32,10 +32,12 @@ a.yt{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--green);fon
 <script>
 /* 영상 목록 — 새 영상은 여기에 한 줄만 추가하면 돼요. start/end 는 초 단위(생략하면 처음부터 끝까지) */
 var VIDEOS = [
+  { id:'UTVpPWGGvUQ', tag:'방송 출연', title:'유 퀴즈 온 더 블럭 — 자기님 이야기', desc:'해당 장면(10:28~10:35)만 재생돼요', start:628, end:635, cut:true },
+  { id:'-5avHrlnMBk', tag:'영상', title:'국민건강보험 — 츄가 추천하는 금연치료 지금!' },
   { id:'G3jH_FjOE_c', tag:'방송 출연 · 2026.04.03', title:'건강365 닥터인사이트 81회 — 소아 성장' },
   { id:'-nE7tsWSqis', tag:'방송 출연 · 2026.03.18', title:'건강365 닥터인사이트 73회 — 소아 비만' },
-  { id:'UTVpPWGGvUQ', tag:'방송 출연', title:'유 퀴즈 온 더 블럭 — 자기님 이야기', desc:'해당 장면(10:28~10:35)만 재생돼요', start:628, end:635, cut:true },
-  { id:'-5avHrlnMBk', tag:'영상', title:'국민건강보험 — 츄가 추천하는 금연치료 지금!' }
+  { id:'iIjk7CqUeAQ', tag:'방송 출연', title:'[데일리건강] 우리아이 성인기 건강에 악영향을 미치는 소아비만 치료법' },
+  { id:'nitq_UXn9Mk', tag:'방송 출연', title:'[데일리건강] 키 성장과 아이의 정서 발달에도 영향을 미치는 성조숙증과 성장관리' }
 ];
 function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function ytUrl(v){ return 'https://www.youtube.com/watch?v=' + v.id + (v.start ? '&t=' + v.start + 's' : ''); }
