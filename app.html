@@ -6,7 +6,7 @@
 /* ═══ 겹화면이 열려 있을 때만 뒤 화면 스크롤을 잠근다.
    예전에는 열 때 잠그고 닫을 때 푸는 식이라, 다른 길로 닫히면 잠금이 남아 아이폰에서 홈 화면이 안 움직였다.
    이제는 열린 겹화면이 하나라도 있는지 매번 보고 정한다. ═══ */
-var JRD_OVS = ['chatOv','kidsOv','readerOv','readerGateOv','calGateOv','calOv','vgOv','vidOv','manOv','ivOv','qmapOv'];
+var JRD_OVS = ['chatOv','kidsOv','readerOv','readerGateOv','calGateOv','calOv','vgOv','vidOv','manOv','ivOv','qmapOv','mediaOv'];
 function syncScrollLock(){
   var open = false;
   for (var i = 0; i < JRD_OVS.length; i++){ var e = document.getElementById(JRD_OVS[i]); if (e && e.classList.contains('on')) { open = true; break; } }
@@ -615,6 +615,16 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
         <div class="card-b">
           <div class="card-t" id="qmT">자라다 성장 3D 지도</div>
           <div class="card-d" id="qmD">키·사춘기·성장호르몬·비만, 부모님이 자주 묻는 45가지 질문을 원장님 영상으로 확인하세요</div>
+        </div>
+        <div class="card-ar">›</div>
+      </button>
+
+      <button class="card card-map" onclick="toMedia()">
+        <span class="map-badge" id="mdB">방송·유튜브</span>
+        <div class="card-ico">🎬</div>
+        <div class="card-b">
+          <div class="card-t" id="mdT">영상·방송 출연</div>
+          <div class="card-d" id="mdD">원장님이 출연한 방송과 주요 영상을 바로 볼 수 있어요</div>
         </div>
         <div class="card-ar">›</div>
       </button>
@@ -3313,6 +3323,13 @@ function applyKids(){ applyHome();
   if (h === 'kidsmap') setTimeout(function(){ toKids('map'); }, 450);
 })();
 </script>
+  <!-- ═══ 영상·방송 출연 전체화면 오버레이 (media.html) ═══ -->
+  <div class="chat-ov ifr" id="mediaOv">
+    <div class="chat-ov-bar">
+      <button class="chat-ov-x" onclick="closeMedia()" aria-label="닫기">✕</button>
+    </div>
+    <iframe id="mediaFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank" title="영상·방송 출연" allow="fullscreen; autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
   <!-- ═══ 자라다 질문 지도 전체화면 오버레이 (영상은 remote_jarada/qmap 에 있음) ═══ -->
   <div class="chat-ov ifr" id="qmapOv">
     <div class="chat-ov-bar">
@@ -3331,6 +3348,22 @@ function toQmap(){
   syncScrollLock();
   try { if (typeof gtag === 'function') gtag('event', 'qmap_open', {lang: LANG}); } catch(e) {}
 }
+var MEDIA_TX = {ko:{t:'영상·방송 출연',d:'원장님이 출연한 방송과 주요 영상을 바로 볼 수 있어요',b:'방송·유튜브'},en:{t:'Videos & TV appearances',d:'Watch Dr. Ha\'s TV appearances and key videos (in Korean)',b:'TV · YouTube'}};
+function toMedia(){
+  var fr = document.getElementById('mediaFrame');
+  if (fr.getAttribute('data-u') !== 'media.html') { fr.src = 'media.html'; fr.setAttribute('data-u', 'media.html'); }
+  document.getElementById('mediaOv').classList.add('on'); syncScrollLock();
+  try { if (typeof gtag === 'function') gtag('event', 'media_open', {lang: LANG}); } catch(e) {}
+}
+function closeMedia(){
+  document.getElementById('mediaOv').classList.remove('on'); syncScrollLock();
+  var fr = document.getElementById('mediaFrame'); fr.src = 'about:blank'; fr.removeAttribute('data-u');   /* 재생 중인 영상을 멈추려고 페이지를 비웁니다 */
+}
+function applyMedia(){
+  var m = MEDIA_TX[LANG] || (LANG === 'ko' ? MEDIA_TX.ko : MEDIA_TX.en), set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+  set('mdT', m.t); set('mdD', m.d); set('mdB', m.b);
+}
+(function(){ var _at2 = applyText; applyText = function(){ _at2.apply(this, arguments); applyMedia(); }; applyMedia(); if ((location.hash || '') === '#media') setTimeout(toMedia, 450); })();
 function closeQmap(){
   document.getElementById('qmapOv').classList.remove('on'); syncScrollLock();
   /* 다른 사이트(github.io) 페이지라 영상을 직접 멈출 수 없어 페이지를 다시 불러 재생을 끝냅니다 */
