@@ -329,7 +329,7 @@ function renderShell(){
       blk({tool:'kguide', ico:'📚', t:K.gt, d:K.gd}) +
       blk({out:'buy', href:CFG.BUY, ico:'🛒', t:t.buyBookT, d:t.buyBookD || sp('book')[0], cls:'buy', go:go[2]})) +
     `<div class="hsec hsec-ref">${refBlkHTML()}</div>` +
-    sec(H2.ghFirst, '', 3, TOOL_ORDER.filter(k => k !== 'cal').map(k => blk({tool:k, ico:M[k].ico, t:M[k].t, d:M[k].d})).join('')) +
+    sec(H2.ghFirst, '', 3, TOOL_ORDER.filter(k => k !== 'cal').map(k => blk({tool:k, ico:M[k].ico, t:M[k].t, d:M[k].d})).join('') + blk({tool:'media', ico:'🎬', t:MEDIA_PC().t, d:MEDIA_PC().d, cls:'map'})) +
     sec(H2.ghClinic, '', 3,
       blk({out:'book', href:CFG.BOOK, ico:'🗓️', t:t.bookT, d:t.bookD, go:go[2]}) +
       blk({out:'review', href:CFG.REVIEW, ico:'✍️', t:t.reviewT, d:t.reviewD || '', go:go[0]}) +
@@ -411,12 +411,12 @@ document.addEventListener('click', e => {
   const box = b.closest('.mv'); if (box) mvPlay(box, b.dataset.mv);
 });
 function rManual(){ mvRender(mBody, LANG); }
-function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,kmap:rKmap,qmap:rQmap,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
-function setModalHead(id){ if (id === 'search') { $('#mIco').textContent = '🔍'; $('#mTitle').textContent = s('s_title'); return; } const m = toolsMeta()[id]; $('#mIco').textContent = m.ico; $('#mTitle').textContent = m.t; }
+function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,kmap:rKmap,qmap:rQmap,media:rMedia,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
+function setModalHead(id){ if (id === 'media') { $('#mIco').textContent = '🎬'; $('#mTitle').textContent = MEDIA_PC().t; return; } if (id === 'search') { $('#mIco').textContent = '🔍'; $('#mTitle').textContent = s('s_title'); return; } const m = toolsMeta()[id]; $('#mIco').textContent = m.ico; $('#mTitle').textContent = m.t; }
 function openTool(id, preset){
   if (!TOOLS_R(id)) return; cur = id; if (preset && id === 'cost') Object.assign(S.cost, preset);
   setModalHead(id); modal.classList.add('on'); document.body.style.overflow = 'hidden';
-  mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide' || id === 'kmap' || id === 'qmap'); modal.classList.toggle('full', id === 'kguide' || id === 'kmap' || id === 'qmap'); mBody.scrollTop = 0; TOOLS_R(id)();
+  mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide' || id === 'kmap' || id === 'qmap' || id === 'media'); modal.classList.toggle('full', id === 'kguide' || id === 'kmap' || id === 'qmap' || id === 'media'); mBody.scrollTop = 0; TOOLS_R(id)();
   if (id !== 'search') history.replaceState(null, '', '#t=' + id); track('pc_tool_open', {tool:id});
 }
 function closeTool(){ modal.classList.remove('on', 'full'); document.body.style.overflow = ''; cur = null; history.replaceState(null, '', location.pathname + location.search); mBody.innerHTML = ''; }
@@ -579,6 +579,9 @@ function kidsFrame(file, w, title){ mBody.innerHTML = `<div style="height:100%;d
 function rKchat(){ kidsFrame('kids-chatbot.html', 'min(560px,100%)', KD().ct); }
 function rKguide(){ kidsFrame('kids-guide.html', '100%', KD().gt); }
 function rKmap(){ mBody.innerHTML = `<div style="height:100%;display:flex;background:#07140f"><iframe class="frame" style="width:100%" src="kids-map.html${langQ()}&v=${KMAP_V}" title="${esc(KMD().t)}"></iframe></div>`; }
+var MEDIA_PCT = {ko:{t:'영상·방송 출연',d:'원장님이 출연한 방송과 주요 영상을 바로 볼 수 있어요'},en:{t:'Videos & TV appearances',d:'Watch Dr. Ha\'s TV appearances and key videos'}};
+function MEDIA_PC(){ return MEDIA_PCT[LANG] || (LANG === 'ko' ? MEDIA_PCT.ko : MEDIA_PCT.en); }
+function rMedia(){ mBody.innerHTML = `<div style="height:100%;display:flex;background:#fffaf0"><iframe class="frame" style="width:100%" src="media.html" title="${esc(MEDIA_PC().t)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen></iframe></div>`; }
 function rQmap(){ mBody.innerHTML = `<div style="height:100%;display:flex;background:#07140f"><iframe class="frame" style="width:100%" src="${QMAP_URL}" title="${esc(QMD().t)}" allow="fullscreen" allowfullscreen></iframe></div>`; }
 
 /* ═══ 사이트 검색 ═══ */
