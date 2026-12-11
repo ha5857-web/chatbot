@@ -2298,7 +2298,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 일반 소아과 챗봇·안내서 전체화면 오버레이 ═══ -->
   <div class="chat-ov ifr" id="kidsOv">
     <div class="chat-ov-bar">
-      <button class="chat-ov-x home" id="kmSw" onclick="swToQmap()" style="display:none;margin-right:8px">🗺️ 질문 지도</button>
+      <button class="chat-ov-x home" id="kmSw" onclick="swToQmap()" style="display:none;margin-right:8px">🗺️ 성장 질문 지도</button>
       <button class="chat-ov-x home" onclick="closeKids()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="kidsFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank" title="소아과 상식"></iframe>
@@ -3306,7 +3306,7 @@ function toKids(w){
   var fr = document.getElementById('kidsFrame');
   if (fr.getAttribute('data-u') !== url) { fr.src = url; fr.setAttribute('data-u', url); }
   document.getElementById('kidsOv').classList.add('on');
-  var _ks = document.getElementById('kmSw'); if (_ks) { _ks.style.display = (w === 'map') ? '' : 'none'; _ks.textContent = (LANG === 'ko') ? '🗺️ 질문 지도' : '🗺️ Q&A map'; }
+  var _ks = document.getElementById('kmSw'); if (_ks) { _ks.style.display = (w === 'map') ? '' : 'none'; _ks.textContent = (LANG === 'ko') ? '🗺️ 성장 질문 지도' : '🗺️ Growth Q&A map'; }
   syncScrollLock();
   try { if (typeof gtag === 'function') gtag('event', 'kids_open', {what: w, lang: LANG}); } catch(e) {}
 }
