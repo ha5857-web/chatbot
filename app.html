@@ -2298,6 +2298,7 @@ setTimeout(()=>{ try{ applyText(); }catch(e){} refInit(); }, 700);
   <!-- ═══ 일반 소아과 챗봇·안내서 전체화면 오버레이 ═══ -->
   <div class="chat-ov ifr" id="kidsOv">
     <div class="chat-ov-bar">
+      <button class="chat-ov-x home" id="kcSw" onclick="swToCal('k')" style="display:none;margin-right:8px">📅 성장 달력</button>
       <button class="chat-ov-x home" id="kmSw" onclick="swToQmap()" style="display:none;margin-right:8px">🗺️ 성장 질문 지도</button>
       <button class="chat-ov-x home" onclick="closeKids()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
@@ -3306,7 +3307,7 @@ function toKids(w){
   var fr = document.getElementById('kidsFrame');
   if (fr.getAttribute('data-u') !== url) { fr.src = url; fr.setAttribute('data-u', url); }
   document.getElementById('kidsOv').classList.add('on');
-  var _ks = document.getElementById('kmSw'); if (_ks) { _ks.style.display = (w === 'map') ? '' : 'none'; _ks.textContent = (LANG === 'ko') ? '🗺️ 성장 질문 지도' : '🗺️ Growth Q&A map'; }
+  var _ks = document.getElementById('kmSw'); if (_ks) { _ks.style.display = (w === 'map') ? '' : 'none'; var _kc = document.getElementById('kcSw'); if (_kc) { _kc.style.display = (w === 'map') ? '' : 'none'; _kc.textContent = (LANG === 'ko') ? '📅 성장 달력' : '📅 Growth calendar'; } _ks.textContent = (LANG === 'ko') ? '🗺️ 성장 질문 지도' : '🗺️ Growth Q&A map'; }
   syncScrollLock();
   try { if (typeof gtag === 'function') gtag('event', 'kids_open', {what: w, lang: LANG}); } catch(e) {}
 }
@@ -3336,6 +3337,7 @@ function applyKids(){ applyHome();
   <!-- ═══ 자라다 질문 지도 전체화면 오버레이 (영상은 remote_jarada/qmap 에 있음) ═══ -->
   <div class="chat-ov ifr" id="qmapOv">
     <div class="chat-ov-bar">
+      <button class="chat-ov-x home" id="qcSw" onclick="swToCal('q')" style="margin-right:8px">📅 성장 달력</button>
       <button class="chat-ov-x home" id="qmSw" onclick="swToKmap()" style="margin-right:8px">📖 상식 지도</button>
       <button class="chat-ov-x home" onclick="closeQmap()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
@@ -3345,9 +3347,11 @@ function applyKids(){ applyHome();
 /* ═══ 자라다 질문 지도 (45개 질문 · 원장님 설명 영상) ═══ */
 const QMAP_URL = "https://ha5857-web.github.io/remote_jarada/qmap/";
 const QMAP_TX = {"ko": {"t": "자라다 성장 3D 지도", "d": "키·사춘기·성장호르몬·비만, 부모님이 자주 묻는 45가지 질문을 원장님 영상으로 확인하세요"}, "en": {"t": "Jarada Growth 3D Map", "d": "45 questions parents often ask about height, puberty, growth hormone and obesity, answered by Dr. Ha on video (in Korean)"}, "zh": {"t": "佳拉达成长 3D 地图", "d": "身高、青春期、生长激素、肥胖——家长常问的45个问题，由院长用视频解答（韩语）"}, "zh-TW": {"t": "佳拉達成長 3D 地圖", "d": "身高、青春期、生長激素、肥胖——家長常問的45個問題，由院長用影片解答（韓語）"}, "ja": {"t": "ジャラダ成長 3Dマップ", "d": "身長・思春期・成長ホルモン・肥満について、保護者がよく尋ねる45の質問に院長が動画でお答えします（韓国語）"}, "vi": {"t": "Bản đồ 3D tăng trưởng Jarada", "d": "45 câu hỏi phụ huynh hay hỏi về chiều cao, dậy thì, hormone tăng trưởng và béo phì, được bác sĩ giải đáp bằng video (tiếng Hàn)"}, "th": {"t": "แผนที่ 3 มิติการเติบโตจาราดา", "d": "45 คำถามที่ผู้ปกครองถามบ่อยเรื่องส่วนสูง วัยแรกรุ่น ฮอร์โมนการเจริญเติบโต และโรคอ้วน คุณหมอตอบด้วยวิดีโอ (ภาษาเกาหลี)"}, "id": {"t": "Peta 3D Pertumbuhan Jarada", "d": "45 pertanyaan yang sering diajukan orang tua tentang tinggi badan, pubertas, hormon pertumbuhan, dan obesitas, dijawab dokter lewat video (bahasa Korea)"}, "es": {"t": "Mapa 3D de crecimiento Jarada", "d": "45 preguntas frecuentes de los padres sobre estatura, pubertad, hormona de crecimiento y obesidad, respondidas en video por el Dr. Ha (en coreano)"}, "ar": {"t": "خريطة جارادا ثلاثية الأبعاد للنمو", "d": "45 سؤالًا يطرحها الآباء كثيرًا عن الطول والبلوغ وهرمون النمو والسمنة، يجيب عنها الطبيب بالفيديو (باللغة الكورية)"}, "mn": {"t": "Жарада өсөлтийн 3D газрын зураг", "d": "Өндөр, бэлгийн бойжилт, өсөлтийн даавар, таргалалтын талаар эцэг эхчүүдийн түгээмэл 45 асуултад эмч видеогоор хариулна (солонгос хэлээр)"}};
+function swToCal(w){ if (w === 'q') closeQmap(); else closeKids(); toCalendar(); }
 function swToQmap(){ closeKids(); toQmap(); }
 function swToKmap(){ closeQmap(); toKids('map'); }
 function toQmap(){
+  var _qc = document.getElementById('qcSw'); if (_qc) _qc.textContent = (LANG === 'ko') ? '📅 성장 달력' : '📅 Growth calendar';
   var _qs = document.getElementById('qmSw'); if (_qs) _qs.textContent = (LANG === 'ko') ? '📖 상식 지도' : '📖 Guide map';
   var fr = document.getElementById('qmapFrame');
   if (fr.getAttribute('data-u') !== QMAP_URL) { fr.src = QMAP_URL; fr.setAttribute('data-u', QMAP_URL); }
