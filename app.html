@@ -3342,7 +3342,7 @@ function applyKids(){ applyHome();
   <div class="chat-ov ifr" id="qmapOv">
     <div class="chat-ov-bar">
       <button class="chat-ov-x home" id="qcSw" onclick="swToCal('q')" style="margin-right:8px">📅 성장 달력</button>
-      <button class="chat-ov-x home" id="qmSw" onclick="swToKmap()" style="margin-right:8px">📖 상식 지도</button>
+      <button class="chat-ov-x home" id="qmSw" onclick="swToKmap()" style="margin-right:8px">📖 소아 일반 지도</button>
       <button class="chat-ov-x home" onclick="closeQmap()" aria-label="홈으로"><span class="hm-t">🏠 홈</span></button>
     </div>
     <iframe id="qmapFrame" class="chat-ov-frame chat-ov-frame-fill" src="about:blank" title="자라다 질문 지도" allow="fullscreen" allowfullscreen></iframe>
@@ -3356,7 +3356,7 @@ function swToQmap(){ closeKids(); toQmap(); }
 function swToKmap(){ closeQmap(); toKids('map'); }
 function toQmap(){
   var _qc = document.getElementById('qcSw'); if (_qc) _qc.textContent = (LANG === 'ko') ? '📅 성장 달력' : '📅 Growth calendar';
-  var _qs = document.getElementById('qmSw'); if (_qs) _qs.textContent = (LANG === 'ko') ? '📖 상식 지도' : '📖 Guide map';
+  var _qs = document.getElementById('qmSw'); if (_qs) _qs.textContent = (LANG === 'ko') ? '📖 소아 일반 지도' : '📖 Guide map';
   var fr = document.getElementById('qmapFrame');
   var qu = qmapUrl(); if (fr.getAttribute('data-u') !== qu) { fr.src = qu; fr.setAttribute('data-u', qu); }
   document.getElementById('qmapOv').classList.add('on');

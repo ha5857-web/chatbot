@@ -166,6 +166,7 @@ footer{background:#0F3433;color:#B6D2CF;font-size:13px}footer .wrap{padding-top:
 .blk.map{border:2px solid #2F5BFF;background:linear-gradient(135deg,#EEF3FF 0%,#F6F0FF 100%)}.blk.map h3{color:#1B3FAE}
 .blk.buy{border-color:#8B6F3E;background:#FBF6EC}.blk.buy h3{color:#6B4F1D}
 @media(max-width:900px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+.mtabs{display:flex;gap:6px;margin-inline:auto 8px;flex-wrap:wrap}.mtabs[hidden]{display:none}.mtabs button{font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border:1px solid #c9d8d6;border-radius:9px;background:#fff;color:#0F3B4C;cursor:pointer;white-space:nowrap}.mtabs button.on{background:#0F3B4C;border-color:#0F3B4C;color:#fff}
 </style>
 </head>
 <body>
@@ -204,7 +205,7 @@ footer{background:#0F3433;color:#B6D2CF;font-size:13px}footer .wrap{padding-top:
 <div style="background:#0F3433;color:#4d6f6c;text-align:center;font-size:11px;padding:0 0 14px" id="ver">v2026.11.17-manual-top</div>
 
 <div class="ov" id="modal" role="dialog" aria-modal="true"><div class="panel">
-  <div class="ph"><div class="ico" id="mIco"></div><h2 id="mTitle"></h2><button class="x" id="mClose">✕</button></div>
+  <div class="ph"><div class="ico" id="mIco"></div><h2 id="mTitle"></h2><nav class="mtabs" id="mTabs" hidden></nav><button class="x" id="mClose">✕</button></div>
   <div class="pb" id="mBody"></div>
 </div></div>
 
@@ -417,9 +418,12 @@ document.addEventListener('click', e => {
 function rManual(){ mvRender(mBody, LANG); }
 function TOOLS_R(id){ const f = {ins:rIns,cost:rCost,prep:rPrep,test:rTest,faq:rFaq,cal:rCal,chat:rChat,kchat:rKchat,kguide:rKguide,kmap:rKmap,qmap:rQmap,media:rMedia,manual:rManual,search:rSearch}[id]; return f && (() => { f(); bidi(mBody); }); }
 function setModalHead(id){ if (id === 'media') { $('#mIco').textContent = '🎬'; $('#mTitle').textContent = MEDIA_PC().t; return; } if (id === 'search') { $('#mIco').textContent = '🔍'; $('#mTitle').textContent = s('s_title'); return; } const m = toolsMeta()[id]; $('#mIco').textContent = m.ico; $('#mTitle').textContent = m.t; }
+/* 성장 달력 · 소아 일반 지도 · 성장 질문 지도 사이를 창을 닫지 않고 넘어가는 상단 탭 (휴대폰 화면의 상단 버튼과 같은 역할) */
+const M_TABS = [['cal','📅','성장 달력','Growth calendar'],['kmap','📖','소아 일반 지도','Guide map'],['qmap','🗺️','성장 질문 지도','Growth Q&A map']];
+function setModalTabs(id){ const box = $('#mTabs'), on = M_TABS.some(x => x[0] === id); box.hidden = !on; box.innerHTML = on ? M_TABS.map(x => `<button type="button" data-tool="${x[0]}"${x[0] === id ? ' class="on" aria-current="page"' : ''}>${x[1]} ${LANG === 'ko' ? x[2] : x[3]}</button>`).join('') : ''; }
 function openTool(id, preset){
   if (!TOOLS_R(id)) return; cur = id; if (preset && id === 'cost') Object.assign(S.cost, preset);
-  setModalHead(id); modal.classList.add('on'); document.body.style.overflow = 'hidden';
+  setModalHead(id); setModalTabs(id); modal.classList.add('on'); document.body.style.overflow = 'hidden';
   mBody.classList.toggle('nopad', id === 'chat' || id === 'kchat' || id === 'kguide' || id === 'kmap' || id === 'qmap' || id === 'media'); modal.classList.toggle('full', id === 'kguide' || id === 'kmap' || id === 'qmap' || id === 'media'); mBody.scrollTop = 0; TOOLS_R(id)();
   if (id !== 'search') history.replaceState(null, '', '#t=' + id); track('pc_tool_open', {tool:id});
 }
