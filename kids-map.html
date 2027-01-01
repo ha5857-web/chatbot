@@ -678,7 +678,7 @@ $("zi").onclick=()=>zoomBy(1.45);$("zo").onclick=()=>zoomBy(1/1.45);
 $("bk").onclick=back;
 
 /* ── 음성 듣기 (한국어 전용) ── */
-const AUDIO_BASE="audio/ko/",AUDIO_V="20270101a";let AUD=null,auKey=null,PLMODE="off";
+const AUDIO_BASE="audio/ko/",AUDIO_V="20270101b";let AUD=null,auKey=null,PLMODE="off";
 try{const m=localStorage.getItem("kmapPL");if(m==="topic"||m==="chapter")PLMODE=m}catch(_){}
 const au=typeof Audio!=="undefined"?new Audio():null;
 const VB_ON="일시정지",VB_OFF="음성으로 듣기",PLN={off:"끔",topic:"이 주제",chapter:"이 장"};
