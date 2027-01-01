@@ -35,17 +35,31 @@ li{margin-bottom:6px}
 <section class="card" id="s-cal"><div class="num">3</div><h2><span aria-hidden="true">📈</span> 성장 달력</h2><p>우리 아이 키·몸무게를 적어 두고 성장 흐름을 봅니다. 코드 없이 누구나 쓸 수 있습니다.</p><ol><li>아이 정보를 입력합니다.</li><li>날짜를 누르고 키·몸무게를 적습니다. 골연령을 알면 함께 적습니다.</li><li>성장 곡선으로 변화를 확인합니다.</li><li>치료 중이면 주사 스케줄도 남깁니다.</li></ol><a class="go" href="https://jaradacare.com/#t=cal" target="_blank" rel="noopener">바로 열어 보기 ›</a></section>
 <section class="card" id="s-kmap"><div class="num">4</div><h2><span aria-hidden="true">🗺️</span> 소아 일반 지도</h2><p>감기, 열처럼 자주 궁금한 소아과 상식을 지도로 찾습니다.</p><ol><li>주제를 누릅니다.</li><li>질문을 골라 답을 읽습니다. 한국어는 음성으로 들을 수 있습니다.</li></ol><a class="go" href="https://jaradacare.com/#t=kmap" target="_blank" rel="noopener">바로 열어 보기 ›</a></section>
 <section class="card" id="s-chat"><div class="num">5</div><h2><span aria-hidden="true">💬</span> 성장 챗봇</h2><p>성장·성조숙증·영양·비만이 궁금할 때 검색해서 찾습니다.</p><ol><li>궁금한 말을 입력합니다. 예: 가슴에 멍울</li><li>나온 항목을 눌러 답을 읽습니다.</li></ol><a class="go" href="https://jaradacare.com/#t=chat" target="_blank" rel="noopener">바로 열어 보기 ›</a></section>
-<section class="card" id="s-kguide"><div class="num">6</div><h2><span aria-hidden="true">📖</span> 소아과 보호자 안내서</h2><p>책처럼 목차를 눌러 읽는 안내서입니다. 전체 보기에는 이용 코드가 필요합니다.</p><ol><li>목차에서 장을 누릅니다.</li><li>코드를 받으셨다면 입력합니다.</li></ol><a class="go" href="https://jaradacare.com/#t=kguide" target="_blank" rel="noopener">바로 열어 보기 ›</a></section>
+<section class="card" id="s-kguide"><div class="num">6</div><h2><span aria-hidden="true">📖</span> 소아과 보호자 안내서</h2><p>응급 상황부터 발달까지, 소아과 상식을 책처럼 읽는 안내서입니다. 누구나 볼 수 있습니다.</p><ol><li>목차에서 장을 누릅니다.</li><li>궁금한 문답을 골라 읽습니다.</li></ol><a class="go" href="https://jaradacare.com/#t=kguide" target="_blank" rel="noopener">바로 열어 보기 ›</a></section>
 
 <section class="card"><h2>📱 자주 쓰신다면</h2><p>휴대폰 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르면 앱처럼 바로 열 수 있습니다.</p>
-<button type="button" class="share" id="share">🔗 다른 보호자에게 알려 주기</button></section>
+</section>
+<section class="card" id="s-share"><h2>💌 친구에게 알려 주기</h2><p><b>1명</b>이 내 링크를 열면 성장·성조숙증·비만 보호자 안내서(문답 116개)를 <b>7일</b>, <b>5명</b>이 열면 <b>계속</b> 볼 수 있습니다. 같은 휴대폰으로 자라다 케어를 열면 자동으로 열립니다.</p>
+<button type="button" class="share" id="share">🔗 내 링크 보내기</button>
+</section>
 <p class="note">이 안내는 건강 정보를 쉽게 찾도록 돕는 것이며 진료를 대신하지 않습니다.<br>삼성자라다 소아청소년과 · 02-523-0111</p>
 </main>
 <script>
-document.getElementById('share').onclick=function(){var b=this,u='https://jaradacare.com/tutorial.html';
- if(navigator.share){navigator.share({title:'자라다 케어 따라 하기',url:u}).catch(function(){})}
- else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='주소를 복사했습니다'}).catch(function(){b.textContent=u})}
- else b.textContent=u;};
+(function(){var API='https://script.google.com/macros/s/AKfycbzysAy9eOMWNuvh0CEa_OLsgopPLrhbFhPmkZP4pKdZ2rHCiYh7w0DwSBiEOeeRBt209w/exec';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rnd(n){var a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint8Array(n);crypto.getRandomValues(b);return Array.from(b,function(x){return a[x%a.length]}).join('')}
+var did=ls('jrd_did');if(!did||!/^[A-Za-z0-9]{12,40}$/.test(did)){did=rnd(20);ls('jrd_did',did)}
+var r=ls('jrd_ref');if(!r||!/^[A-Za-z0-9]{8,24}$/.test(r)){r=rnd(10);ls('jrd_ref',r)}
+/* 누르자마자 공유 창이 떠야 해서 링크 등록은 페이지를 열 때 해 둡니다 */
+var reg=null;function register(){if(!reg)reg=fetch(API+'?action=refreg&r='+r+'&d='+did).then(function(x){return x.json()}).then(function(j){if(j&&j.ok&&j.r){r=j.r;ls('jrd_ref',r)}}).catch(function(){reg=null})}
+var btn=document.getElementById('share');
+if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){register();o.disconnect()}}).observe(btn);else register();
+btn.onclick=function(){register();ls('jrd_ref_sent',String(Date.now()));
+ var u='https://jaradacare.com/?r='+r,m='우리 아이 키 기록·성장 챗봇·소아과 상식까지 24시간 볼 수 있는 자라다 케어예요. 이 링크로 열면 보호자 안내서 맛보기도 볼 수 있어요.';
+ if(navigator.share){navigator.share({text:m,url:u}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(m+'\n'+u).then(function(){btn.textContent='링크를 복사했습니다. 카톡에 붙여 넣어 주세요'}).catch(function(){window.prompt('링크를 복사해 주세요',u)})}
+ else window.prompt('링크를 복사해 주세요',u)};
+})();
 </script>
 </body>
 </html>
