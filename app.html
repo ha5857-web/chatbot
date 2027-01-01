@@ -743,6 +743,7 @@ html[dir="rtl"] .inp-wrap{flex-direction:row-reverse}
       </div>
     </button>
 
+<div style="text-align:center;padding:14px 16px"><button type="button" onclick="openUpdateLog()" style="min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #1D5C56;background:#fff;color:#1D5C56;font:700 14px inherit;font-family:inherit;cursor:pointer">📋 업데이트 이야기</button></div>
     <div class="foot" id="footTxt">
       본 안내는 「자라다」(하재욱 저)를 기반으로 합니다.<br>
       비용은 참고용 예상치이며 실제 청구액과 다를 수 있습니다.
@@ -3497,5 +3498,11 @@ window.addEventListener('message', function(e){
   };
 })();
 </script>
+<!-- 업데이트 로그창 -->
+<dialog id="upLog" aria-label="업데이트 이야기" style="padding:0;border:0;border-radius:18px;width:min(760px,94vw);height:88vh;max-height:88vh;overflow:hidden;background:#FAF6EE">
+  <button type="button" onclick="this.parentNode.close()" aria-label="닫기" style="position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:999px;border:1px solid #d8d2c4;background:#fff;color:#1F2D2B;font-size:18px;cursor:pointer">✕</button>
+  <iframe title="업데이트 이야기" style="width:100%;height:100%;border:0"></iframe>
+</dialog>
+<script>function openUpdateLog(){var d=document.getElementById('upLog'),f=d.querySelector('iframe');if(!f.getAttribute('src'))f.src='update.html';d.showModal();}</script>
 </body>
 </html>

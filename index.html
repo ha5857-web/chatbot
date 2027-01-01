@@ -200,6 +200,7 @@ footer{background:#0F3433;color:#B6D2CF;font-size:13px}footer .wrap{padding-top:
   <section id="info"><div class="sec-h"><h2 id="h_info"></h2></div><div class="card info" id="infoBox"></div></section>
 </div>
 
+<div style="text-align:center;padding:14px 16px"><button type="button" onclick="openUpdateLog()" style="min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #1D5C56;background:#fff;color:#1D5C56;font:700 14px inherit;font-family:inherit;cursor:pointer">📋 업데이트 이야기</button></div>
 <!-- jaradacare PC v2026.11.17-manual-top -->
 <footer><div class="wrap" id="foot"></div></footer>
 <div style="background:#0F3433;color:#4d6f6c;text-align:center;font-size:11px;padding:0 0 14px" id="ver">v2026.11.17-manual-top</div>
@@ -717,5 +718,11 @@ async function refShareRun(){
   };
 })();
 </script>
+<!-- 업데이트 로그창 -->
+<dialog id="upLog" aria-label="업데이트 이야기" style="padding:0;border:0;border-radius:18px;width:min(760px,94vw);height:88vh;max-height:88vh;overflow:hidden;background:#FAF6EE">
+  <button type="button" onclick="this.parentNode.close()" aria-label="닫기" style="position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:999px;border:1px solid #d8d2c4;background:#fff;color:#1F2D2B;font-size:18px;cursor:pointer">✕</button>
+  <iframe title="업데이트 이야기" style="width:100%;height:100%;border:0"></iframe>
+</dialog>
+<script>function openUpdateLog(){var d=document.getElementById('upLog'),f=d.querySelector('iframe');if(!f.getAttribute('src'))f.src='update.html';d.showModal();}</script>
 </body>
 </html>

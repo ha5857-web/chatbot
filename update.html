@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자라다 업데이트 이야기</title>
+<style>
+:root {
+  --bg: #FAF6EE;
+  --surface: #FFFDF8;
+  --surface-tint: #F2ECE0;
+  --ink: #1F2D2B;
+  --ink-2: #4A5B58;
+  --ink-3: #6C7D7A;
+  --teal: #1D5C56;
+  --teal-soft: #E1EFEA;
+  --leaf: #458F5B;
+  --leaf-soft: #E3F3E7;
+  --gold: #A96A12;
+  --gold-soft: #FAF0DC;
+  --line: rgba(31, 45, 43, 0.10);
+  --rail: #C7DCD5;
+  --shadow: 0 8px 24px rgba(29, 92, 86, 0.07);
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121B1A;
+    --surface: #1A2624;
+    --surface-tint: #22312E;
+    --ink: #F2F0EA;
+    --ink-2: #C7CEC9;
+    --ink-3: #95A39E;
+    --teal: #7AC4B8;
+    --teal-soft: #1F3A36;
+    --leaf: #81D098;
+    --leaf-soft: #1E3827;
+    --gold: #F2BC6B;
+    --gold-soft: #382C18;
+    --line: rgba(242, 240, 234, 0.11);
+    --rail: #314C47;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(44px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* HEADER */
+.hero {
+  padding: 32px 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #F4EDE0 0%, var(--bg) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background: linear-gradient(180deg, #182523 0%, var(--bg) 100%);
+  }
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--teal-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.hero h1 {
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-weight: 700;
+  font-size: clamp(27px, 6.4vw, 36px);
+  line-height: 1.25;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.jump-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 0 2px;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.jump-row::-webkit-scrollbar {
+  display: none;
+}
+
+.jump-chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.jump-chip:active {
+  transform: scale(0.97);
+}
+
+.jump-chip.current {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal);
+}
+
+@media (prefers-color-scheme: dark) {
+  .jump-chip.current {
+    color: #0E1B1A;
+  }
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  margin-top: 26px;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--rail);
+  border-radius: 2px;
+}
+
+.entry {
+  position: relative;
+  scroll-margin-top: 20px;
+}
+
+.dot {
+  position: absolute;
+  left: -30px;
+  top: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--teal);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.entry.latest .dot {
+  background: var(--teal);
+}
+
+.entry.feature .dot {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+}
+
+.entry.latest .card {
+  background: #FFFBF1;
+  border-color: rgba(29, 92, 86, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  .entry.latest .card {
+    background: #1C2D2A;
+    border-color: rgba(122, 196, 184, 0.30);
+  }
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.entry.feature .date-pill {
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.tag-latest {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.entry-title {
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 4px 0 12px;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+/* HIGHLIGHT VISUALS */
+.hours-box {
+  display: grid;
+  gap: 8px;
+  background: var(--surface-tint);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.hours-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.hours-day {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hours-time {
+  font-weight: 700;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hours-time.closed {
+  color: var(--gold);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stat-pill {
+  background: var(--surface-tint);
+  border-radius: 14px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.grape-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--leaf-soft);
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.bullet {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--teal);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.entry.feature .bullet {
+  background: var(--leaf);
+}
+
+.item-text strong {
+  font-weight: 700;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .wrap {
+    padding: 0 24px;
+  }
+  .hero {
+    padding: 40px 0 26px;
+  }
+  .card {
+    padding: 24px 24px;
+  }
+  .timeline {
+    padding-left: 36px;
+    gap: 26px;
+  }
+  .dot {
+    left: -36px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M16 26V14" stroke="#1D5C56" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16 17.5C16 12 12 8.8 7 8.8C7 14 11 17.5 16 17.5Z" fill="#5CA873"/>
+          <path d="M16 14.5C16 10 19.6 7 24.5 7C24.5 11.4 20.9 14.5 16 14.5Z" fill="#92CFA2"/>
+        </svg>
+      </div>
+      <span class="brand-label">jaradacare.com</span>
+    </div>
+    <h1>자라다 업데이트 이야기</h1>
+    <p>보호자님과 아이들이 더 편하게 이용하실 수 있도록 자라다 케어가 바뀌어 온 소식을 최신순으로 정리했습니다.</p>
+
+    <nav class="jump-row" aria-label="시기 바로가기">
+      <a class="jump-chip current" href="#m-2027-01">2027년 1월</a>
+      <a class="jump-chip" href="#m-2026-12-late">12월 말</a>
+      <a class="jump-chip" href="#m-2026-12-mid">12월 중순</a>
+      <a class="jump-chip" href="#m-2026-12-early">12월 초</a>
+      <a class="jump-chip" href="#m-2026-11">2026년 11월</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="timeline" aria-label="자라다 케어 업데이트 타임라인">
+
+    <!-- 2027년 1월 -->
+    <article class="entry latest" id="m-2027-01">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <div class="date-row">
+          <span class="date-pill">2027년 1월</span>
+          <span class="tag-latest">최신 소식</span>
+        </div>
+        <h2 class="entry-title">새 진료시간을 안내해 드립니다</h2>
+        <div class="hours-box" aria-label="새 진료시간">
+          <div class="hours-row">
+            <span class="hours-day">월·화·수·금</span>
+            <span class="hours-time">09:00~20:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">토·일</span>
+            <span class="hours-time">09:00~18:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">목요일·공휴일</span>
+            <span class="hours-time closed">휴진</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">점심시간</span>
+            <span class="hours-time">평일 12~1시 · 토·일 1~2시</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2026년 12월 말 -->
+    <article class="entry feature" id="m-2026-12-late">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <div class="date-row">
+          <span class="date-pill">2026년 12월 말</span>
+        </div>
+        <h2 class="entry-title">자라다 성장 지도 새 단장</h2>
+
+        <div class="stat-row" aria-label="성장 지도 주요 숫자">
+          <div class="stat-pill">
+            <span class="stat-num">426편</span>
+            <span class="stat-label">연결된 설명 영상</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">11개 언어</span>
+            <span class="stat-label">한국어 포함 지도 제공</span>
+          </div>
+        </div>
+
+        <div class="grape-note">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <path d="M18 4C18 7 15.5 8.5 13 9" stroke="#3D7D50" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13" cy="14" r="4.2" fill="#4D9B64"/>
+            <circle cx="22.5" cy="14" r="4.2" fill="#6BB580"/>
+            <circle cx="17.8" cy="19.8" r="4.2" fill="#3D7D50"/>
+            <circle cx="11.5" cy="21" r="3.6" fill="#6BB580"/>
+            <circle cx="24" cy="21" r="3.6" fill="#4D9B64"/>
+            <circle cx="17.8" cy="27" r="3.8" fill="#5CA873"/>
+          </svg>
+          <span>질문을 <strong>포도송이처럼 펼쳐 보는 성장 지도</strong>에 설명 영상 426편을 연결했습니다.</span>
+        </div>
+
+        <ul class="item-list">
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">한국어를 포함한 <strong>11개 언어 지도</strong>를 제공합니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">외국어 용어와 자막을 점검하고, <strong>아이보리색의 새 디자인</strong>으로 바꿨습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">진료 후 안내 영상 링크를 새로 다듬은 영상으로 교체했습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">휴대폰과 PC에서 지도와 성장 달력을 편하게 오갈 수 있는 <strong>상단 탭</strong>을 추가했습니다.</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 2026년 12월 중순 -->
+    <article class="entry" id="m-2026-12-mid">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <div class="date-row">
+          <span class="date-pill">2026년 12월 중순</span>
+        </div>
+        <h2 class="entry-title">멀리 계신 분과 방송 영상 소식</h2>
+        <ul class="item-list">
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">해외에 거주하시는 보호자님을 위한 <strong>화상통화 요청 기능</strong>을 추가했습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">원장님의 <strong>방송 출연 영상 모음</strong>을 추가했습니다.</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 2026년 12월 초 -->
+    <article class="entry" id="m-2026-12-early">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <div class="date-row">
+          <span class="date-pill">2026년 12월 초</span>
+        </div>
+        <h2 class="entry-title">듣기 기능과 성장 달력 개방</h2>
+        <ul class="item-list">
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">보호자 안내서 지도에 한국어 <strong>“음성으로 듣기”</strong> 기능을 추가했습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text"><strong>성장 달력</strong>을 코드 없이 누구나 이용하실 수 있도록 열었습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">병원 소개 영상을 새롭게 단장했습니다.</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 2026년 11월 -->
+    <article class="entry" id="m-2026-11">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <div class="date-row">
+          <span class="date-pill">2026년 11월</span>
+        </div>
+        <h2 class="entry-title">질문 지도와 3D 안내서 공개</h2>
+
+        <div class="stat-row" aria-label="11월 공개 주요 숫자">
+          <div class="stat-pill">
+            <span class="stat-num">45개</span>
+            <span class="stat-label">자라다 질문 지도 대표 질문</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">11개 언어</span>
+            <span class="stat-label">보호자 안내서 3D 지도</span>
+          </div>
+        </div>
+
+        <ul class="item-list">
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">자라다 질문 지도(대표 질문 <strong>45개</strong>)를 공개하고 <strong>10개 외국어판</strong>을 추가했습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text"><strong>11개 언어</strong>로 보는 보호자 안내서 3D 지도를 공개했습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">질문 지도에서 <strong>전자책 해당 부분으로 바로 이동</strong>할 수 있습니다.</span>
+          </li>
+          <li>
+            <span class="bullet" aria-hidden="true"></span>
+            <span class="item-text">보호자 맞춤 안내 영상을 여러 언어로 새롭게 구성했습니다.</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    <p>자라다 케어의 새로운 소식이 생기면 이곳에 계속 담아 드리겠습니다.</p>
+  </footer>
+</main>
+
+</body>
+</html>
